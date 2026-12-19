@@ -1,0 +1,113 @@
+{
+ "notes": "Un lot = un bloc d'une entité. « ouvert » : l'orchestrateur attribue ce bloc. « vagues » : vagues d'entités concernées, dans l'ordre. « prerequis » : blocs qui doivent être intégrés avant. « points » : points gagnés au classement quand le bloc est intégré.",
+ "blocs": [
+  {
+   "id": "identite",
+   "titre": "Identité",
+   "etape": 1,
+   "difficulte": "facile",
+   "points": 1,
+   "ouvert": true,
+   "vagues": [1, 2, 3],
+   "prerequis": [],
+   "resume": "Nom officiel, SIREN, statut juridique, tutelle, texte fondateur, site, et la règle qui fait entrer ou non l'entité dans le périmètre.",
+   "modele": "modeles/identite.md"
+  },
+  {
+   "id": "missions",
+   "titre": "Missions",
+   "etape": 2,
+   "difficulte": "moyen",
+   "points": 2,
+   "ouvert": false,
+   "vagues": [1, 2],
+   "prerequis": ["identite"],
+   "resume": "Chaque mission numérotée (ID-M1, ID-M2…), rattachée à l'article de loi ou de décret qui la fixe.",
+   "modele": "modeles/bloc.md"
+  },
+  {
+   "id": "moyens",
+   "titre": "Moyens et recettes",
+   "etape": 2,
+   "difficulte": "moyen",
+   "points": 2,
+   "ouvert": false,
+   "vagues": [1],
+   "prerequis": ["identite"],
+   "resume": "Effectifs et dépenses séparés en personnel, fonctionnement, investissement et intervention ; toutes les recettes, pas seulement les crédits de l'État. Une seule année et une seule source par chiffre.",
+   "modele": "modeles/bloc.md"
+  },
+  {
+   "id": "direction",
+   "titre": "Direction et organigramme",
+   "etape": 2,
+   "difficulte": "variable",
+   "points": 2,
+   "ouvert": false,
+   "vagues": [1, 2],
+   "prerequis": ["identite"],
+   "resume": "Organigramme tel que l'entité le publie : noms et fonctions publiés, rien de plus.",
+   "modele": "modeles/bloc.md"
+  },
+  {
+   "id": "resultats",
+   "titre": "Résultats",
+   "etape": 2,
+   "difficulte": "moyen",
+   "points": 2,
+   "ouvert": false,
+   "vagues": [1],
+   "prerequis": ["identite"],
+   "resume": "Indicateurs officiels des projets et rapports annuels de performances, rapports de la Cour des comptes et des inspections.",
+   "modele": "modeles/bloc.md"
+  },
+  {
+   "id": "demarches",
+   "titre": "Démarches et usagers",
+   "etape": 2,
+   "difficulte": "moyen",
+   "points": 2,
+   "ouvert": false,
+   "vagues": [1],
+   "prerequis": ["identite"],
+   "resume": "Formulaires (numéro cerfa), délais publiés, nombre d'usagers ou de dossiers, rapports de contrôle.",
+   "modele": "modeles/bloc.md"
+  },
+  {
+   "id": "numerique",
+   "titre": "Numérique",
+   "etape": 2,
+   "difficulte": "facile",
+   "points": 1,
+   "ouvert": false,
+   "vagues": [1, 2],
+   "prerequis": ["identite"],
+   "resume": "Sites et services en ligne de l'entité, déclarations d'accessibilité (taux RGAA), grands projets informatiques.",
+   "modele": "modeles/bloc.md"
+  },
+  {
+   "id": "budget-missions",
+   "titre": "Budget par mission",
+   "etape": 2,
+   "difficulte": "difficile",
+   "points": 3,
+   "ouvert": false,
+   "vagues": [1],
+   "prerequis": ["missions", "moyens"],
+   "resume": "Ce que coûte chaque mission numérotée, d'après le rapport d'activité et les actions des programmes budgétaires.",
+   "modele": "modeles/bloc.md"
+  },
+  {
+   "id": "chevauchements",
+   "titre": "Chevauchements",
+   "etape": 3,
+   "difficulte": "difficile",
+   "points": 3,
+   "ouvert": false,
+   "vagues": [1],
+   "prerequis": ["missions"],
+   "resume": "Missions proches portées par d'autres entités, avec un verdict par paire : garder distinct, regrouper ou arbitrage requis.",
+   "modele": "modeles/bloc.md"
+  }
+ ]
+}

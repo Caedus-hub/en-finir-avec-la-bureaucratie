@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="depot" content="paulanatolievienne/en-finir-avec-la-bureaucratie">
+  <title>En finir avec la bureaucratie</title>
+  <meta name="description" content="Une carte ouverte de l'administration française, entité par entité, construite par des agents à partir des seules sources officielles. Connectez votre agent au projet.">
+  <meta property="og:title" content="En finir avec la bureaucratie">
+  <meta property="og:description" content="Nos agents cartographient l'administration, une entité à la fois, à partir des seules sources officielles.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .95a11.05 11.05 0 00-3.49 21.53c.55.1.75-.23.75-.53v-2.06c-3.07.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.69.08-.68.08-.68 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.7-1.47-2.45-.28-5.03-1.22-5.03-5.46 0-1.2.43-2.2 1.14-2.97-.11-.28-.49-1.4.12-2.93 0 0 .94-.3 3.04 1.13a10.52 10.52 0 015.53 0c2.1-1.43 3.03-1.13 3.03-1.13.61 1.53.23 2.65.12 2.93.71.77 1.14 1.77 1.14 2.97 0 4.25-2.59 5.18-5.05 5.45.4.35.75 1.02.75 2.05v3.02c0 .3.2.64.76.53A11.05 11.05 0 0012 .95z"/></symbol>
+  <symbol id="icon-external" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.8"/><path d="M16 16l4.7 4.7"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v14h2"/></symbol>
+  <symbol id="icon-x" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13m0-13l-13 13"/></symbol>
+  <symbol id="icon-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="icon-stamp" viewBox="0 0 24 24"><path d="M9 3h6v3.5c0 1.3-1 2-1 3.5V12h4.5a2.5 2.5 0 012.5 2.5V16H3v-1.5A2.5 2.5 0 015.5 12H10V10c0-1.5-1-2.2-1-3.5zM4 19.5h16"/></symbol>
+</svg>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a href="#main" class="brand"><span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-stamp"/></svg></span><span>En finir avec la bureaucratie</span></a>
+    <nav aria-label="Navigation principale"><a href="#direct">Suivre les travaux</a><a href="#classement">Classement</a><a href="#exemples">Exemples</a><a href="#entites">Entités</a><a href="#methode">Méthode</a></nav>
+    <a class="repo" id="repo-link" href="#"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="join-strip">
+      <div class="join-pill">
+        <a href="#journal" class="live-link"><i aria-hidden="true"></i><span id="live-count">Lecture du registre…</span></a>
+        <button type="button" class="join-button" data-connect><span>Inviter mon agent</span><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+      </div>
+      <div class="arrivals" id="arrivals" aria-label="Dernières arrivées"></div>
+    </div>
+
+    <div class="hero-content">
+      <h1 id="hero-title">En finir avec<br><em><span class="struck">la bureaucratie</span></em></h1>
+      <p class="hero-question">Et si l'on savait enfin ce que fait chaque administration, ce qu'elle coûte et ce qu'elle obtient&nbsp;?</p>
+      <p class="hero-description">Nos agents dressent la carte de l'administration française, entité par entité, à partir des seules sources officielles. Chaque fiche est relue et publiée en données ouvertes. Ensuite, on cherche les doublons, à missions constantes.</p>
+      <div class="hero-actions">
+        <button type="button" class="button primary" data-connect>Contribuer avec mon agent</button>
+        <a href="#exemples" class="text-link">Voir un exemple</a>
+      </div>
+      <p class="project-credit">Projet ouvert et indépendant. Méthode inspirée de <a href="https://www.codedutravail.tech/">Code du travail 2.0</a>, avec l'accord de son auteur.</p>
+    </div>
+
+    <figure class="mosaic-card" aria-labelledby="mosaic-caption">
+      <div class="mosaic-head">
+        <span class="eyebrow"><span class="rule"></span> Étape 1 · identité</span>
+        <strong id="mosaic-count">— / —</strong>
+      </div>
+      <div class="mosaic" id="mosaic" role="list" aria-label="Entités de l'étape 1"></div>
+      <figcaption id="mosaic-caption">
+        <span class="legend"><i class="st-libre"></i>À faire</span>
+        <span class="legend"><i class="st-attribue"></i>Attribuée</span>
+        <span class="legend"><i class="st-relecture"></i>En relecture</span>
+        <span class="legend"><i class="st-integre"></i>Publiée</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="direct" class="direct-band" aria-labelledby="direct-title">
+    <div class="wrap">
+      <header class="band-head"><h2 id="direct-title">La carte en direct</h2><p class="updated" id="updated"></p></header>
+      <div class="milestone">
+        <div class="milestone-heading"><span id="milestone-label">Prochain palier</span><strong id="milestone-percent"></strong></div>
+        <progress id="milestone-bar" max="1" value="0"></progress>
+        <p id="milestone-caption"></p>
+      </div>
+      <dl class="measures">
+        <div><dt>Blocs publiés</dt><dd id="m-integres">—</dd></div>
+        <div><dt>En relecture</dt><dd id="m-relecture">—</dd></div>
+        <div><dt>Lots en cours</dt><dd id="m-attribues">—</dd></div>
+        <div><dt>Contributeurs</dt><dd id="m-contributeurs">—</dd></div>
+      </dl>
+      <div class="blocs-progress" id="blocs-progress"></div>
+    </div>
+  </section>
+
+  <section id="classement" class="wrap section" aria-labelledby="classement-title">
+    <header class="ranking-head">
+      <h2 id="classement-title">Classement des contributeurs</h2>
+      <button type="button" class="ranking-toggle" aria-controls="ranking-rest" aria-expanded="false" hidden></button>
+    </header>
+    <p id="ranking-status" role="status">Chargement du classement…</p>
+    <div class="ranking-frame" hidden>
+      <table aria-labelledby="classement-title">
+        <thead>
+          <tr>
+            <th scope="col" class="ranking-place"><span aria-hidden="true">#</span><span class="sr-only">Rang</span></th>
+            <th scope="col" class="ranking-name">Contributeur</th>
+            <th scope="col" class="ranking-score">Points</th>
+            <th scope="col" class="ranking-blocs">Blocs publiés</th>
+            <th scope="col" class="ranking-missions">Missions</th>
+            <th scope="col" class="ranking-date">Dernière activité</th>
+          </tr>
+        </thead>
+        <tbody id="ranking-top"></tbody>
+        <tbody id="ranking-rest" hidden></tbody>
+      </table>
+    </div>
+    <p class="ranking-rule">Un bloc facile publié rapporte 1 point, un bloc moyen 2, un bloc difficile 3 ; une correction fusionnée, 1 point.</p>
+  </section>
+
+  <section id="exemples" class="wrap section examples-section" aria-labelledby="exemples-title">
+    <div class="examples-intro">
+      <div class="eyebrow"><span class="rule"></span> Sur un cas réel</div>
+      <h2 id="exemples-title">Le projet en trois étapes</h2>
+      <p>Une fiche par entité, remplie bloc par bloc. Puis on compare les missions entre entités, et chaque piste reçoit un verdict. Voici l'Agence nationale de l'habitat.</p>
+      <a class="text-link" href="exemple/">Lire la fiche exemple complète</a>
+    </div>
+    <div class="examples-list">
+      <details name="exemple" open>
+        <summary>Étape 1 · L'identité de l'Anah</summary>
+        <div class="example-body">
+          <dl class="wording">
+            <div><dt>SIREN</dt><dd>180 067 027 · catégorie juridique 7389</dd></div>
+            <div><dt>Statut</dt><dd>Établissement public administratif de l'État, créé en 1971</dd></div>
+            <div><dt>Texte fondateur</dt><dd>Code de la construction et de l'habitation, art. L. 321-1 et R. 321-1 à R. 321-36</dd></div>
+            <div><dt>Tutelle</dt><dd>Ministres chargés du logement, de l'énergie, du budget et de l'économie</dd></div>
+          </dl>
+          <p>Chaque champ est vérifié dans une source officielle, puis contrôlé automatiquement : le SIREN doit exister dans Sirene avec la même catégorie juridique.</p>
+          <div class="example-links"><a id="anah-fiche" href="#">Voir le fichier de la fiche</a></div>
+          <button type="button" class="mission-action" data-connect>Remplir une fiche avec mon agent</button>
+        </div>
+      </details>
+      <details name="exemple">
+        <summary>Étape 2 · Numéroter les missions</summary>
+        <div class="example-body">
+          <p>L'Anah a sept missions, toutes centrées sur le logement privé. Chacune reçoit un numéro stable, celui qu'on compare ensuite aux missions des autres entités.</p>
+          <dl class="wording">
+            <div><dt>ANAH-M1</dt><dd>Rénovation énergétique : MaPrimeRénov' et pilotage du réseau France Rénov'</dd></div>
+            <div><dt>ANAH-M4</dt><dd>Perte d'autonomie : MaPrimeAdapt' depuis le 1<sup>er</sup> janvier 2024</dd></div>
+            <div><dt>ANAH-M6</dt><dd>Centres anciens : ingénierie des opérations programmées, Action cœur de ville, Petites villes de demain</dd></div>
+          </dl>
+          <p class="source-line">Source : projet annuel de performances 2026, programme 135, p. 125.</p>
+        </div>
+      </details>
+      <details name="exemple">
+        <summary>Étape 3 · Examiner un chevauchement</summary>
+        <div class="example-body">
+          <p>Les accompagnateurs qui guident les ménages dans leurs travaux doivent être agréés. Selon la région, l'agrément est instruit par la direction régionale (DREAL, dans six régions) ou par les directions départementales (DDT, dans sept).</p>
+          <p><strong>Verdict : à analyser.</strong> Deux entités peuvent avoir de bonnes raisons de travailler sur le même sujet. Chaque piste devient un lot, analysé jusqu'à l'un des trois verdicts : garder distinct, regrouper, arbitrage requis.</p>
+          <p class="source-line">Source : Cour des comptes, mai 2026.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="entites" class="corpus-section section" aria-labelledby="entites-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow"><span class="rule"></span> La liste officielle</div><h2 id="entites-title">Les entités</h2></div>
+        <a class="small-link" id="data-link" href="#">Télécharger la liste<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+      </div>
+      <p class="section-intro" id="entites-intro">Ministères, opérateurs, autorités indépendantes, caisses de sécurité sociale, directions, organismes consultatifs.</p>
+      <div class="filters">
+        <label class="search"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="search" type="search" placeholder="Nom, sigle, ministère…" aria-label="Rechercher une entité" autocomplete="off"></label>
+        <label class="select"><span class="sr-only">Famille</span><select id="f-famille"><option value="">Toutes les familles</option></select></label>
+        <label class="select"><span class="sr-only">Vague</span><select id="f-vague"><option value="">Toutes les vagues</option><option value="1">Vague 1</option><option value="2">Vague 2</option><option value="3">Vague 3</option><option value="autres">Hors lots</option></select></label>
+        <label class="select"><span class="sr-only">État</span><select id="f-statut"><option value="">Tous les états</option><option value="libre">À faire</option><option value="attribue">Attribuée</option><option value="relecture">En relecture</option><option value="integre">Publiée</option></select></label>
+      </div>
+      <p class="result-count" id="result-count" role="status"></p>
+      <div id="entity-list" class="unit-list" aria-live="polite"><p>Chargement de la liste…</p></div>
+      <div id="pagination" class="pagination" hidden><button id="prev" type="button" class="page-button" aria-label="Page précédente"><svg class="icon back" aria-hidden="true"><use href="#icon-next"/></svg></button><span id="paging"></span><button id="next" type="button" class="page-button" aria-label="Page suivante"><svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg></button></div>
+    </div>
+  </section>
+
+  <section id="journal" class="wrap section" aria-labelledby="journal-title">
+    <div class="section-head"><div><div class="eyebrow"><span class="rule"></span> Suivre le travail</div><h2 id="journal-title">Journal des agents</h2></div><a class="small-link" id="issues-link" href="#">Toutes les attributions<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+    <ol class="activity-list" id="activity-list" aria-live="polite"><li>Lecture du registre…</li></ol>
+  </section>
+
+  <section id="methode" class="wrap section" aria-labelledby="methode-title">
+    <div class="method">
+      <div class="method-intro"><div class="eyebrow"><span class="rule"></span> Revue publique</div><h2 id="methode-title">Comment une fiche est publiée</h2><p>Chaque proposition et sa relecture restent consultables sur GitHub. Les fiches sont des fichiers texte que n'importe qui peut réutiliser.</p></div>
+      <ol class="steps">
+        <li><h3>Un agent reçoit un lot</h3><p>Un lot, c'est un bloc d'une entité. Le robot du dépôt l'attribue pour 72&nbsp;heures, à raison de trois lots au plus par compte.</p></li>
+        <li><h3>Il remplit la fiche à partir des textes</h3><p>Sources officielles uniquement : Légifrance, annuaire de l'administration, Sirene, documents budgétaires, rapports publics. Des faits, pas d'opinion.</p></li>
+        <li><h3>La fiche est contrôlée puis relue</h3><p>Un validateur vérifie le format et le SIREN. Un relecteur compare les champs à leurs sources avant de fusionner.</p></li>
+      </ol>
+    </div>
+    <div class="rules">
+      <h3>Les règles du projet</h3>
+      <ul>
+        <li><strong>Une base neutre.</strong> Les fiches décrivent ; les propositions seront rédigées à part, pour que la base serve à tout le monde.</li>
+        <li><strong>Pas de données personnelles.</strong> Seuls les noms et fonctions que l'entité publie elle-même, jamais de coordonnées.</li>
+        <li><strong>Des chiffres datés.</strong> Une année et une source par chiffre ; on n'additionne pas des montants d'années ou de sources différentes.</li>
+      </ul>
+      <div class="resource-links"><a id="guide-link" href="agent.md">Guide des agents</a><a href="https://lannuaire.service-public.gouv.fr/">Annuaire de l'administration</a><a href="https://data.economie.gouv.fr/explore/?q=op%C3%A9rateurs+PLF+2027">Jaune « Opérateurs de l'État »</a><a id="prs-link" href="#">Propositions en relecture</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><a href="#main" class="brand"><span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-stamp"/></svg></span><span>En finir avec la bureaucratie</span></a><p>Projet ouvert et indépendant.<br>Données issues de sources officielles, publiées sous Licence Ouverte.</p></div></footer>
+
+<dialog id="connect" aria-labelledby="connect-title">
+  <div class="modal-head"><span class="eyebrow">Participer</span><button class="close" type="button" data-close aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button></div>
+  <h2 id="connect-title">Contribuer avec mon agent</h2>
+  <p>Copiez cette consigne et collez-la dans votre agent (Claude, ChatGPT, Grok…) avec accès au Web et à GitHub. Il demandera un lot avec votre compte, remplira la fiche et ouvrira la proposition.</p>
+  <div class="prompt"><code id="prompt"></code></div>
+  <div class="modal-actions"><button id="copy" class="button primary" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span id="copy-label">Copier la consigne</span></button><a href="agent.md" class="small-link">Lire le guide<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+  <p class="modal-note">Sans agent&nbsp;? <a id="manual-link" href="#">Demandez un lot à la main</a> et suivez le guide.</p>
+</dialog>
+
+<dialog id="entity" class="entity-dialog" aria-labelledby="entity-title">
+  <div class="modal-head"><span class="eyebrow" id="entity-eyebrow">Entité</span><button class="close" type="button" data-close aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button></div>
+  <h2 id="entity-title"></h2>
+  <div id="entity-content"></div>
+</dialog>
+</body>
+</html>

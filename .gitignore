@@ -1,0 +1,6 @@
+site/data/
+site/agent.md
+__pycache__/
+*.pyc
+.env
+site/demo-*.json

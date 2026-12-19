@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte de l’administration — fiche exemple : l’Anah</title>
+<meta name="description" content="À quoi ressemblerait une fiche de la cartographie des entités publiques : missions, moyens, résultats et chevauchements, sur l’exemple de l’Anah.">
+<meta property="og:title" content="Carte de l’administration — fiche exemple : l’Anah">
+<meta property="og:description" content="Une fiche par entité publique : missions, budget, résultats, chevauchements. Exemple complet sur l’Anah, chiffres sourcés.">
+<meta property="og:type" content="article">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --paper:#faf8f4; --card:#ffffff; --ink:#1d2228; --muted:#5b636c; --line:#e3ded5;
+    --accent:#24477a; --accent-soft:#e9eef6;
+    --etat:#2f5d9e; --taxe:#c06f1f; --energie:#2f8a63; --autre:#8b8f94;
+    --analyse:#7a4b12; --analyse-bg:#fbf3e6;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent)}
+  h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.2;font-weight:700}
+  h1{font-size:2.1rem;margin:.2em 0 .4em}
+  h2{font-size:1.55rem;margin:2.4em 0 .6em;padding-top:.6em;border-top:1px solid var(--line)}
+  h3{font-size:1.15rem;margin:1.8em 0 .5em}
+  .kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:48px}
+  .lede{font-size:1.15rem;color:#2c333b}
+  .muted{color:var(--muted)}
+  small,.src{font-size:.82rem;color:var(--muted)}
+
+  /* Bandeau de partie */
+  .part{margin:56px 0 0;padding:20px 22px;background:var(--accent);color:#fff;border-radius:10px}
+  .part p{margin:.2em 0 0;opacity:.9}
+  .part .kicker{color:#cfdbec;margin:0}
+  .part h2{color:#fff;border:0;margin:.2em 0 0;padding:0}
+
+  /* Étapes de méthode */
+  ol.steps{list-style:none;padding:0;margin:1em 0;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 1em 48px}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;
+    background:var(--accent-soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center}
+  ol.steps b{display:block}
+
+  /* Étiquettes FAIT / ANALYSE */
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:1px}
+  .tag.fait{background:var(--accent-soft);color:var(--accent)}
+  .tag.analyse{background:var(--analyse-bg);color:var(--analyse)}
+  .analyse-box{background:var(--analyse-bg);border-left:4px solid #d9a35b;padding:14px 16px;border-radius:0 8px 8px 0;margin:1.2em 0}
+  .analyse-box p{margin:.3em 0 0}
+
+  /* Fiche */
+  .fiche{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px 22px;margin-top:20px}
+  .fiche h2:first-of-type{border-top:0;margin-top:.8em}
+  dl.id{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:0;margin:1em 0;border-top:1px solid var(--line)}
+  dl.id dt,dl.id dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+  dl.id dt{font-weight:600;color:var(--muted);font-size:.92rem;padding-right:14px}
+  dl.id dd .src{display:block}
+
+  .table-scroll{overflow-x:auto;margin:1em 0;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:.94rem}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;background:#f6f3ee}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+  tr.sub td:first-child{padding-left:26px;color:var(--muted)}
+
+  .missions{display:grid;gap:10px;margin:1em 0}
+  .mission{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .mission code{font:700 .8rem/1 ui-monospace,Consolas,monospace;background:var(--accent-soft);color:var(--accent);padding:3px 6px;border-radius:4px}
+  .mission p{margin:.4em 0 .3em}
+  .mission .meta{font-size:.85rem;color:var(--muted)}
+
+  /* Graphique des recettes */
+  .chart{margin:1.2em 0}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;margin-bottom:12px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .stack{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:4px 0 6px}
+  .stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden}
+  .stack-caption{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:18px}
+  .bar-row{margin:0 0 10px}
+  .bar-label{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
+  .bar-label b{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bar-track{height:12px;background:#f1eee8;border-radius:3px;margin-top:3px}
+  .bar{height:100%;border-radius:3px;min-width:3px}
+  .c-etat{background:var(--etat)} .c-taxe{background:var(--taxe)} .c-energie{background:var(--energie)} .c-autre{background:var(--autre)}
+
+  /* Chevauchements */
+  .overlaps{display:grid;gap:10px;margin:1em 0}
+  .overlap{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:4px}
+  .overlap .who{font-weight:600}
+  .overlap .topic{font-size:.85rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .overlap .why{font-size:.94rem}
+  .verdict{justify-self:start;font-size:.78rem;font-weight:700;border:1px dashed #b9b2a6;color:var(--muted);padding:2px 8px;border-radius:20px;margin-top:4px}
+  .verdicts{display:grid;gap:8px;margin:1em 0}
+  .verdicts div{padding:10px 14px;border-radius:8px;background:#f6f3ee}
+
+  .checks li{margin-bottom:.4em}
+
+  /* Questions au groupe */
+  .ask{background:var(--accent-soft);border:1px solid #cdd8ea;border-radius:12px;padding:6px 22px 18px;margin-top:56px}
+  .ask h2{border:0;margin-top:.8em;padding:0}
+  .ask ol li{margin-bottom:.7em}
+
+  .chip{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
+  .chip.ok{background:#e3f1ea;color:#1f6b47} .chip.mid{background:#fbf0d9;color:#8a5a00} .chip.no{background:#f6e1e1;color:#9a2f2f}
+  .status{display:grid;grid-template-columns:1fr auto;gap:0;margin:1em 0;border-top:1px solid var(--line)}
+  .status>span{padding:8px 0;border-bottom:1px solid var(--line)}
+  .status>span:nth-child(even){text-align:right}
+  .blocs td:first-child{font-weight:600}
+  .lane{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;background:var(--card)}
+  .lane b{display:block}
+  .rule{background:#f6f3ee;border-radius:8px;padding:12px 16px;margin:1em 0;font-size:.95rem}
+  footer{margin:56px 0 40px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    h1{font-size:1.7rem}
+    .fiche{padding:4px 14px 16px;border-radius:10px}
+    dl.id{grid-template-columns:1fr}
+    dl.id dt{border-bottom:0;padding-bottom:0}
+    .wrap{padding:0 14px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<p class="kicker">Groupe «&nbsp;En finir avec la bureaucratie&nbsp;» · proposition de travail · décembre 2026</p>
+<h1>Cartographier l’administration, une entité à la fois</h1>
+<p class="lede">Personne ne tient aujourd’hui une liste complète des entités publiques nationales avec, pour chacune, ses missions, ce qu’elle coûte et ce qu’elle obtient. Les informations existent, mais elles sont éparpillées dans des dizaines de documents officiels. L’idée est de les rassembler dans une base ouverte, puis de s’en servir pour repérer les doublons et mieux répartir l’argent public.</p>
+<p>Cette page montre à quoi ressemblerait le résultat, sur un exemple réel : <a href="#fiche">la fiche de l’Anah</a>. En bas, quelques <a href="#avis">questions sur lesquelles j’aimerais votre avis</a>.</p>
+
+<h2>Les étapes</h2>
+<p>Le projet avance par étapes courtes, chacune avec un livrable qu’on peut relire.</p>
+<ol class="steps">
+  <li><b>Étape 1 — La liste des entités.</b> Ministères, directions, opérateurs, agences, autorités indépendantes, organismes consultatifs : de l’ordre de 1&nbsp;000 à 2&nbsp;000 entités nationales. Sources ouvertes : référentiel de l’organisation administrative de l’État, répertoire Sirene, annexe budgétaire «&nbsp;Opérateurs de l’État&nbsp;». Livrable : un tableau avec un identifiant unique par entité (le SIREN quand il existe), son type, son ministère de tutelle et la règle qui la fait entrer ou non dans le périmètre.</li>
+  <li><b>Étape 2 — Une fiche par entité, remplie bloc par bloc.</b> Chaque bloc est une tâche séparée, avec ses sources et son niveau de difficulté (tableau ci-dessous). Une fiche peut être utile avant d’être complète : chaque bloc affiche son état.</li>
+  <li><b>Étape 3 — Les chevauchements.</b> L’unité de comparaison est la mission, rattachée au texte qui la fixe. Deux entités aux missions proches forment un lot, analysé jusqu’à un verdict, sur le modèle de Code du travail 2.0 : à missions constantes, quelle est l’organisation la plus simple&nbsp;?</li>
+  <li><b>Étape 4 — Les propositions.</b> Rédigées à part, pour que la base factuelle reste neutre et réutilisable par n’importe qui.</li>
+</ol>
+
+<h3>Les blocs d’une fiche</h3>
+<div class="table-scroll"><table class="blocs">
+  <thead><tr><th>Bloc</th><th>Sources principales</th><th>Difficulté</th></tr></thead>
+  <tbody>
+    <tr><td>Identité</td><td>Sirene, référentiel de l’administration, textes de création</td><td><span class="chip ok">facile</span></td></tr>
+    <tr><td>Direction et organigramme</td><td>Site de l’entité, rapport d’activité, nominations au Journal officiel</td><td><span class="chip mid">variable</span></td></tr>
+    <tr><td>Missions</td><td>Code ou décret constitutif, documents budgétaires</td><td><span class="chip mid">moyen</span></td></tr>
+    <tr><td>Moyens et recettes</td><td>Jaune «&nbsp;Opérateurs&nbsp;», compte financier, rapport d’activité</td><td><span class="chip mid">moyen</span></td></tr>
+    <tr><td>Budget par mission</td><td>Rapport d’activité, actions des programmes budgétaires</td><td><span class="chip no">difficile</span></td></tr>
+    <tr><td>Résultats</td><td>Indicateurs des projets et rapports annuels de performances, Cour des comptes, inspections</td><td><span class="chip mid">moyen</span></td></tr>
+    <tr><td>Démarches et usagers</td><td>Formulaires (cerfa), délais publiés, rapports de contrôle</td><td><span class="chip mid">moyen</span></td></tr>
+    <tr><td>Numérique</td><td>Sites de l’entité, déclarations d’accessibilité, investissements informatiques</td><td><span class="chip ok">facile</span></td></tr>
+    <tr><td>Chevauchements</td><td>Analyse croisée des fiches</td><td><span class="chip no">difficile</span></td></tr>
+  </tbody>
+</table></div>
+
+<h3>Trois verdicts possibles pour un lot</h3>
+<div class="verdicts">
+  <div><b>Garder distinct</b> : les deux entités ont de bonnes raisons de travailler sur le même sujet.</div>
+  <div><b>Regrouper</b> : les missions se recouvrent et pourraient être portées par une seule structure.</div>
+  <div><b>Arbitrage requis</b> : les faits ne suffisent pas, c’est un choix politique.</div>
+</div>
+
+<h3>Chantiers proposés en parallèle, à discuter</h3>
+<div class="lane"><b>Parcours des usagers</b>Ce que vit un citoyen ou une entreprise pour une démarche : étapes, délais, coûts, administrations concernées. Relié aux fiches par l’identifiant de l’entité et le numéro de formulaire.</div>
+<div class="lane"><b>Dépenses des élus</b>Les notes de frais des élus locaux et des agents publics sont des documents administratifs communicables à toute personne qui les demande (Conseil d’État, 8 février 2023, n° 452521). On pourrait organiser les demandes, publier les réponses et suivre les refus.</div>
+<p>Calendrier envisagé : environ quatre mois, avec un point d’étape toutes les deux semaines.</p>
+
+<div class="part" id="fiche">
+  <p class="kicker">Fiche exemple</p>
+  <h2>Anah — Agence nationale de l’habitat</h2>
+  <p>Rédigée à partir de documents officiels consultés les 16 et 17 décembre 2026. Version 2, enrichie après les premiers retours du groupe.</p>
+</div>
+
+<article class="fiche">
+
+<h2>À quoi sert cette fiche</h2>
+<p>Elle répond à cinq questions : qui est l’entité, ce qu’elle doit faire, ce qu’elle coûte, ce qu’elle obtient, et avec qui elle risque de faire doublon.</p>
+<p>L’Anah sert d’exemple parce qu’elle réunit les cas difficiles. Ses missions sont fixées par la loi. Son budget est fait surtout d’aides redistribuées. Ses indicateurs de performance sont déjà publiés. Et plusieurs acteurs interviennent sur les mêmes sujets qu’elle.</p>
+<p>Règles de rédaction, les mêmes pour toutes les fiches :</p>
+<ul>
+  <li><span class="tag fait">FAIT</span> chiffre ou texte tiré d’une source officielle, avec son année et son lien.</li>
+  <li><span class="tag analyse">ANALYSE</span> lecture construite à partir des faits, toujours signalée comme telle.</li>
+  <li>Aucune recommandation de suppression ou de fusion dans la fiche. La fiche décrit ; les décisions viennent après, dans une version séparée.</li>
+  <li>On n’additionne jamais des montants d’années ou de sources différentes.</li>
+  <li>Les noms et fonctions sont repris tels que l’entité les publie elle-même, avec la date et le lien. Pas de salaire individuel s’il n’est pas publié officiellement, pas d’appréciation sur les personnes.</li>
+</ul>
+
+<h3>État de la fiche</h3>
+<div class="status">
+  <span>Identité</span><span><span class="chip ok">sourcé</span></span>
+  <span>Direction et organigramme</span><span><span class="chip ok">sourcé</span></span>
+  <span>Rémunération des dirigeants</span><span><span class="chip no">non publiée</span></span>
+  <span>Missions</span><span><span class="chip mid">articles de loi à rattacher</span></span>
+  <span>Budget par mission</span><span><span class="chip mid">partiel</span></span>
+  <span>Moyens et recettes</span><span><span class="chip ok">sourcé</span></span>
+  <span>Résultats</span><span><span class="chip ok">sourcé</span></span>
+  <span>Démarches et usagers</span><span><span class="chip mid">partiel</span></span>
+  <span>Numérique</span><span><span class="chip ok">sourcé</span></span>
+  <span>Chevauchements</span><span><span class="chip mid">pistes, sans verdict</span></span>
+</div>
+
+<h2>Identité</h2>
+<p>L’Anah est un établissement public administratif de l’État, créé en 1971, qui distribue les aides à la rénovation du parc de logements privés. Elle n’a pas de réseau local propre : ses aides sont instruites par des services de l’État et des collectivités.</p>
+<dl class="id">
+  <dt>Nom</dt><dd>Agence nationale de l’habitat (Anah)<span class="src"><a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026, p. 125</a></span></dd>
+  <dt>Identifiant</dt><dd>SIREN 180 067 027, catégorie juridique 7389<span class="src"><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/180067027">Annuaire des entreprises</a></span></dd>
+  <dt>Statut</dt><dd>Établissement public administratif de l’État<span class="src"><a href="https://www.doctrine.fr/l/texts/codes/LEGITEXT000006074096/articles/LEGIARTI000006897149?version=LEGIARTI000052830182">CCH, art. R. 321-1</a></span></dd>
+  <dt>Création</dt><dd>1971<span class="src"><a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026, p. 125</a></span></dd>
+  <dt>Base légale</dt><dd>Code de la construction et de l’habitation, art. L. 321-1 et suivants, R. 321-1 à R. 321-36<span class="src"><a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026, p. 125</a></span></dd>
+  <dt>Tutelle</dt><dd>Ministres chargés du logement, de l’énergie, du budget et de l’économie<span class="src"><a href="https://www.doctrine.fr/l/texts/codes/LEGITEXT000006074096/articles/LEGIARTI000006897149?version=LEGIARTI000052830182">CCH, art. R. 321-1</a></span></dd>
+  <dt>Gouvernance</dt><dd>Décret n° 2009-1625 du 24 décembre 2009, modifié en 2023. Conseil d’administration de 30 membres en trois collèges : État, élus, personnalités qualifiées<span class="src"><a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026, p. 126-127</a></span></dd>
+  <dt>Programme budgétaire</dt><dd>P135 «&nbsp;Urbanisme, territoires et amélioration de l’habitat&nbsp;» (chef de file)<span class="src"><a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026, p. 123</a></span></dd>
+  <dt>Instruction locale des aides</dt><dd>88 délégations locales au sein des directions départementales des territoires (DDT) et 83 collectivités délégataires<span class="src"><a href="https://www.vie-publique.fr/files/rapport/pdf/303314.pdf">Cour des comptes, mai 2026, p. 25</a></span></dd>
+</dl>
+
+<h2>Direction et organigramme</h2>
+<p>L’Anah publie son <a href="https://www.anah.gouv.fr/document/organigramme-fonctionnel-de-l-anah">organigramme fonctionnel</a> (octobre 2026), avec les noms des responsables jusqu’au niveau des adjoints. Il compte une direction générale, neuf directions et un secrétariat général.</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>Entité</th><th>Responsable</th><th>Adjoint(e)</th></tr></thead>
+  <tbody>
+    <tr><td>Direction générale</td><td>Pierre Cunéo, directeur général depuis octobre 2026</td><td>Grégoire Frèrejacques, directeur général adjoint</td></tr>
+    <tr><td>Cabinet</td><td>Mathieu Przybylski, directeur de cabinet</td><td>—</td></tr>
+    <tr><td>Secrétariat général (pilotage stratégique)</td><td>Mathieu Przybylski, par intérim</td><td>Fatima Halla</td></tr>
+    <tr><td>Ressources humaines</td><td>Véronique Bonche-Alquier</td><td>Inès Gazzini-Allard</td></tr>
+    <tr><td>Communication</td><td>Martin Lagane</td><td>Agnès Garderet</td></tr>
+    <tr><td>Affaires financières et comptables</td><td>Etienne Duvivier, directeur et agent comptable</td><td>Kadda Amara, Béatrice Champagne-Konnert (un poste d’adjoint en recrutement)</td></tr>
+    <tr><td>Systèmes d’information et numérique</td><td>Hamid Boukhlouf</td><td>Rami Nabid</td></tr>
+    <tr><td>Affaires juridiques</td><td>Laure Mena</td><td>Philippe Lacroix, Solène Legave</td></tr>
+    <tr><td>Expertise et politiques publiques</td><td>Oriane Raulet</td><td>Paul Levi</td></tr>
+    <tr><td>Stratégies et relations territoriales</td><td>Émilie Jeannesson-Mange</td><td>Didier Bravaccini</td></tr>
+    <tr><td>Distribution des aides</td><td>Alexa Guena-Andersson</td><td>—</td></tr>
+    <tr><td>Maîtrise des risques (contrôles, audit, lutte contre la fraude)</td><td>Tarik Bounit</td><td>Salah Hmam</td></tr>
+  </tbody>
+</table></div>
+<p class="src">Sources : <a href="https://www.anah.gouv.fr/document/organigramme-fonctionnel-de-l-anah">organigramme fonctionnel de l’Anah, octobre 2026</a> ; <a href="https://www.anah.gouv.fr/anah/organisation/siege">page «&nbsp;Le siège&nbsp;» du site de l’Anah</a>. Pierre Cunéo a succédé à Valérie Mancret-Taylor (<a href="https://www.ecologie.gouv.fr/presse/nomination-pierre-cuneo-poste-directeur-general-lagence-nationale-lhabitat-anah">communiqué de nomination, septembre 2026</a>).</p>
+<p><b>Conseil d’administration.</b> Présidé par Thierry Repentin, maire de Chambéry. Environ 30 membres titulaires en trois collèges, dont la liste nominative est publiée par l’Anah (<a href="https://www.anah.gouv.fr/anah/organisation/gouvernance">composition du conseil d’administration</a> ; <a href="https://www.vie-publique.fr/files/rapport/pdf/304191.pdf">rapport d’activité 2025, p. 58-60</a>). Y siègent notamment les directeurs des administrations de tutelle et la directrice générale de l’ANRU.</p>
+<p><b>Rémunérations.</b> Celle du directeur général est fixée par arrêté ministériel et n’est pas publiée. Aucune rémunération individuelle n’a été trouvée dans les sources publiques. En moyenne, un emploi de l’Anah coûte environ 81&nbsp;000 € par an, charges comprises (24,6 M€ de dépenses de personnel pour 303 emplois en 2025, calcul fait pour cette fiche).</p>
+<div class="analyse-box"><span class="tag analyse">ANALYSE</span>
+<p>Le directeur de cabinet assure aussi l’intérim du secrétariat général. La direction de la maîtrise des risques porte un service dédié à la lutte contre la fraude : c’est là qu’il faudrait chercher le taux de fraude qui manque aux indicateurs officiels. Le «&nbsp;programme nouveau modèle de distribution&nbsp;» inscrit dans l’organigramme indique une réorganisation en cours de l’instruction des aides.</p></div>
+
+<h2>Missions</h2>
+<p>L’Anah a sept missions, toutes centrées sur le logement privé. Chacune reçoit un numéro stable : c’est ce numéro qu’on compare ensuite aux missions des autres entités.</p>
+<div class="missions">
+  <div class="mission"><code>ANAH-M1</code><p>Rénovation énergétique : aides MaPrimeRénov’ et pilotage national du réseau France Rénov’ depuis le 1<sup>er</sup> janvier 2022 (loi n° 2021-1104 du 22 août 2021)</p><div class="meta">Pour : ménages propriétaires · Comment : subventions, pilotage d’un réseau, agrément des accompagnateurs</div></div>
+  <div class="mission"><code>ANAH-M2</code><p>Copropriétés : aides aux travaux, repérage et accompagnement des copropriétés fragiles ou en difficulté (Plan Initiative Copropriétés 2018-2028)</p><div class="meta">Pour : syndicats de copropriétaires · Comment : subventions, ingénierie</div></div>
+  <div class="mission"><code>ANAH-M3</code><p>Habitat indigne : études pour les collectivités, aides aux propriétaires et aux bailleurs, résorption de l’habitat insalubre</p><div class="meta">Pour : collectivités, propriétaires, bailleurs · Comment : subventions</div></div>
+  <div class="mission"><code>ANAH-M4</code><p>Perte d’autonomie : MaPrimeAdapt’ depuis le 1<sup>er</sup> janvier 2024</p><div class="meta">Pour : ménages âgés ou handicapés · Comment : subventions</div></div>
+  <div class="mission"><code>ANAH-M5</code><p>Logement privé à vocation sociale : conventions à loyer maîtrisé (Loc’Avantages)</p><div class="meta">Pour : bailleurs privés · Comment : convention ouvrant un avantage fiscal</div></div>
+  <div class="mission"><code>ANAH-M6</code><p>Centres anciens : ingénierie des opérations programmées (OPAH) et participation à Action cœur de ville, Petites villes de demain, France ruralités</p><div class="meta">Pour : collectivités · Comment : subventions d’ingénierie</div></div>
+  <div class="mission"><code>ANAH-M7</code><p>Centres d’hébergement : études et travaux d’humanisation</p><div class="meta">Pour : gestionnaires de centres · Comment : subventions</div></div>
+</div>
+<p class="src">La liste vient du <a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026, p. 125</a>. Il reste à rattacher chaque mission à l’article du code qui la fixe : c’est le premier travail d’un lot.</p>
+
+<h3>Budget par mission (engagements 2025)</h3>
+<p>Le budget de l’Anah n’est pas présenté par mission. Le rapport d’activité permet d’en reconstituer une partie. Les lignes se recoupent : il ne faut pas les additionner.</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>Mission</th><th>Dispositif</th><th class="num">Engagé en 2025</th></tr></thead>
+  <tbody>
+    <tr><td>ANAH-M1 (et M2)</td><td>Ensemble des aides à la rénovation énergétique (87 % des aides)</td><td class="num">3 812,6 M€</td></tr>
+    <tr class="sub"><td>ANAH-M2</td><td>dont MaPrimeRénov’ Copropriété (52 638 logements)</td><td class="num">516,6 M€</td></tr>
+    <tr><td>ANAH-M1</td><td>Pactes territoriaux France Rénov’</td><td class="num">55 M€</td></tr>
+    <tr><td>ANAH-M4</td><td>MaPrimeAdapt’ (36 041 logements)</td><td class="num">220 M€</td></tr>
+    <tr><td>ANAH-M3</td><td>Résorption de l’habitat insalubre et restauration immobilière (64 opérations)</td><td class="num">24,1 M€</td></tr>
+    <tr><td>ANAH-M6 (et autres)</td><td>Ingénierie, dont 84,4 M€ d’accompagnement des ménages et 13,5 M€ pour les copropriétés en difficulté</td><td class="num">189,9 M€</td></tr>
+    <tr><td>ANAH-M7</td><td>Humanisation des centres d’hébergement</td><td class="num">10,3 M€</td></tr>
+    <tr><td>ANAH-M5</td><td>Loc’Avantages : l’avantage est une réduction d’impôt, qui n’apparaît pas dans le budget de l’Anah</td><td class="num">non chiffré</td></tr>
+  </tbody>
+</table></div>
+<p class="src">Source : <a href="https://www.vie-publique.fr/files/rapport/pdf/304191.pdf">rapport d’activité 2025, p. 85-86</a>.</p>
+<div class="analyse-box"><span class="tag analyse">ANALYSE</span>
+<p>Près de 9 euros sur 10 vont à la rénovation énergétique. La mission ANAH-M5 coûte surtout en impôts non perçus : son coût est porté par le budget de l’État sous forme de dépense fiscale. Une fiche complète doit donc aussi relever les dépenses fiscales rattachées à l’entité.</p></div>
+
+<h2>Moyens</h2>
+<p>En 2025, l’Anah a engagé 4,39 Md€ d’aides avec 303 emplois en équivalent temps plein ; son personnel lui a coûté 24,6 M€, soit 0,56 % des aides engagées. Les aides engagées sont des promesses sur plusieurs années : elles ne se comparent pas aux recettes encaissées dans l’année.</p>
+
+<h3>Effectifs</h3>
+<div class="table-scroll"><table>
+  <thead><tr><th>Mesure</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Emplois rémunérés par l’Anah (ETPT)</td><td class="num">280</td><td class="num">303</td><td class="num">—</td><td><a href="https://www.vie-publique.fr/files/rapport/pdf/304191.pdf">Rapport d’activité 2025, p. 89</a></td></tr>
+    <tr><td>Plafond d’emplois voté (ETPT sous plafond)</td><td class="num">—</td><td class="num">285</td><td class="num">287 (projet de loi)</td><td><a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026, p. 123 et 128</a></td></tr>
+  </tbody>
+</table></div>
+<p>Les agents des 88 délégations locales en DDT et des 83 collectivités délégataires instruisent les aides mais ne sont pas comptés dans ces effectifs.</p>
+
+<h3>Dépenses engagées en 2025</h3>
+<div class="table-scroll"><table>
+  <thead><tr><th>Poste</th><th>Type de dépense</th><th class="num">Montant</th></tr></thead>
+  <tbody>
+    <tr><td>Aides aux propriétaires (occupants, bailleurs, copropriétés)</td><td>Intervention</td><td class="num">4 164 M€</td></tr>
+    <tr class="sub"><td>dont MaPrimeRénov’ (307 731 logements)</td><td>Intervention</td><td class="num">3 812,6 M€</td></tr>
+    <tr><td>Ingénierie versée aux collectivités</td><td>Intervention</td><td class="num">189,9 M€</td></tr>
+    <tr><td>Résorption de l’habitat insalubre</td><td>Intervention</td><td class="num">24 M€</td></tr>
+    <tr><td>Humanisation des centres d’hébergement</td><td>Intervention</td><td class="num">10,3 M€</td></tr>
+    <tr class="total"><td>Total des aides engagées</td><td>Intervention</td><td class="num">4 388,6 M€</td></tr>
+    <tr><td>Personnel</td><td>Personnel</td><td class="num">24,6 M€</td></tr>
+    <tr><td>Investissement (surtout informatique)</td><td>Investissement</td><td class="num">31,8 M€</td></tr>
+    <tr><td>Communication</td><td>Fonctionnement</td><td class="num">7,6 M€</td></tr>
+  </tbody>
+</table></div>
+<p class="src">Source : <a href="https://www.vie-publique.fr/files/rapport/pdf/304191.pdf">rapport d’activité 2025, p. 64-65 et 84-89</a>. Le fonctionnement total de 2025 reste à relever dans le compte financier. Le budget de communication a été divisé par deux (14,3 M€ en 2024, 7,6 M€ en 2025), en application d’un moratoire décidé dans le cadre de la mission «&nbsp;État efficace&nbsp;» en octobre 2025 (p. 89).</p>
+
+<div class="analyse-box"><span class="tag analyse">ANALYSE</span>
+<p>Diviser le budget par l’effectif donnerait 14,5 M€ par agent, un chiffre absurde : près de 99 % de l’argent est redistribué. C’est pour cela que chaque fiche sépare personnel, fonctionnement, investissement et intervention. Le vrai coût de gestion est aussi sous-estimé, car le temps des agents de l’État en DDT n’apparaît pas dans le budget de l’Anah.</p></div>
+
+<h3>Recettes encaissées en 2025</h3>
+<div class="chart" role="img" aria-label="Recettes encaissées par l’Anah en 2025 : 3 215 M€, dont 62 % de crédits du budget de l’État, 22 % de quotas carbone, 16 % venant des fournisseurs d’énergie.">
+  <div class="legend">
+    <span><i class="c-etat"></i>Crédits du budget de l’État</span>
+    <span><i class="c-taxe"></i>Taxe affectée (quotas carbone)</span>
+    <span><i class="c-energie"></i>Fournisseurs d’énergie</span>
+    <span><i class="c-autre"></i>Autres</span>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <div class="c-etat" style="width:62.4%">62 %</div>
+    <div class="c-taxe" style="width:21.8%">22 %</div>
+    <div class="c-energie" style="width:15.6%">16 %</div>
+    <div class="c-autre" style="width:0.2%"></div>
+  </div>
+  <div class="stack-caption"><span>Total : 3 215 M€</span><span>37 % hors crédits de l’État</span></div>
+
+  <div class="bar-row"><div class="bar-label"><span>Programme 135, aides à la pierre</span><b>1 105 M€</b></div><div class="bar-track"><div class="bar c-etat" style="width:100%"></div></div></div>
+  <div class="bar-row"><div class="bar-label"><span>Programme 135, MaPrimeRénov’ (fléché)</span><b>717,7 M€</b></div><div class="bar-track"><div class="bar c-etat" style="width:64.9%"></div></div></div>
+  <div class="bar-row"><div class="bar-label"><span>Enchères de quotas carbone</span><b>700 M€</b></div><div class="bar-track"><div class="bar c-taxe" style="width:63.3%"></div></div></div>
+  <div class="bar-row"><div class="bar-label"><span>Certificats d’économies d’énergie</span><b>403,3 M€</b></div><div class="bar-track"><div class="bar c-energie" style="width:36.5%"></div></div></div>
+  <div class="bar-row"><div class="bar-label"><span>Subvention pour charges de service public</span><b>146 M€</b></div><div class="bar-track"><div class="bar c-etat" style="width:13.2%"></div></div></div>
+  <div class="bar-row"><div class="bar-label"><span>Programme Mon Accompagnateur Rénov’</span><b>100 M€</b></div><div class="bar-track"><div class="bar c-energie" style="width:9%"></div></div></div>
+  <div class="bar-row"><div class="bar-label"><span>Subvention pour charges d’investissement</span><b>36,8 M€</b></div><div class="bar-track"><div class="bar c-etat" style="width:3.3%"></div></div></div>
+  <div class="bar-row"><div class="bar-label"><span>Autres recettes (calculées par différence)</span><b>6,6 M€</b></div><div class="bar-track"><div class="bar c-autre" style="width:0.6%"></div></div></div>
+</div>
+<p class="src">Source : <a href="https://www.vie-publique.fr/files/rapport/pdf/304191.pdf">rapport d’activité 2025 de l’Anah, p. 88-89</a>. Recettes encaissées en 2025, en M€ ; «&nbsp;autres&nbsp;» calculé par différence avec le total de 3 215 M€.</p>
+
+<div class="analyse-box"><span class="tag analyse">ANALYSE</span>
+<p>La ligne de l’Anah dans le budget de l’État ne montre qu’une partie de l’argent qu’elle gère : les quotas carbone et les certificats d’économies d’énergie passent à côté. Une fiche doit donc relever toutes les recettes. Pour 2026, le projet de loi de finances prévoit 1 535 M€ de crédits de paiement sur le programme 135, contre 2 035 M€ votés pour 2025 (<a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026, p. 128</a>).</p></div>
+
+<h2>Résultats</h2>
+<p>En 2025, l’Anah a financé la rénovation de 379 428 logements, pour 8,05 Md€ de travaux (<a href="https://www.vie-publique.fr/files/rapport/pdf/304191.pdf">rapport d’activité 2025, p. 83</a>). Ses indicateurs officiels mesurent surtout le volume et le ciblage, pas le coût de chaque résultat obtenu.</p>
+
+<h3>Indicateurs de performance officiels</h3>
+<div class="table-scroll"><table>
+  <thead><tr><th>Indicateur (PAP 2026, programme 135)</th><th>Réalisé</th><th class="num">Cible 2026</th></tr></thead>
+  <tbody>
+    <tr><td>3.1 Part des logements indignes ou très dégradés financés dans des opérations programmées</td><td>70 % (2023), 86 % (2024)</td><td class="num">75 %</td></tr>
+    <tr><td>3.1 Logements traités en copropriétés dégradées</td><td>21 073 en 2024, pour une cible de 25 000</td><td class="num">29 000</td></tr>
+    <tr><td>3.2 Part des dossiers MaPrimeRénov’ accompagnés gagnant au moins 3 classes de DPE</td><td>80 % (2024)</td><td class="num">75 %</td></tr>
+    <tr><td>3.3 Part des ménages modestes ou très modestes parmi les bénéficiaires de MaPrimeRénov’</td><td>Pas encore publié</td><td class="num">68 %</td></tr>
+    <tr><td>4.1 Économies d’énergie conventionnelles par logement (MaPrimeRénov’ par geste)</td><td>6,0 MWh/an (2024)</td><td class="num">5,8 MWh/an</td></tr>
+    <tr><td>4.1 Émissions de CO<sub>2</sub> évitées par logement (MaPrimeRénov’ par geste)</td><td>2,5 t/an (2024)</td><td class="num">2,6 t/an</td></tr>
+  </tbody>
+</table></div>
+<p class="src">Source : <a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026, p. 77-80</a>.</p>
+
+<h3>Évaluation externe</h3>
+<p>La <a href="https://www.vie-publique.fr/files/rapport/pdf/303314.pdf">Cour des comptes (mai 2026)</a> a évalué Mon Accompagnateur Rénov’, l’accompagnement obligatoire des rénovations d’ampleur depuis 2024. Elle juge que le dispositif a globalement atteint ses objectifs, avec des imperfections.</p>
+<ul>
+  <li>1 500 structures agréées au 30 juin 2025, dont deux tiers de nouveaux acteurs, soit environ 4 000 accompagnateurs.</li>
+  <li>226 M€ prévus sur 2024-2026 pour 160 600 accompagnements ; 152 000 dossiers déjà déposés au 30 juin 2025.</li>
+  <li>Guichet des rénovations d’ampleur suspendu du 23 juin au 30 septembre 2025, faute de budget et par crainte des fraudes.</li>
+  <li>588 signalements à la DGCCRF et 18 agréments suspendus ou retirés, sans fraude massive identifiée sur ce dispositif.</li>
+</ul>
+<p>Le <a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026 (p. 126)</a> relève aussi une hausse de 7 % du coût des travaux de rénovation d’ampleur, contre environ 2 % d’inflation.</p>
+
+<div class="analyse-box"><span class="tag analyse">ANALYSE</span>
+<p>Deux cibles 2026 sont plus basses que le dernier résultat (3.1 et 3.2) ; pour la 3.2, le PAP l’explique par le changement des règles en septembre 2025. Les économies d’énergie sont calculées par des coefficients, pas mesurées sur les factures. Aucun indicateur ne suit le coût public par MWh économisé, le délai d’instruction ou le taux de fraude. Ce sont les indicateurs que le projet proposerait d’ajouter.</p></div>
+
+<h2>Démarches et usagers</h2>
+<ul>
+  <li>L’agrément des accompagnateurs Mon Accompagnateur Rénov’ est instruit par le siège ou par les délégations locales. Le délai d’instruction est de quatre mois depuis un décret du 21 novembre 2025 (trois auparavant), pour un agrément de cinq ans au plus (<a href="https://www.vie-publique.fr/files/rapport/pdf/303314.pdf">Cour des comptes, mai 2026</a>).</li>
+  <li>Le guichet des rénovations d’ampleur a été fermé du 23 juin au 30 septembre 2025. L’Anah a ajouté 2,9 M€ à sa relation usagers pour répondre aux questions sur le devenir de MaPrimeRénov’ après la fermeture (<a href="https://www.vie-publique.fr/files/rapport/pdf/304191.pdf">rapport d’activité 2025, p. 89</a>).</li>
+  <li>Le délai d’instruction d’un dossier MaPrimeRénov’ n’est pas publié.</li>
+</ul>
+<p class="muted">Ce bloc sera relié au chantier «&nbsp;parcours des usagers&nbsp;» : chaque démarche citée renverra aux entités qui interviennent.</p>
+
+<h2>Numérique</h2>
+<div class="table-scroll"><table>
+  <thead><tr><th>Site</th><th>Accessibilité déclarée</th><th>Taux RGAA</th><th>Audit</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://www.anah.gouv.fr/declaration-accessibilite">anah.gouv.fr</a></td><td>Non conforme</td><td class="num">71,43 %</td><td>Déclaration du 17 juillet 2026</td></tr>
+    <tr><td><a href="https://france-renov.gouv.fr/declaration-d-accessibilite">france-renov.gouv.fr</a></td><td>Partiellement conforme</td><td class="num">98,30 %</td><td>6 avril 2023</td></tr>
+    <tr><td>monprojet.anah.gouv.fr</td><td colspan="3">Redirige vers France Rénov’</td></tr>
+  </tbody>
+</table></div>
+<p>L’Anah a engagé 31,8 M€ d’investissements en 2025, surtout informatiques. Le projet «&nbsp;Passerelle&nbsp;» a reçu 3,5 M€ d’autorisations d’engagement, en hausse de 438 % (<a href="https://www.vie-publique.fr/files/rapport/pdf/304191.pdf">rapport d’activité 2025, p. 89</a>).</p>
+<p class="muted">Ce bloc repose sur des informations que les entités publient elles-mêmes. On ne teste pas la sécurité des sites.</p>
+
+<h2>Chevauchements à examiner</h2>
+<p>Neuf zones où l’Anah partage un sujet avec d’autres acteurs publics. Ce sont des pistes, pas des conclusions : deux entités peuvent avoir de bonnes raisons de travailler sur le même sujet. Chaque ligne devient un lot, que des contributeurs analysent jusqu’à un verdict.</p>
+<div class="overlaps">
+  <div class="overlap"><span class="topic">Instruction des aides</span><span class="who">Anah, DDT (88 délégations locales), 83 collectivités délégataires</span><span class="why">Trois types d’instructeurs pour la même aide ; la Cour des comptes juge le pilotage «&nbsp;plus complexe&nbsp;».</span><span class="verdict">Verdict : à analyser</span></div>
+  <div class="overlap"><span class="topic">Conseil aux ménages</span><span class="who">Anah, Espaces Conseils France Rénov’ (collectivités), accompagnateurs agréés</span><span class="why">Un ménage peut aller chez un accompagnateur sans passer par l’Espace Conseil ; l’Anah ne mesure pas cette part.</span><span class="verdict">Verdict : à analyser</span></div>
+  <div class="overlap"><span class="topic">Agrément des accompagnateurs</span><span class="who">DREAL, DDT</span><span class="why">Instruit par la DREAL dans 6 régions, par les DDT dans 7.</span><span class="verdict">Verdict : à analyser</span></div>
+  <div class="overlap"><span class="topic">Service public de la rénovation</span><span class="who">Anah, ADEME</span><span class="why">Missions transférées de l’ADEME à l’Anah ; label RGE délivré par le ministère et l’ADEME.</span><span class="verdict">Verdict : à analyser</span></div>
+  <div class="overlap"><span class="topic">Copropriétés dégradées, habitat indigne</span><span class="who">Anah, ANRU</span><span class="why">Le programme de renouvellement urbain traite aussi l’habitat dégradé ; l’ANRU siège au conseil de l’Anah.</span><span class="verdict">Verdict : à analyser</span></div>
+  <div class="overlap"><span class="topic">Centres anciens</span><span class="who">Anah, ANCT</span><span class="why">Action cœur de ville et Petites villes de demain sont portés par l’ANCT, l’Anah y finance l’habitat.</span><span class="verdict">Verdict : à analyser</span></div>
+  <div class="overlap"><span class="topic">Accueil de proximité</span><span class="who">Anah, ANCT (France Services), Espaces Conseils France Rénov’</span><span class="why">L’Anah verse 3,9 M€ aux Maisons France Services, relais d’information à côté des Espaces Conseils France Rénov’ qu’elle finance déjà.</span><span class="verdict">Verdict : à analyser</span></div>
+  <div class="overlap"><span class="topic">Centres d’hébergement</span><span class="who">Anah, DIHAL</span><span class="why">Pilotage par la DIHAL, programmation des aides par l’Anah.</span><span class="verdict">Verdict : à analyser</span></div>
+  <div class="overlap"><span class="topic">Financement des mêmes travaux</span><span class="who">MaPrimeRénov’, certificats d’économies d’énergie, éco-prêt à taux zéro</span><span class="why">Trois outils publics pour un même chantier, gérés par des acteurs différents.</span><span class="verdict">Verdict : à analyser</span></div>
+</div>
+<p class="src">Sources : <a href="https://www.vie-publique.fr/files/rapport/pdf/303314.pdf">Cour des comptes, mai 2026, p. 23-25</a> ; <a href="https://www.vie-publique.fr/files/rapport/pdf/304191.pdf">rapport d’activité 2025, p. 88</a> ; <a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">PAP 2026, p. 79 et 126-127</a>.</p>
+
+<h2>Points à vérifier</h2>
+<p>Huit points restent ouverts avant que cette fiche puisse être considérée comme relue. Une fiche montre aussi ce qu’on ne sait pas encore.</p>
+<ul class="checks">
+  <li>Texte en vigueur de l’article L. 321-1 non lu : Légifrance refuse l’accès automatisé. L’article R. 321-1 a été lu sur Doctrine (version du 23 novembre 2025).</li>
+  <li>Plafond d’emplois 2025 : 285 ETPT selon le PAP, 287 selon le rapport d’activité.</li>
+  <li>Date de création : 1971 selon le PAP, 1983 dans le répertoire Sirene.</li>
+  <li>Budget 2026 : chiffres du projet de loi de finances, pas de la loi votée.</li>
+  <li>MaPrimeAdapt’ : 36 041 logements financés (p. 86) ou 36 740 adaptés (p. 31) selon la page du rapport d’activité.</li>
+  <li>Organigramme : neuf directions et un secrétariat général sur le document d’octobre 2026, dix directions annoncées sur la page «&nbsp;Le siège&nbsp;».</li>
+  <li>Rémunération du directeur général : non publiée ; une demande d’accès au document est possible.</li>
+  <li>Non trouvés : le coût total de fonctionnement 2025 et le coût des agents de l’État qui instruisent les aides en DDT.</li>
+</ul>
+
+<h2>Sources</h2>
+<p class="muted">Consultées les 16 et 17 décembre 2026.</p>
+<ul>
+  <li><a href="https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf">Projet annuel de performances 2026, mission Cohésion des territoires</a> (annexe au projet de loi de finances pour 2026)</li>
+  <li><a href="https://www.vie-publique.fr/files/rapport/pdf/304191.pdf">Anah, rapport d’activité 2025</a></li>
+  <li><a href="https://www.vie-publique.fr/files/rapport/pdf/303314.pdf">Cour des comptes, Le dispositif Mon Accompagnateur Rénov’ mis en œuvre par l’Anah, mai 2026</a></li>
+  <li><a href="https://www.doctrine.fr/l/texts/codes/LEGITEXT000006074096/articles/LEGIARTI000006897149?version=LEGIARTI000052830182">Code de la construction et de l’habitation, art. R. 321-1 (Doctrine)</a></li>
+  <li><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/180067027">Annuaire des entreprises, fiche SIREN 180 067 027</a></li>
+  <li><a href="https://www.anah.gouv.fr/document/organigramme-fonctionnel-de-l-anah">Anah, organigramme fonctionnel, octobre 2026</a> ; pages <a href="https://www.anah.gouv.fr/anah/organisation/siege">Le siège</a> et <a href="https://www.anah.gouv.fr/anah/organisation/gouvernance">Gouvernance</a></li>
+  <li>Déclarations d’accessibilité de <a href="https://www.anah.gouv.fr/declaration-accessibilite">anah.gouv.fr</a> et de <a href="https://france-renov.gouv.fr/declaration-d-accessibilite">france-renov.gouv.fr</a></li>
+</ul>
+
+</article>
+
+<section class="ask" id="avis">
+  <h2>Ce sur quoi j’aimerais votre avis</h2>
+  <p>Merci pour les premiers retours : cette version en tient compte (organigramme, budget par mission, numérique, démarches). Répondez directement dans le groupe, même en une ligne.</p>
+  <ol>
+    <li><b>Les blocs de la fiche.</b> Il en manque, ou il y en a de trop&nbsp;?</li>
+    <li><b>L’étape 1.</b> Qui veut s’occuper de la liste des entités&nbsp;? C’est la base de tout le reste.</li>
+    <li><b>Les chantiers parallèles.</b> Qui porterait les parcours des usagers, et les dépenses des élus&nbsp;?</li>
+    <li><b>Votre participation.</b> Récupération de données, relecture de fiches, agents, puissance de calcul : qui fait quoi&nbsp;?</li>
+  </ol>
+</section>
+
+<footer>
+  Page de travail, décembre 2026. Fiche rédigée avec l’aide d’une IA à partir des documents officiels cités ; chaque chiffre renvoie à sa source. Les erreurs signalées seront corrigées.
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,499 @@
+#!/usr/bin/env python3
+"""Orchestrateur des lots « En finir avec la bureaucratie ».
+
+À chaque passage (GitHub Actions : nouvelle issue, PR, push sur main, et toutes les 10 minutes) :
+  1. relit les issues « [agent] … » et les PR modifiées depuis le dernier passage ;
+  2. met à jour l'état de chaque lot (attribué, en relecture, intégré, expiré, abandonné) ;
+  3. attribue un lot libre à chaque nouvelle demande ;
+  4. calcule le classement des contributeurs et l'avancement ;
+  5. publie le tout dans etat.json sur la branche « etat », que lit le site.
+
+Variables d'environnement : GITHUB_REPOSITORY, GITHUB_TOKEN, BAIL_HEURES (72),
+MAX_LOTS_ACTIFS (3), SIMULATION=1 pour ne rien écrire sur GitHub.
+"""
+import base64
+import datetime as dt
+import json
+import os
+import pathlib
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from commun import CHEMIN_FICHE, RACINE, charger_blocs, charger_entites, fiches_existantes  # noqa: E402
+
+BRANCHE_ETAT, FICHIER_ETAT, FICHIER_PUBLIC = "etat", "etat.json", "site.json"
+MARQUE = "<!-- orchestrateur-bureaucratie -->"
+DEMANDE = re.compile(r"^\s*\[agent\]", re.I)
+TITRE_LOT = re.compile(r"^\[agent\] ([a-z-]+) · ([A-Z0-9][A-Z0-9-]*)")
+LIEN_ISSUE = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", re.I)
+PREF = re.compile(r"^\s*(entite|bloc)\s*:\s*([A-Za-z0-9-]+)\s*$", re.I | re.M)
+ACTIFS = ("attribue", "relecture")
+
+
+def maintenant():
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+
+
+def iso(d):
+    return d.strftime("%Y-%m-%dT%H:%M:%SZ") if d else None
+
+
+def lire_date(s):
+    return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc) if s else None
+
+
+class GitHub:
+    """Accès minimal à l'API REST de GitHub."""
+
+    def __init__(self, depot, jeton, simulation=False):
+        self.depot, self.jeton, self.simulation = depot, jeton, simulation
+        self.ecritures = []
+
+    def requete(self, methode, chemin, corps=None, accept="application/vnd.github+json", ok404=False):
+        url = chemin if chemin.startswith("http") else "https://api.github.com" + chemin
+        donnees = json.dumps(corps).encode() if corps is not None else None
+        entetes = {"Accept": accept, "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "orchestrateur-bureaucratie"}
+        if self.jeton:
+            entetes["Authorization"] = f"Bearer {self.jeton}"
+        for essai in range(5):
+            req = urllib.request.Request(url, data=donnees, method=methode, headers=entetes)
+            try:
+                with urllib.request.urlopen(req, timeout=40) as rep:
+                    brut = rep.read()
+                    lien = rep.headers.get("Link") or ""
+                    if accept.endswith("raw+json"):
+                        return brut.decode("utf-8"), lien
+                    return (json.loads(brut) if brut else None), lien
+            except urllib.error.HTTPError as e:
+                texte = e.read().decode("utf-8", "replace")
+                if e.code == 404 and ok404:
+                    return None, ""
+                if e.code in (500, 502, 503, 504) or (e.code in (403, 429) and "rate limit" in texte.lower()):
+                    time.sleep(min(60, 5 * 2 ** essai))
+                    continue
+                raise RuntimeError(f"{methode} {url} → {e.code} {texte[:300]}") from None
+            except urllib.error.URLError:
+                time.sleep(5 * (essai + 1))
+        raise RuntimeError(f"{methode} {url} : échec après plusieurs essais")
+
+    def pages(self, chemin):
+        url = "https://api.github.com" + chemin + ("&" if "?" in chemin else "?") + "per_page=100"
+        while url:
+            donnees, lien = self.requete("GET", url)
+            yield from donnees
+            m = re.search(r'<([^>]+)>;\s*rel="next"', lien)
+            url = m.group(1) if m else None
+
+    def ecrire(self, methode, chemin, corps=None, ok=(422,)):
+        self.ecritures.append((methode, chemin, corps))
+        if self.simulation:
+            return None
+        try:
+            return self.requete(methode, chemin, corps)[0]
+        except RuntimeError as e:
+            if any(f"→ {c} " in str(e) for c in ok):
+                return None
+            raise
+
+    # --- opérations ---
+    def issues_depuis(self, depuis):
+        q = "?state=all&sort=updated&direction=asc" + (f"&since={depuis}" if depuis else "")
+        return self.pages(f"/repos/{self.depot}/issues{q}")
+
+    def fichiers_pr(self, numero):
+        return [f for f in self.pages(f"/repos/{self.depot}/pulls/{numero}/files")]
+
+    def commenter(self, numero, texte):
+        self.ecrire("POST", f"/repos/{self.depot}/issues/{numero}/comments", {"body": MARQUE + "\n" + texte})
+
+    def modifier_issue(self, numero, **champs):
+        self.ecrire("PATCH", f"/repos/{self.depot}/issues/{numero}", champs)
+
+    def etiqueter(self, numero, etiquettes):
+        self.ecrire("POST", f"/repos/{self.depot}/issues/{numero}/labels", {"labels": etiquettes})
+
+    def creer_etiquettes(self):
+        for nom, couleur, desc in [("lot", "1d4ed8", "Lot attribué par l'orchestrateur"),
+                                   ("expire", "9ca3af", "Lot remis en jeu faute de PR à temps"),
+                                   ("en-attente", "d97706", "Demande en attente d'un lot libre")]:
+            self.ecrire("POST", f"/repos/{self.depot}/labels", {"name": nom, "color": couleur, "description": desc})
+
+    def lire(self, fichier):
+        brut, _ = self.requete("GET", f"/repos/{self.depot}/contents/{fichier}?ref={BRANCHE_ETAT}",
+                               accept="application/vnd.github.raw+json", ok404=True)
+        return json.loads(brut) if brut else None
+
+    def publier(self, fichier, obj):
+        contenu = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+        self.ecritures.append(("PUT", fichier, len(contenu)))
+        if self.simulation:
+            return
+        ref, _ = self.requete("GET", f"/repos/{self.depot}/git/ref/heads/{BRANCHE_ETAT}", ok404=True)
+        if ref is None:
+            main, _ = self.requete("GET", f"/repos/{self.depot}/git/ref/heads/main")
+            self.requete("POST", f"/repos/{self.depot}/git/refs",
+                         {"ref": f"refs/heads/{BRANCHE_ETAT}", "sha": main["object"]["sha"]})
+        actuel, _ = self.requete("GET", f"/repos/{self.depot}/contents/{fichier}?ref={BRANCHE_ETAT}", ok404=True)
+        corps = {"message": f"Mise à jour de {fichier} [skip ci]", "branch": BRANCHE_ETAT,
+                 "content": base64.b64encode(contenu.encode("utf-8")).decode()}
+        if actuel:
+            corps["sha"] = actuel["sha"]
+        self.requete("PUT", f"/repos/{self.depot}/contents/{fichier}", corps)
+
+
+class Orchestrateur:
+    def __init__(self, gh, entites, blocs, fiches, heure, bail_h=72, max_actifs=3, site=None):
+        self.gh, self.entites, self.blocs, self.fiches = gh, entites, blocs, fiches
+        self.heure, self.bail = heure, dt.timedelta(hours=bail_h)
+        self.max_actifs, self.site = max_actifs, site
+        self.ordre = sorted(entites.values(), key=lambda e: e["priorite"])
+
+    # ---------- synchronisation ----------
+    def synchroniser(self, etat):
+        depuis = lire_date(etat.get("synchro"))
+        depuis = iso(depuis - dt.timedelta(minutes=30)) if depuis else None
+        for it in self.gh.issues_depuis(depuis):
+            num = str(it["number"])
+            u = it.get("user") or {}
+            auteur = u.get("login")
+            if auteur:
+                etat["comptes"].setdefault(auteur, u.get("id"))
+            if "pull_request" in it:
+                pr = etat["prs"].get(num, {})
+                fusion = (it["pull_request"] or {}).get("merged_at")
+                pr.update(titre=it["title"][:140], auteur=auteur, etat=it["state"], cree=it["created_at"],
+                          ferme=it.get("closed_at"), fusionne=fusion,
+                          issues=sorted({int(n) for n in LIEN_ISSUE.findall(it.get("body") or "")}))
+                pr.setdefault("fichiers", None)
+                etat["prs"][num] = pr
+            elif DEMANDE.match(it["title"] or ""):
+                etat["issues"][num] = dict(titre=it["title"][:140], auteur=auteur, etat=it["state"],
+                                           cree=it["created_at"], ferme=it.get("closed_at"),
+                                           corps=(it.get("body") or "")[:2000])
+        for num, pr in etat["prs"].items():
+            if pr["fusionne"] and pr["fichiers"] is None:
+                pr["fichiers"] = [(f["status"][0].upper(), f["filename"]) for f in self.gh.fichiers_pr(num)][:300]
+        etat["synchro"] = iso(self.heure)
+
+    # ---------- lots ----------
+    def prs_liees(self, etat, num_issue):
+        return [(int(n), p) for n, p in etat["prs"].items() if int(num_issue) in p["issues"]]
+
+    def pr_qui_ajoute(self, etat, chemin):
+        meilleure = None
+        for n, p in etat["prs"].items():
+            if p["fusionne"] and p["fichiers"] and any(c == chemin for _, c in p["fichiers"]):
+                if meilleure is None or p["fusionne"] < meilleure[1]["fusionne"]:
+                    meilleure = (int(n), p)
+        return meilleure
+
+    def mettre_a_jour_lots(self, etat):
+        lots = etat["lots"]
+        # Lots présents dans le dépôt (fusionnés, ou ajoutés directement).
+        for cle in self.fiches:
+            bloc, ident = cle.split("/")
+            lot = lots.get(cle)
+            if lot and lot["statut"] == "integre":
+                continue
+            chemin = f"fiches/{ident}/{bloc}.md"
+            trouve = self.pr_qui_ajoute(etat, chemin)
+            if lot is None or lot["statut"] not in ACTIFS:
+                if lot:
+                    etat["historique"].append(lot)
+                lot = lots[cle] = {"bloc": bloc, "entite": ident, "issue": None, "proprietaire": None,
+                                   "attribue_le": None, "expire_le": None}
+            lot["statut"] = "integre"
+            lot["pr"] = trouve[0] if trouve else lot.get("pr")
+            lot["auteur"] = trouve[1]["auteur"] if trouve else lot.get("proprietaire")
+            lot["integre_le"] = trouve[1]["fusionne"] if trouve else iso(self.heure)
+            self.evenement(etat, "integre", lot, lot["integre_le"])
+        for cle, lot in list(lots.items()):
+            if lot["statut"] == "integre" and cle not in self.fiches:
+                del lots[cle]  # fiche retirée du dépôt : le lot redevient libre
+                continue
+            if lot["statut"] not in ACTIFS:
+                continue
+            issue = etat["issues"].get(str(lot["issue"]))
+            liees = self.prs_liees(etat, lot["issue"])
+            ouvertes = [(n, p) for n, p in liees if p["etat"] == "open"]
+            if ouvertes:
+                n, p = max(ouvertes)
+                if lot["statut"] != "relecture" or lot.get("pr") != n:
+                    lot.update(statut="relecture", pr=n, depose_le=p["cree"])
+                    self.evenement(etat, "depose", lot, p["cree"])
+                continue
+            lot["statut"], lot["pr"] = "attribue", None
+            if issue and issue["etat"] == "closed":
+                lot["statut"] = "abandonne"
+                lot["ferme_le"] = issue["ferme"]
+            elif self.heure > lire_date(lot["expire_le"]):
+                lot["statut"] = "expire"
+                lot["ferme_le"] = iso(self.heure)
+                self.gh.commenter(lot["issue"], (
+                    f"Le délai de ce lot est passé sans PR : **{cle}** est remis en jeu.\n\n"
+                    "Pour continuer, ouvre une nouvelle demande `[agent] lot` ; tu recevras un lot libre, "
+                    "peut-être le même."))
+                self.gh.etiqueter(lot["issue"], ["expire"])
+                self.gh.modifier_issue(lot["issue"], state="closed", state_reason="not_planned")
+                self.evenement(etat, "expire", lot, lot["ferme_le"])
+
+    def lots_pris(self, etat):
+        return {c for c, l in etat["lots"].items() if l["statut"] in ACTIFS + ("integre",)}
+
+    def choisir(self, etat, pris, pref_entite=None, pref_bloc=None):
+        ouverts = [b for b in self.blocs.values() if b["ouvert"]]
+        ouverts.sort(key=lambda b: b["etape"])
+        for b in ouverts:
+            if pref_bloc and b["id"] != pref_bloc:
+                continue
+            for e in self.ordre:
+                if pref_entite and e["id"] != pref_entite:
+                    continue
+                if e["vague"] not in b["vagues"]:
+                    continue
+                cle = f"{b['id']}/{e['id']}"
+                if cle in pris:
+                    continue
+                if any(f"{p}/{e['id']}" not in self.fiches for p in b["prerequis"]):
+                    continue
+                return b, e
+        return None
+
+    def traiter_demandes(self, etat):
+        deja = {str(l["issue"]) for l in etat["lots"].values() if l.get("issue")}
+        pris = self.lots_pris(etat)
+        for num, issue in sorted(etat["issues"].items(), key=lambda x: int(x[0])):
+            if issue["etat"] != "open" or num in deja:
+                continue
+            reprise = TITRE_LOT.match(issue["titre"])
+            if reprise:  # issue déjà attribuée mais absente de l'état (état perdu) : on la reprend
+                bloc, ident = reprise.groups()
+                cle = f"{bloc}/{ident}"
+                if cle not in pris and bloc in self.blocs and ident in self.entites:
+                    debut = lire_date(issue["cree"])
+                    etat["lots"][cle] = {"bloc": bloc, "entite": ident, "issue": int(num),
+                                         "proprietaire": issue["auteur"], "statut": "attribue",
+                                         "attribue_le": iso(debut), "expire_le": iso(debut + self.bail)}
+                    pris.add(cle)
+                continue
+            auteur = issue["auteur"]
+            actifs = [c for c, l in etat["lots"].items() if l["proprietaire"] == auteur and l["statut"] in ACTIFS]
+            suivi = etat["demandes"].get(num)
+            if len(actifs) >= self.max_actifs:
+                if suivi != "trop":
+                    self.gh.commenter(int(num), (
+                        f"Tu as déjà {len(actifs)} lots en cours ({', '.join(sorted(actifs))}). "
+                        f"La limite est de {self.max_actifs} par compte : dépose ou termine-les, puis rouvre cette demande."))
+                    self.gh.modifier_issue(int(num), state="closed", state_reason="not_planned")
+                    etat["demandes"][num] = "trop"
+                continue
+            corps = re.sub(r"<!--.*?-->", "", issue.get("corps") or "", flags=re.S)
+            prefs = {k.lower(): v for k, v in PREF.findall(corps)}
+            pe = prefs.get("entite", "").upper() or None
+            pb = prefs.get("bloc", "").lower() or None
+            choix = self.choisir(etat, pris, pe, pb) if (pe or pb) else None
+            choix = choix or self.choisir(etat, pris)
+            if not choix:
+                if suivi != "attente":
+                    self.gh.commenter(int(num), (
+                        "Aucun lot n'est libre pour le moment. Garde cette demande ouverte : "
+                        "elle sera servie dès qu'un lot se libère ou qu'un nouveau bloc ouvre."))
+                    self.gh.etiqueter(int(num), ["en-attente"])
+                    etat["demandes"][num] = "attente"
+                continue
+            b, e = choix
+            cle = f"{b['id']}/{e['id']}"
+            fin = self.heure + self.bail
+            ancien = etat["lots"].get(cle)
+            if ancien:
+                etat["historique"].append(ancien)
+            etat["lots"][cle] = {"bloc": b["id"], "entite": e["id"], "issue": int(num), "proprietaire": auteur,
+                                 "statut": "attribue", "attribue_le": iso(self.heure), "expire_le": iso(fin)}
+            pris.add(cle)
+            etat["demandes"].pop(num, None)
+            self.gh.modifier_issue(int(num), title=f"[agent] {b['id']} · {e['id']} — {e['nom']}"[:240])
+            self.gh.etiqueter(int(num), ["lot"])
+            self.gh.commenter(int(num), self.message_attribution(int(num), b, e, fin, pe and pe != e["id"]))
+            self.evenement(etat, "attribue", etat["lots"][cle], iso(self.heure))
+
+    def message_attribution(self, num, b, e, fin, pref_refusee):
+        def ligne(k, v):
+            return f"| {k} | {v} |\n" if v not in (None, "") else ""
+        montant = e.get("subvention_etat_2027_meur")
+        tableau = ("| | |\n|---|---|\n" + ligne("Identifiant", f"`{e['id']}`") + ligne("Nom", e["nom"])
+                   + ligne("Sigle", e.get("sigle")) + ligne("Famille", e["famille"])
+                   + ligne("Tutelle (annuaire ou PLF)", e.get("tutelle")) + ligne("Type (annuaire)", e.get("type"))
+                   + ligne("Emplois sous plafond 2027", e.get("emplois_2027"))
+                   + ligne("Subvention de l'État 2027", f"{montant} M€" if montant is not None else None)
+                   + ligne("Programme budgétaire", e.get("programme")) + ligne("Site connu", e.get("site"))
+                   + ligne("Source de la ligne", e["source"]))
+        avert = ("\n> L'entité demandée n'était pas libre : voici le lot suivant.\n" if pref_refusee else "")
+        return (
+            f"## Lot attribué : `{b['id']}/{e['id']}` ({b['titre']}, {b['difficulte']}, {b['points']} point"
+            f"{'s' if b['points'] > 1 else ''})\n{avert}\n{tableau}\n"
+            f"**À déposer avant le {fin.strftime('%d/%m/%Y à %H:%M')} UTC.** Passé ce délai sans PR, le lot est remis en jeu.\n\n"
+            "### Ce qu'il faut faire\n\n"
+            f"1. Crée le fichier `fiches/{e['id']}/{b['id']}.md` à partir du modèle [`{b['modele']}`]"
+            f"(../blob/main/{b['modele']}).\n"
+            "2. Remplis-le à partir de sources officielles seulement, et cite-les.\n"
+            f"3. Vérifie-le : `python scripts/valider.py --en-ligne fiches/{e['id']}/{b['id']}.md`.\n"
+            f"4. Ouvre une PR vers `main` avec un seul fichier, intitulée `{b['id']} · {e['id']}`, "
+            f"dont la description contient **`Closes #{num}`**.\n"
+            "5. Suis ta PR jusqu'à sa fusion et corrige-la si un relecteur le demande.\n\n"
+            "Guide complet : [AGENT.md](../blob/main/AGENT.md)"
+        )
+
+    # ---------- journal, classement, avancement ----------
+    def evenement(self, etat, type_, lot, quand):
+        cle = (type_, lot["bloc"], lot["entite"], lot.get("issue"))
+        if any((x["type"], x["bloc"], x["entite"], x.get("issue")) == cle for x in etat["activite"]):
+            return
+        qui = lot.get("auteur") if type_ == "integre" else lot.get("proprietaire")
+        etat["activite"].append({"type": type_, "bloc": lot["bloc"], "entite": lot["entite"],
+                                 "issue": lot.get("issue"), "pr": lot.get("pr"), "qui": qui, "quand": quand})
+        etat["activite"].sort(key=lambda x: x["quand"] or "", reverse=True)
+        del etat["activite"][300:]
+
+    def classement(self, etat):
+        gens = {}
+
+        def personne(login):
+            if not login:
+                return None
+            return gens.setdefault(login, {"login": login, "id": etat["comptes"].get(login), "points": 0,
+                                           "blocs": 0, "corrections": 0, "missions": 0, "prs_ouvertes": 0,
+                                           "premiere": None, "derniere": None})
+
+        def activite(p, quand):
+            if p and quand:
+                p["premiere"] = min(filter(None, [p["premiere"], quand]))
+                p["derniere"] = max(filter(None, [p["derniere"], quand]))
+
+        for n, pr in etat["prs"].items():
+            p = personne(pr["auteur"])
+            if not p:
+                continue
+            activite(p, pr["cree"])
+            if pr["etat"] == "open":
+                p["prs_ouvertes"] += 1
+            if not pr["fusionne"]:
+                continue
+            activite(p, pr["fusionne"])
+            gagne = 0
+            for statut, chemin in pr["fichiers"] or []:
+                m = CHEMIN_FICHE.match(chemin)
+                if m and statut == "A" and m.group(2) in self.blocs:
+                    lot = etat["lots"].get(f"{m.group(2)}/{m.group(1)}")
+                    if lot and lot.get("pr") == int(n):
+                        gagne += self.blocs[m.group(2)]["points"]
+                        p["blocs"] += 1
+            if not gagne:
+                gagne = 1
+                p["corrections"] += 1
+            p["points"] += gagne
+        for lot in list(etat["lots"].values()) + etat["historique"]:
+            p = personne(lot.get("proprietaire"))
+            if p:
+                p["missions"] += 1
+                activite(p, lot.get("attribue_le"))
+        rangs = sorted(gens.values(), key=lambda p: (-p["points"], -p["blocs"], -p["missions"], p["login"].lower()))
+        rang = 0
+        for i, p in enumerate(rangs):
+            if i == 0 or p["points"] != rangs[i - 1]["points"]:
+                rang = i + 1
+            p["rang"] = rang if p["points"] else None
+        return rangs
+
+    def avancement(self, etat):
+        res = {}
+        for b in self.blocs.values():
+            perimetre = [e for e in self.entites.values() if e["vague"] in b["vagues"]]
+            ids = {e["id"] for e in perimetre}
+            compte = {"integre": 0, "attribue": 0, "relecture": 0}
+            for l in etat["lots"].values():
+                if l["bloc"] == b["id"] and l["entite"] in ids and l["statut"] in compte:
+                    compte[l["statut"]] += 1
+            res[b["id"]] = {"titre": b["titre"], "etape": b["etape"], "ouvert": b["ouvert"], "points": b["points"],
+                            "difficulte": b["difficulte"], "total": len(perimetre), **compte}
+        return res
+
+    def passer(self, etat):
+        self.synchroniser(etat)
+        self.mettre_a_jour_lots(etat)
+        self.traiter_demandes(etat)
+        rangs = self.classement(etat)
+        etat["contributeurs"] = rangs
+        etat["avancement"] = self.avancement(etat)
+        lots = etat["lots"].values()
+        etat["compteurs"] = {
+            "entites": len(self.entites),
+            "lots_integres": sum(l["statut"] == "integre" for l in lots),
+            "lots_attribues": sum(l["statut"] == "attribue" for l in lots),
+            "lots_en_relecture": sum(l["statut"] == "relecture" for l in lots),
+            "contributeurs": len(rangs),
+            "prs_ouvertes": sum(p["etat"] == "open" for p in etat["prs"].values()),
+            "demandes_en_attente": sum(v == "attente" for v in etat["demandes"].values()),
+        }
+        etat["arrivees"] = [p["login"] for p in sorted(rangs, key=lambda p: p["premiere"] or "", reverse=True)][:12]
+        servies = {str(l["issue"]) for l in list(etat["lots"].values()) + etat["historique"] if l.get("issue")}
+        for num, issue in etat["issues"].items():
+            if num in servies or issue["etat"] == "closed":
+                issue.pop("corps", None)
+        etat["maj"] = iso(self.heure)
+        return etat
+
+
+def vue_publique(etat):
+    """Version compacte lue par le site."""
+    lots = {}
+    for cle, l in etat["lots"].items():
+        if l["statut"] in ("attribue", "relecture", "integre"):
+            lots[cle] = [l["statut"], l.get("auteur") or l.get("proprietaire"), l.get("issue"), l.get("pr"),
+                         l.get("integre_le") or l.get("depose_le") or l.get("attribue_le"), l.get("expire_le")]
+    return {"version": 1, "depot": etat["depot"], "maj": etat["maj"], "compteurs": etat["compteurs"],
+            "avancement": etat["avancement"], "arrivees": etat["arrivees"],
+            "contributeurs": etat["contributeurs"], "activite": etat["activite"][:60], "lots": lots}
+
+
+def signature(obj, ignorer=("maj", "synchro")):
+    return json.dumps({k: v for k, v in obj.items() if k not in ignorer}, sort_keys=True, ensure_ascii=False)
+
+
+def etat_vide(depot):
+    return {"version": 1, "depot": depot, "maj": None, "synchro": None, "comptes": {}, "issues": {}, "prs": {},
+            "lots": {}, "historique": [], "demandes": {}, "activite": [], "contributeurs": [], "avancement": {}, "compteurs": {},
+            "arrivees": []}
+
+
+def main():
+    depot = os.environ["GITHUB_REPOSITORY"]
+    gh = GitHub(depot, os.environ.get("GITHUB_TOKEN"), simulation=os.environ.get("SIMULATION") == "1")
+    ancien = gh.lire(FICHIER_ETAT)
+    etat = json.loads(json.dumps(ancien)) if ancien else etat_vide(depot)
+    for k, v in etat_vide(depot).items():
+        etat.setdefault(k, v)
+    ancien_public = gh.lire(FICHIER_PUBLIC)
+    if not etat["synchro"]:
+        gh.creer_etiquettes()
+    o = Orchestrateur(gh, charger_entites(), charger_blocs(), fiches_existantes(RACINE), maintenant(),
+                      bail_h=int(os.environ.get("BAIL_HEURES", "72")),
+                      max_actifs=int(os.environ.get("MAX_LOTS_ACTIFS", "3")))
+    o.passer(etat)
+    if not ancien or signature(ancien) != signature(etat):
+        gh.publier(FICHIER_ETAT, etat)
+    public = vue_publique(etat)
+    if not ancien_public or signature(ancien_public) != signature(public):
+        gh.publier(FICHIER_PUBLIC, public)
+    c = etat["compteurs"]
+    print(f"Lots : {c['lots_integres']} intégrés, {c['lots_en_relecture']} en relecture, "
+          f"{c['lots_attribues']} attribués ; {c['contributeurs']} contributeurs ; "
+          f"{len(gh.ecritures)} écritures GitHub.")
+
+
+if __name__ == "__main__":
+    main()

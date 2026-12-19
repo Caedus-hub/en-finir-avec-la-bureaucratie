@@ -1,0 +1,40 @@
+name: Orchestrateur
+
+on:
+  issues:
+    types: [opened, reopened, closed, edited]
+  pull_request_target:
+    types: [opened, reopened, closed, edited]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: read
+
+# Un seul passage à la fois. Chaque passage traite toutes les demandes en attente,
+# donc un passage annulé dans la file ne perd rien.
+concurrency:
+  group: orchestrateur
+  cancel-in-progress: false
+
+jobs:
+  passer:
+    if: github.repository == 'paulanatolievienne/en-finir-avec-la-bureaucratie'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # On lit toujours main : le code des PR n'est jamais exécuté ici.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Passage de l'orchestrateur
+        run: python3 scripts/orchestrateur.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BAIL_HEURES: "72"
+          MAX_LOTS_ACTIFS: "3"
