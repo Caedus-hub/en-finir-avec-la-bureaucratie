@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from commun import CHEMIN_FICHE, charger_blocs, charger_entites, lire_entete, siren_valide  # noqa: E402
+from commun import CHEMIN_FICHE, charger_blocs, charger_entites, lire_entete, lire_sources, siren_valide  # noqa: E402
 
 CLES_IDENTITE = {
     "entite", "bloc", "nom_officiel", "sigle", "siren", "categorie_juridique", "statut_juridique",
@@ -31,6 +31,9 @@ CLES_IDENTITE = {
 OBLIGATOIRES_IDENTITE = ["nom_officiel", "siren", "categorie_juridique", "statut_juridique", "tutelle",
                          "texte_fondateur", "site_officiel", "perimetre", "perimetre_motif"]
 PERIMETRES = {"inclus", "hors-champ", "doublon", "disparue", "categorie"}
+# Champs dont chaque valeur doit renvoyer à la page où elle a été lue (liste « sources »).
+CHAMPS_A_SOURCER = {"nom_officiel", "sigle", "siren", "categorie_juridique", "statut_juridique", "tutelle",
+                    "texte_fondateur", "annee_creation", "siege", "site_officiel", "perimetre", "rattachement"}
 CLES_BLOC = {"entite", "bloc", "annee_des_donnees", "sources"}
 URL = re.compile(r"^https?://[^\s<>\"]+$")
 COURRIEL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -68,6 +71,32 @@ def verifier_siren_en_ligne(siren, entete, f, r):
         r.avert(f, f"Sirene indique que l'unité légale {siren} est cessée")
 
 
+def verifier_sources_par_champ(entete, f, r):
+    """Chaque information remplie doit renvoyer à l'adresse où elle a été trouvée."""
+    lignes, fautes = lire_sources(entete.get("sources"))
+    for brut in fautes:
+        if URL.match(brut.strip()):
+            r.erreur(f, f"source sans champ : écrire « - champ, champ: {brut.strip()[:60]} » "
+                        "(les champs que cette page prouve)")
+        else:
+            r.erreur(f, f"ligne de source illisible : « {brut[:80]} » (format : « - champ, champ: https://… »)")
+    couverts = set()
+    for champs, _ in lignes:
+        for c in sorted(champs - CHAMPS_A_SOURCER):
+            r.erreur(f, f"source : « {c} » n'est pas un champ à justifier ({', '.join(sorted(CHAMPS_A_SOURCER))})")
+        couverts |= champs
+    if entete.get("texte_fondateur_url"):
+        couverts.add("texte_fondateur")
+    for cle in sorted(CHAMPS_A_SOURCER):
+        v = entete.get(cle)
+        if v in (None, "", [], "aucun") or cle in couverts:
+            continue
+        r.erreur(f, f"« {cle} » est rempli mais aucune source ne le justifie : "
+                    f"ajouter « - {cle}: <adresse de la page où tu l'as lu> » dans « sources »")
+    if len({u for _, u in lignes}) < 2:
+        r.erreur(f, "« sources » : au moins deux pages différentes")
+
+
 def valider_fiche(chemin_rel, racine, entites, blocs, r, en_ligne=False):
     f = chemin_rel
     m = CHEMIN_FICHE.match(chemin_rel)
@@ -99,7 +128,9 @@ def valider_fiche(chemin_rel, racine, entites, blocs, r, en_ligne=False):
     if entete.get("bloc") != bloc:
         r.erreur(f, f"« bloc: {entete.get('bloc')} » ne correspond pas au fichier {bloc}.md")
     sources = entete.get("sources")
-    if not isinstance(sources, list) or len(sources) < 2:
+    if bloc == "identite":
+        verifier_sources_par_champ(entete, f, r)
+    elif not isinstance(sources, list) or len(sources) < 2:
         r.erreur(f, "« sources » doit être une liste d'au moins deux adresses")
     else:
         for s in sources:

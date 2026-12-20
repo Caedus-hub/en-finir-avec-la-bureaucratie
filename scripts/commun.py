@@ -75,6 +75,25 @@ def lire_entete(texte):
     return entete, corps
 
 
+LIGNE_SOURCE = re.compile(r"^([a-z_]+(?:\s*,\s*[a-z_]+)*)\s*:\s*(https?://\S+)$")
+
+
+def lire_sources(liste):
+    """Lit les lignes « champ, champ: https://… » de la liste « sources ».
+
+    Renvoie (lignes, fautes) : lignes = [(ensemble des champs, adresse)], fautes = lignes illisibles.
+    """
+    lignes, fautes = [], []
+    for brut in liste if isinstance(liste, list) else []:
+        m = LIGNE_SOURCE.match(brut.strip())
+        if m:
+            champs = {c.strip() for c in m.group(1).split(",")}
+            lignes.append((champs, m.group(2)))
+        else:
+            fautes.append(brut)
+    return lignes, fautes
+
+
 def siren_valide(siren):
     if not re.fullmatch(r"\d{9}", siren):
         return False

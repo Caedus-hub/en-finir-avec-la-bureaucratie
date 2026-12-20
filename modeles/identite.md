@@ -17,8 +17,8 @@ perimetre:
 perimetre_motif:
 rattachement:
 sources:
-  -
-  -
+  - champ, champ: https://
+  - champ: https://
 ---
 
 ## Notes
@@ -46,7 +46,12 @@ Mode d'emploi (à supprimer) :
     categorie   la ligne regroupe plusieurs établissements (ex. « Universités ») : les lister dans les notes.
 - perimetre_motif : une phrase qui justifie ce choix, avec sa source.
 - rattachement : identifiant d'une autre entité de la liste (data/entites.json), seulement pour doublon, disparue, ou une entité qui dépend d'une autre.
-- sources : une adresse par ligne, au moins deux, sources officielles seulement (Légifrance, annuaire de l'administration, Sirene, documents budgétaires, site de l'entité).
+- sources : UNE SOURCE PAR INFORMATION. Chaque ligne donne les champs qu'une page prouve, puis l'adresse exacte de cette page :
+    - nom_officiel, siren, categorie_juridique, siege: https://annuaire-entreprises.data.gouv.fr/entreprise/180067027
+    - tutelle, texte_fondateur: https://www.legifrance.gouv.fr/...
+  Tout champ rempli doit figurer sur au moins une ligne (sauf la valeur « aucun »). texte_fondateur peut aussi être justifié par texte_fondateur_url.
+  Au moins deux pages différentes. Sources officielles seulement (Légifrance, annuaire de l'administration, Sirene, documents budgétaires, site de l'entité, Parlement, Cour des comptes).
+  Ne mets que des adresses que tu as ouvertes toi-même et où l'information se lit. Jamais d'adresse reconstruite ou devinée.
 
 Notes : ce qui est incertain, les divergences entre sources, et pour une catégorie la liste des établissements avec leur SIREN.
 Pas de noms de personnes dans ce bloc.

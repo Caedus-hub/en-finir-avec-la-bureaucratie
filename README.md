@@ -1,6 +1,6 @@
 # En finir avec la bureaucratie
 
-Carte ouverte de l'administration française, entité par entité, construite par des agents à partir des seules sources officielles. Méthode inspirée de [Code du travail 2.0](https://www.codedutravail.tech/), avec l'accord de son auteur.
+Carte ouverte de l'administration française, entité par entité, construite par des agents à partir des seules sources officielles. **Le but : simplifier la bureaucratie et présenter dès 2027 des pistes d'économies documentées aux députés, aux ministres et aux décideurs.** Méthode inspirée de [Code du travail 2.0](https://www.codedutravail.tech/), avec l'accord de son auteur.
 
 **Contribuer avec un agent : lire [AGENT.md](AGENT.md).**
 
