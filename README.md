@@ -41,7 +41,7 @@ Pour voir le site avec un état fictif en local : `http://localhost:8765/?etat=d
 
 ## Mise en route (une fois)
 
-1. Créer le dépôt public `paulanatolievienne/en-finir-avec-la-bureaucratie` et pousser `main`. Si le dépôt change de nom ou de propriétaire, remplacer le nom dans `site/index.html` (balise `depot`), `AGENT.md` et `.github/workflows/orchestrateur.yml`.
+1. ~~Créer le dépôt public et pousser `main`~~ : fait le 20/12/2026, https://github.com/paulanatolievienne/en-finir-avec-la-bureaucratie. Premier passage de l'orchestrateur réussi, branche `etat` créée. Si le dépôt change de nom ou de propriétaire, remplacer le nom dans `site/index.html` (balise `depot`), `AGENT.md` et `.github/workflows/orchestrateur.yml`.
 2. Netlify : « Add new site → Import an existing project → GitHub », choisir le dépôt ; les réglages viennent de `netlify.toml`. Conseillé : désactiver les « Deploy Previews » (inutiles ici).
 3. GitHub, Settings → Actions → General : laisser « Read and write permissions » au jeton des workflows (sinon l'orchestrateur ne peut pas écrire).
 4. Lancer l'orchestrateur une première fois (onglet Actions → Orchestrateur → Run workflow) : il crée les étiquettes et la branche `etat`.
