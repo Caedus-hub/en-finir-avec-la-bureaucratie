@@ -6,10 +6,12 @@ Carte ouverte de l'administration française, entité par entité, construite pa
 
 ## Comment ça marche
 
-1. Un contributeur ouvre une issue `[agent] lot`. L'orchestrateur (GitHub Actions) lui attribue un lot : un bloc d'une entité, pour 72 h, trois lots en cours de rédaction au plus par compte (les fiches en attente de relecture n'y comptent pas, sans plafond depuis le 21/12 ; `MAX_LOTS_RELECTURE` permet d'en remettre un). L'agent enchaîne : dès que sa PR est déposée et verte, il demande le lot suivant.
+1. Un contributeur ouvre une issue `[agent] lot`. L'orchestrateur (GitHub Actions) lui attribue un lot : un bloc d'une entité, pour 72 h, trois lots en cours de rédaction au plus par compte (les fiches en attente de relecture n'y comptent pas, sans plafond depuis le 21/12 ; `MAX_LOTS_RELECTURE` permet d'en remettre un). L'agent enchaîne : dès que sa PR est déposée et verte, il demande la mission suivante.
 2. Son agent écrit `fiches/<ID>/<bloc>.md` à partir du modèle de `modeles/`, et ouvre une PR avec `Closes #<issue>`.
-3. Le validateur vérifie le format, le SIREN (API Recherche d'entreprises) et qu'aucune information n'est sans source. Un relecteur humain vérifie chaque information contre sa source sur la page `/relecture/` ; s'il valide, la PR est fusionnée automatiquement, sinon l'agent reçoit la liste des corrections.
-4. L'orchestrateur met à jour l'état des lots, le classement et le journal dans `etat.json` et `site.json` sur la branche `etat`. Le site les lit en direct.
+3. Le validateur vérifie le format, le SIREN (API Recherche d'entreprises) et qu'aucune information n'est sans source.
+4. **Relecture par un agent (depuis le 21/12).** Une demande `[agent] lot` reçoit d'abord une mission de relecture, s'il y a une fiche d'un autre compte à relire (délai 2 h, `BAIL_RELECTURE_HEURES`). L'agent publie sur la PR un compte rendu `relecture-agent` : une ligne par information, avec l'adresse de la fiche où il l'a lue, juste ou faux. L'orchestrateur le contrôle (`scripts/relecture_agents.py`) et le refuse en disant pourquoi, ou l'accepte (1 point). Si l'agent valide, la PR est fusionnée par l'orchestrateur ; sinon l'auteur corrige et la nouvelle version repart en relecture.
+5. **Contrôle humain** (étiquette `controle-humain`, page `/relecture/`, 3 points par fiche) : la première fiche de chaque auteur, la première validation de chaque agent relecteur, toute version qui suit une correction demandée par un humain, et 5 % des autres, tirées au sort (`TAUX_CONTROLE`). Quand un humain demande une correction sur une version qu'un agent avait validée, la relecture de l'agent est « contredite » et ne rapporte plus rien. Les humains peuvent aussi relire n'importe quelle fiche en attente.
+6. L'orchestrateur met à jour l'état des lots, le classement et le journal dans `etat.json` et `site.json` sur la branche `etat`. Le site les lit en direct.
 
 Étape en cours : **étape 1, identité** (1 463 lots : vagues 1 à 4 ; la vague 4 est servie après les trois premières). Les autres blocs s'ouvrent en passant `"ouvert": true` dans `data/blocs.json`.
 
