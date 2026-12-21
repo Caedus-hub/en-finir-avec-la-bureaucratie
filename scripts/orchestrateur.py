@@ -404,6 +404,11 @@ class Orchestrateur:
                                  "un relecteur humain s'en charge.")
             return "La fusion automatique a échoué : un humain prend le relais."
         etat["prs"].setdefault(str(n), {}).update(etat="closed", fusionne=iso(self.heure))
+        lot = self.lot_de_pr(etat, n)
+        if lot:  # publiée tout de suite sur le site, sans attendre le passage suivant
+            lot.update(statut="integre", auteur=etat["prs"][str(n)].get("auteur") or lot.get("proprietaire"),
+                       integre_le=iso(self.heure))
+            self.evenement(etat, "integre", lot, lot["integre_le"])
         return "La fiche est publiée."
 
     def choisir_revue(self, etat, demandeur):

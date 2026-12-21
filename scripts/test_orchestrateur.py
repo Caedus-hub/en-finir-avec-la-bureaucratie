@@ -247,6 +247,9 @@ def test_relecture_agents(entites, blocs):
     passage(t + dt.timedelta(minutes=85))
     verifier(etat["controles"]["22"][sha22] == "non", "ni première fiche ni première validation : pas de contrôle")
     verifier(any(m == "PUT" and c.endswith("/pulls/22/merge") for m, c, _ in gh.ecritures), "fusion automatique de la PR 22")
+    verifier(lot5["statut"] == "integre" and lot5["auteur"] == "alice", "fiche fusionnée par l'orchestrateur : publiée tout de suite")
+    gh.fusionnee(22, h(86))
+    fiches.add(f"identite/{lot5['entite']}")
 
     # tirage au sort : avec un tirage sous 5 %, la fiche suivante va au contrôle humain
     tirages[0] = 0.01
