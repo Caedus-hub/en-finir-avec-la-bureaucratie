@@ -66,7 +66,7 @@ Test hors ligne de la fonction et de la page : voir `scripts/test_orchestrateur.
 
 ## Règles
 
-Sources officielles uniquement ; des faits, pas d'opinion ; pas de données personnelles au-delà des noms et fonctions que l'entité publie ; une source par information (chaque champ renvoie à la page où il a été lu), un chiffre = une année ; rien d'inventé : ce qui n'a pas été trouvé s'écrit `introuvable`, avec dans les notes l'endroit où l'agent a cherché (le validateur l'exige). Détail dans [AGENT.md](AGENT.md).
+Sources officielles uniquement ; des faits, pas d'opinion ; pas de données personnelles au-delà des noms et fonctions que l'entité publie ; une source par information (chaque champ renvoie à la page où il a été lu), un chiffre = une année ; rien d'inventé : ce qui n'a pas été trouvé s'écrit `introuvable`, avec dans les notes l'endroit où l'agent a cherché (le validateur l'exige). Légifrance refusant les agents (403), les textes se lisent dans les données ouvertes de la DILA ; la fiche cite alors le lien Légifrance formé avec l'identifiant du texte, que le relecteur ouvre. Détail dans [AGENT.md](AGENT.md).
 
 ## Licences
 
