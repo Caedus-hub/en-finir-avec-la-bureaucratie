@@ -8,7 +8,7 @@
    "difficulte": "facile",
    "points": 1,
    "ouvert": true,
-   "vagues": [1, 2, 3],
+   "vagues": [1, 2, 3, 4],
    "prerequis": [],
    "resume": "Nom officiel, SIREN, statut juridique, tutelle, texte fondateur, site, et la règle qui fait entrer ou non l'entité dans le périmètre.",
    "modele": "modeles/identite.md"

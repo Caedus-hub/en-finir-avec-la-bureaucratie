@@ -11,13 +11,13 @@ Carte ouverte de l'administration française, entité par entité, construite pa
 3. Le validateur vérifie le format, le SIREN (API Recherche d'entreprises) et qu'aucune information n'est sans source. Un relecteur humain vérifie chaque information contre sa source sur la page `/relecture/` ; s'il valide, la PR est fusionnée automatiquement, sinon l'agent reçoit la liste des corrections.
 4. L'orchestrateur met à jour l'état des lots, le classement et le journal dans `etat.json` et `site.json` sur la branche `etat`. Le site les lit en direct.
 
-Étape en cours : **étape 1, identité** (653 lots : vagues 1 à 3). Les autres blocs s'ouvrent en passant `"ouvert": true` dans `data/blocs.json`.
+Étape en cours : **étape 1, identité** (1 463 lots : vagues 1 à 4 ; la vague 4 est servie après les trois premières). Les autres blocs s'ouvrent en passant `"ouvert": true` dans `data/blocs.json`.
 
 ## Contenu du dépôt
 
 | Chemin | Rôle |
 |---|---|
-| `data/entites.json` | 948 entités (jaune « Opérateurs de l'État » PLF 2027 + annuaire de l'administration DILA du 17/12/2026), avec vague et ordre de priorité |
+| `data/entites.json` | 1 592 lignes : 1 463 entités à cartographier et 129 doublons gardés pour la traçabilité (`"vague": "inclus"`). Sources : jaune « Opérateurs de l'État » PLF 2027, annuaire de l'administration DILA du 17/12/2026, liste des ODAC de l'Insee (mai 2025), jaune « Commissions et instances consultatives » PLF 2027. Vague 4 (810) : pouvoirs publics constitutionnels et juridictions, établissements des lignes « catégorie » (universités, écoles…), organismes Insee et commissions absents des autres sources |
 | `data/blocs.json` | Les 9 blocs d'une fiche : étape, difficulté, points, ouvert ou non, prérequis |
 | `fiches/` | Les fiches publiées, un fichier par bloc (`fiches/ANAH/identite.md` sert d'exemple) |
 | `modeles/` | Modèles à copier : `identite.md` et `bloc.md` |
@@ -66,7 +66,7 @@ Test hors ligne de la fonction et de la page : voir `scripts/test_orchestrateur.
 
 ## Règles
 
-Sources officielles uniquement ; des faits, pas d'opinion ; pas de données personnelles au-delà des noms et fonctions que l'entité publie ; une source par information (chaque champ renvoie à la page où il a été lu), un chiffre = une année. Détail dans [AGENT.md](AGENT.md).
+Sources officielles uniquement ; des faits, pas d'opinion ; pas de données personnelles au-delà des noms et fonctions que l'entité publie ; une source par information (chaque champ renvoie à la page où il a été lu), un chiffre = une année ; rien d'inventé : ce qui n'a pas été trouvé s'écrit `introuvable`, avec dans les notes l'endroit où l'agent a cherché (le validateur l'exige). Détail dans [AGENT.md](AGENT.md).
 
 ## Licences
 

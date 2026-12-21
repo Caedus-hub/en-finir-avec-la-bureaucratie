@@ -28,11 +28,12 @@ Mode d'emploi (à supprimer) :
 
 - entite : l'identifiant du lot, tel quel (ex. ANAH). Ne pas le modifier.
 - nom_officiel : le nom exact donné par le texte fondateur ou par l'annuaire de l'administration.
+- RÈGLE GÉNÉRALE : ne jamais deviner. Cherché sans trouver -> « introuvable », et dans les notes, en nommant le champ, où tu as cherché. « aucun » = tu as vérifié que la chose n'existe pas : source ou explication dans les notes.
 - sigle : le sigle officiel, ou laisser vide.
 - siren : 9 chiffres sans espace, vérifiés sur recherche-entreprises.api.gouv.fr ; « aucun » si l'entité n'a pas de personnalité morale (direction d'un ministère, par exemple).
 - categorie_juridique : code INSEE à 4 chiffres donné par Sirene (ex. 7389) ; « aucun » si pas de SIREN.
 - statut_juridique : en clair (ex. « Établissement public administratif de l'État », « Direction d'administration centrale », « Autorité administrative indépendante »).
-- tutelle : un ministère par ligne, tel que le texte le désigne (ex. « Ministre chargé du logement »).
+- tutelle : un ministère par ligne, tel que le texte le désigne (ex. « Ministre chargé du logement ») ; « aucun » pour un pouvoir public constitutionnel ou une autorité indépendante sans tutelle (expliqué dans les notes).
 - texte_fondateur : le texte qui crée l'entité ou fixe son statut aujourd'hui (ex. « Code de la construction et de l'habitation, art. L. 321-1 »).
 - texte_fondateur_url : lien Légifrance vers ce texte, si tu l'as.
 - annee_creation : année de création (AAAA). Laisser vide si les sources divergent et l'expliquer dans les notes.
@@ -40,7 +41,7 @@ Mode d'emploi (à supprimer) :
 - site_officiel : adresse du site, ou « aucun ».
 - perimetre : une seule valeur parmi
     inclus      entité publique nationale qui entre dans la carte ;
-    hors-champ  n'est pas une entité administrative nationale (pouvoir constitutionnel, juridiction, structure privée…) ;
+    hors-champ  n'est pas une entité publique (structure privée sans mission ni financement publics…) ; les pouvoirs publics constitutionnels et les juridictions sont « inclus » ;
     doublon     la même entité figure déjà sous un autre identifiant : le mettre dans « rattachement » ;
     disparue    dissoute ou fusionnée : mettre le successeur dans « rattachement » s'il est dans la liste ;
     categorie   la ligne regroupe plusieurs établissements (ex. « Universités ») : les lister dans les notes.
@@ -49,10 +50,10 @@ Mode d'emploi (à supprimer) :
 - sources : UNE SOURCE PAR INFORMATION. Chaque ligne donne les champs qu'une page prouve, puis l'adresse exacte de cette page :
     - nom_officiel, siren, categorie_juridique, siege: https://annuaire-entreprises.data.gouv.fr/entreprise/180067027
     - tutelle, texte_fondateur: https://www.legifrance.gouv.fr/...
-  Tout champ rempli doit figurer sur au moins une ligne (sauf la valeur « aucun »). texte_fondateur peut aussi être justifié par texte_fondateur_url.
+  Tout champ rempli doit figurer sur au moins une ligne (sauf « introuvable », et « aucun » expliqué dans les notes). texte_fondateur peut aussi être justifié par texte_fondateur_url.
   Au moins deux pages différentes. Sources officielles seulement (Légifrance, annuaire de l'administration, Sirene, documents budgétaires, site de l'entité, Parlement, Cour des comptes).
   Ne mets que des adresses que tu as ouvertes toi-même et où l'information se lit. Jamais d'adresse reconstruite ou devinée.
 
-Notes : ce qui est incertain, les divergences entre sources, et pour une catégorie la liste des établissements avec leur SIREN.
+Notes : ce qui est incertain, les divergences entre sources, chaque « introuvable » (où tu as cherché) et chaque « aucun » non sourcé, et pour une catégorie la liste des établissements avec leur SIREN.
 Pas de noms de personnes dans ce bloc.
 -->

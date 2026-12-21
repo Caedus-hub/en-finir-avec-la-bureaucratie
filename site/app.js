@@ -290,7 +290,7 @@ function rendreListe() {
     nom.append(el("small", e.famille + (typeof e.vague === "number" ? " · vague " + e.vague : "")));
     let chip;
     if (dansLots(e, b)) { const s = statut(b.id, e.id); chip = el("span", NOMS_STATUT[s], "chip st-" + s); }
-    else chip = el("span", e.vague === "inclus" ? "Dans un opérateur" : "Hors champ", "chip st-hors");
+    else chip = el("span", e.vague === "inclus" ? "Doublon" : "Pas à cette étape", "chip st-hors");
     row.append(el("code", e.id), nom, el("span", e.tutelle || "", "tut"), chip);
     row.addEventListener("click", () => ouvrirEntite(e.id));
     return row;
@@ -485,7 +485,10 @@ function brancher() {
     return;
   }
   const nb = entites.filter(e => typeof e.vague === "number").length;
-  $("entites-intro").textContent = nombre.format(entites.length) + " entités recensées d'après le jaune « Opérateurs de l'État » du PLF 2027 et l'annuaire officiel de l'administration ; " + nombre.format(nb) + " d'entre elles forment les lots, en trois vagues.";
+  const nbVagues = Math.max(...entites.map(e => typeof e.vague === "number" ? e.vague : 0));
+  $("entites-intro").textContent = nombre.format(nb) + " entités à cartographier, en " + nbVagues + " vagues, d'après les jaunes budgétaires du PLF 2027 (opérateurs, commissions consultatives), l'annuaire officiel de l'administration et la liste des organismes nationaux de l'Insee. "
+    + (entites.length > nb ? "Les " + nombre.format(entites.length - nb) + " autres lignes sont des doublons, gardées pour la traçabilité. " : "")
+    + "La liste s'élargit au fil du projet.";
   remplirFamilles();
   filtre = entites.slice();
   await chargerEtat();

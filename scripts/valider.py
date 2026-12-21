@@ -34,6 +34,10 @@ PERIMETRES = {"inclus", "hors-champ", "doublon", "disparue", "categorie"}
 # Champs dont chaque valeur doit renvoyer à la page où elle a été lue (liste « sources »).
 CHAMPS_A_SOURCER = {"nom_officiel", "sigle", "siren", "categorie_juridique", "statut_juridique", "tutelle",
                     "texte_fondateur", "annee_creation", "siege", "site_officiel", "perimetre", "rattachement"}
+# « aucun » : l'agent a vérifié que la chose n'existe pas (pas de SIREN, pas de tutelle…) : source ou explication en notes.
+# « introuvable » : l'agent a cherché sans trouver ; il dit dans les notes où il a cherché. Jamais de valeur devinée.
+SPECIAUX = ("aucun", "introuvable")
+JAMAIS_INTROUVABLES = {"nom_officiel", "perimetre", "perimetre_motif"}
 CLES_BLOC = {"entite", "bloc", "annee_des_donnees", "sources"}
 URL = re.compile(r"^https?://[^\s<>\"]+$")
 COURRIEL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -71,7 +75,7 @@ def verifier_siren_en_ligne(siren, entete, f, r):
         r.avert(f, f"Sirene indique que l'unité légale {siren} est cessée")
 
 
-def verifier_sources_par_champ(entete, f, r):
+def verifier_sources_par_champ(entete, f, r, notes=""):
     """Chaque information remplie doit renvoyer à l'adresse où elle a été trouvée."""
     lignes, fautes = lire_sources(entete.get("sources"))
     for brut in fautes:
@@ -89,7 +93,16 @@ def verifier_sources_par_champ(entete, f, r):
         couverts.add("texte_fondateur")
     for cle in sorted(CHAMPS_A_SOURCER):
         v = entete.get(cle)
-        if v in (None, "", [], "aucun") or cle in couverts:
+        if v == "introuvable":
+            if cle in couverts:
+                r.erreur(f, f"« {cle} » vaut « introuvable » mais une source lui est attribuée : remplis-le ou retire-le de « sources »")
+            continue
+        if v == "aucun" and cle not in couverts:
+            if not re.search(r"(?<![a-z_])" + cle + r"(?![a-z_])", notes):
+                r.erreur(f, f"« {cle} » vaut « aucun » : donne la source qui le montre, ou explique-le dans les notes "
+                            f"en nommant le champ « {cle} »")
+            continue
+        if v in (None, "", []) or cle in couverts:
             continue
         r.erreur(f, f"« {cle} » est rempli mais aucune source ne le justifie : "
                     f"ajouter « - {cle}: <adresse de la page où tu l'as lu> » dans « sources »")
@@ -129,7 +142,7 @@ def valider_fiche(chemin_rel, racine, entites, blocs, r, en_ligne=False):
         r.erreur(f, f"« bloc: {entete.get('bloc')} » ne correspond pas au fichier {bloc}.md")
     sources = entete.get("sources")
     if bloc == "identite":
-        verifier_sources_par_champ(entete, f, r)
+        verifier_sources_par_champ(entete, f, r, notes=re.sub(r"<!--.*?-->", "", corps, flags=re.S))
     elif not isinstance(sources, list) or len(sources) < 2:
         r.erreur(f, "« sources » doit être une liste d'au moins deux adresses")
     else:
@@ -150,13 +163,28 @@ def valider_fiche(chemin_rel, racine, entites, blocs, r, en_ligne=False):
         for cle in OBLIGATOIRES_IDENTITE:
             v = entete.get(cle)
             if v in (None, "", []):
-                r.erreur(f, f"« {cle} » est obligatoire")
+                aide = "" if cle in JAMAIS_INTROUVABLES else (
+                    " (si tu as cherché sans trouver, écris « introuvable » et dis dans les notes où tu as cherché ; "
+                    "n'invente jamais une valeur)")
+                r.erreur(f, f"« {cle} » est obligatoire{aide}")
+        for cle, v in entete.items():
+            if v != "introuvable" and not (isinstance(v, list) and "introuvable" in v):
+                continue
+            if cle in JAMAIS_INTROUVABLES or cle in ("entite", "bloc", "sources"):
+                r.erreur(f, f"« {cle} » ne peut pas valoir « introuvable »")
+            elif v != "introuvable":
+                r.erreur(f, f"« {cle} » : écrire « {cle}: introuvable » sur une seule ligne, pas dans une liste")
+            elif not re.search(r"(?<![a-z_])" + cle + r"(?![a-z_])", re.sub(r"<!--.*?-->", "", corps, flags=re.S)):
+                r.erreur(f, f"« {cle} » vaut « introuvable » : explique dans les notes, en nommant le champ « {cle} », "
+                            "où tu as cherché")
         tut = entete.get("tutelle")
-        if tut not in (None, "") and not isinstance(tut, list):
-            r.erreur(f, "« tutelle » doit être une liste (une ligne « - » par ministère)")
+        if tut not in (None, "", *SPECIAUX) and not isinstance(tut, list):
+            r.erreur(f, "« tutelle » doit être une liste (une ligne « - » par ministère), « aucun » ou « introuvable »")
         siren = entete.get("siren", "")
         cat = entete.get("categorie_juridique", "")
-        if siren and siren != "aucun":
+        if siren == "introuvable" and cat not in ("", *SPECIAUX):
+            r.erreur(f, "SIREN introuvable : « categorie_juridique » doit valoir « introuvable » (elle se lit dans Sirene)")
+        if siren and siren not in SPECIAUX:
             if not siren_valide(siren):
                 r.erreur(f, f"SIREN « {siren} » invalide (9 chiffres sans espace, clé de contrôle)")
             elif en_ligne:
@@ -166,13 +194,13 @@ def valider_fiche(chemin_rel, racine, entites, blocs, r, en_ligne=False):
         elif siren == "aucun" and cat not in ("", "aucun"):
             r.erreur(f, "pas de SIREN : « categorie_juridique » doit valoir « aucun »")
         site = entete.get("site_officiel", "")
-        if site and site != "aucun" and not URL.match(site):
-            r.erreur(f, "« site_officiel » : adresse web ou « aucun »")
+        if site and site not in SPECIAUX and not URL.match(site):
+            r.erreur(f, "« site_officiel » : adresse web, « aucun » ou « introuvable »")
         url = entete.get("texte_fondateur_url", "")
         if url and not URL.match(url):
             r.erreur(f, "« texte_fondateur_url » : adresse web attendue")
         annee = entete.get("annee_creation", "")
-        if annee and not (re.fullmatch(r"\d{4}", annee) and 1500 <= int(annee) <= 2027):
+        if annee and annee != "introuvable" and not (re.fullmatch(r"\d{4}", annee) and 1500 <= int(annee) <= 2027):
             r.erreur(f, "« annee_creation » : année sur 4 chiffres")
         per = entete.get("perimetre", "")
         if per and per not in PERIMETRES:

@@ -288,10 +288,11 @@ function rendreFichier(f, box) {
   const parSource = ent.bloc === "identite";
   if ((courante.fichiers || []).length > 1) box.append(el("h2", f.chemin, "fichier-titre"));
   const ul = el("ul", undefined, "lignes");
-  const vides = [];
+  const vides = [], introuvables = [];
   for (const [k, v] of Object.entries(ent)) {
     if (IGNORES.has(k)) continue;
     if (v === "" || (Array.isArray(v) && !v.length)) { vides.push(LIBELLES[k]?.[0] || k); continue; }
+    if (v === "introuvable") { introuvables.push(LIBELLES[k]?.[0] || k); continue; }
     const [titre, aide] = LIBELLES[k] || [k, ""];
     const ancien = avant && valeurTexte(avant[k]) !== valeurTexte(v) ? valeurTexte(avant[k]) : null;
     const sources = parChamp[k] || (parSource ? [] : libres);
@@ -306,6 +307,7 @@ function rendreFichier(f, box) {
     ul.append(ligneChamp(s.cle, titre, aide, n => markdown(s.texte, n), parSource ? [] : libres, false));
   }
   box.append(ul);
+  if (introuvables.length) box.append(el("p", "Marqués « introuvable » par l'agent (il explique dans les notes où il a cherché) : " + introuvables.join(", ") + ". C'est permis : mieux vaut une case vide qu'une valeur inventée. Si tu trouves l'information dans une source officielle, donne le lien dans la remarque générale.", "vides"));
   if (vides.length) box.append(el("p", "Champs laissés vides par l'agent : " + vides.join(", ") + ". Si l'un d'eux se trouve facilement, dis-le dans la remarque générale.", "vides"));
 }
 

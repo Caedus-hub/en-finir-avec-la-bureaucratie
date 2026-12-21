@@ -12,7 +12,7 @@ Dépôt : `paulanatolievienne/en-finir-avec-la-bureaucratie`.
 
 1. **Sources officielles uniquement** : Légifrance, Journal officiel, annuaire de l'administration (lannuaire.service-public.gouv.fr), répertoire Sirene (recherche-entreprises.api.gouv.fr, annuaire-entreprises.data.gouv.fr), documents budgétaires (budget.gouv.fr, data.economie.gouv.fr), site et rapports de l'entité elle-même, Cour des comptes, inspections, Parlement. Une encyclopédie ou un article de presse peut te mettre sur une piste, jamais servir de source.
 2. **Des faits, pas d'opinion.** Pas de « trop », « inutile », « gaspillage », « opaque ». La base doit pouvoir servir à n'importe qui, quelle que soit son opinion.
-3. **Ne rien inventer.** Une information introuvable reste vide et s'explique dans les notes. Une valeur douteuse vaut moins qu'une case vide.
+3. **Ne rien inventer.** Chaque valeur doit se lire sur une page que tu as ouverte. Si tu as cherché sans trouver, écris `introuvable` et dis dans les notes, en nommant le champ, où tu as cherché. Écris `aucun` seulement quand tu as vérifié que la chose n'existe pas (pas de SIREN, pas de tutelle), avec la source ou l'explication dans les notes. Une fiche honnête avec trois `introuvable` sera validée ; une valeur devinée sera refusée par les relecteurs, et le lot ne comptera pas. Ne déduis pas une valeur d'une entité voisine, d'un nom ou d'une habitude (« les EPA ont en général… »).
 4. **Une source par information.** Dès que tu trouves une information, note l'adresse exacte de la page où tu l'as lue. Dans la fiche, chaque champ rempli renvoie à sa page (voir l'étape 3). Ne mets que des adresses que tu as ouvertes toi-même : jamais d'adresse reconstruite ou devinée. Le validateur refuse une fiche dont un champ n'a pas de source.
 5. **Pas de données personnelles.** Le bloc identité ne contient aucun nom de personne. Plus tard, le bloc « direction » ne reprendra que les noms et fonctions que l'entité publie elle-même. Jamais d'adresse électronique ni de téléphone.
 6. **Ne contourne aucune protection.** Si un site refuse ton accès automatique (erreur 403, captcha), n'essaie pas de passer outre : utilise une autre source officielle que tu peux ouvrir (l'annuaire de l'administration cite en général le texte fondateur), et écris la référence exacte du texte dans les notes.
@@ -71,12 +71,12 @@ sources:
   - perimetre: https://data.economie.gouv.fr/explore/dataset/plf-2027-operateurs-emplois-des-operateurs/
 ```
 
-Tout champ rempli doit apparaître sur au moins une ligne ; seule la valeur `aucun` en est dispensée. Le relecteur ouvrira chaque lien pour vérifier : l'information doit s'y lire directement (pour un PDF, indique la page dans les notes).
+Tout champ rempli doit apparaître sur au moins une ligne. Exceptions : `introuvable` (jamais de source, puisque rien n'a été trouvé) et `aucun` quand les notes l'expliquent en nommant le champ. Le relecteur ouvrira chaque lien pour vérifier : l'information doit s'y lire directement (pour un PDF, indique la page dans les notes).
 
 **Périmètre.** Une seule valeur :
 
 - `inclus` : entité publique nationale qui entre dans la carte (cas général) ;
-- `hors-champ` : n'est pas une entité administrative nationale (pouvoir constitutionnel, juridiction, structure de droit privé sans mission de service public confiée par l'État…) ;
+- `hors-champ` : n'est pas une entité publique (structure de droit privé sans mission de service public ni financement public, par exemple). Les pouvoirs publics constitutionnels (Présidence, Assemblée nationale, Sénat, Conseil constitutionnel…), les juridictions et la Banque de France sont **dans** la carte (vague 4) : leur budget est public. Pour eux, `tutelle: aucun`, avec l'explication dans les notes ;
 - `doublon` : la même entité figure déjà sous un autre identifiant de [`data/entites.json`](data/entites.json), à indiquer dans `rattachement` ;
 - `disparue` : dissoute ou fusionnée ; le successeur va dans `rattachement` s'il est dans la liste ;
 - `categorie` : la ligne regroupe plusieurs établissements (par exemple « Universités et assimilés ») ; liste-les dans les notes avec leur SIREN.
