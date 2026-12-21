@@ -247,7 +247,7 @@ async function afficherListe() {
   for (const g of GROUPES) {
     // Les fiches qu'un autre relecteur a ouvertes passent en fin de liste.
     const prs = d.prs.filter(p => g.situations.includes(p.situation))
-      .sort((a, b) => (a.verrou && !a.verrou.a_moi) - (b.verrou && !b.verrou.a_moi));
+      .sort((a, b) => !!((a.verrou && !a.verrou.a_moi) || a.propre) - !!((b.verrou && !b.verrou.a_moi) || b.propre));
     if (!prs.length) continue;
     const sec = el("section", undefined, "groupe");
     sec.append(el("h2", g.titre + " (" + prs.length + ")"), el("p", g.aide));
@@ -258,8 +258,9 @@ async function afficherListe() {
       const n = nomEntite(p.titre);
       const titre = el("div", n.titre, "carte-titre");
       if (p.situation === "corrigee") titre.append(el("span", "corrigée", "badge b-corrigee"));
-      const pris = p.verrou && !p.verrou.a_moi;
-      if (pris) titre.append(el("span", "en cours de relecture par " + p.verrou.relecteur, "badge b-verrou"));
+      const pris = (p.verrou && !p.verrou.a_moi) || p.propre;
+      if (p.propre) titre.append(el("span", "ta fiche", "badge b-verrou"));
+      if (p.verrou && !p.verrou.a_moi) titre.append(el("span", "en cours de relecture par " + p.verrou.relecteur, "badge b-verrou"));
       if (p.verrou?.a_moi) titre.append(el("span", "tu la relis", "badge b-corrigee"));
       t.append(titre, el("div", [n.sous, "proposée par @" + p.auteur, ilYa(p.cree),
         p.dernier_relecteur ? "dernière relecture : " + p.dernier_relecteur : ""].filter(Boolean).join(" · "), "carte-sous"));
@@ -432,8 +433,9 @@ async function afficherFiche(numero) {
   meta.append(lienExterne(d.url, "PR n° " + d.pr + " sur GitHub"));
 
   const alertes = $("fiche-alertes");
-  const pris = d.verrou && !d.verrou.a_moi;
-  if (pris) alertes.append(alerte("ko", d.verrou.relecteur + " relit cette fiche en ce moment (réservée jusqu'à " + heure(d.verrou.jusqu)
+  const pris = (d.verrou && !d.verrou.a_moi) || d.propre;
+  if (d.propre) alertes.append(alerte("ko", "Cette fiche a été déposée par ton compte GitHub (@" + d.auteur + ") : un autre relecteur doit la relire. Tu peux la lire, pas la juger."));
+  else if (pris) alertes.append(alerte("ko", d.verrou.relecteur + " relit cette fiche en ce moment (réservée jusqu'à " + heure(d.verrou.jusqu)
     + " au moins). Pour ne pas faire le travail en double, choisis une autre fiche : tu peux lire celle-ci, pas la juger."));
   else if (d.verrou?.a_moi) alertes.append(alerte("info", "Cette fiche t'est réservée tant que cette page reste ouverte : les autres relecteurs la voient « en cours de relecture »."));
   if (d.etat !== "open") alertes.append(alerte("info", d.etat === "fusionnee" ? "Cette fiche est déjà publiée." : "Cette PR est fermée."));

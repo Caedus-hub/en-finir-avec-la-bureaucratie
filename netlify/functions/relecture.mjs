@@ -16,6 +16,8 @@
 // Variables d'environnement (réglages Netlify) :
 //   GITHUB_TOKEN_RELECTURE  jeton GitHub limité à ce dépôt (lecture et écriture des PR et commentaires)
 //   RELECTEURS              « Prénom:code,Prénom:code » (codes produits par scripts/codes_relecteurs.py)
+//   COMPTES_RELECTEURS      facultatif, « Prénom:compte-github,Prénom:compte-github » : un relecteur ne peut pas
+//                           relire une fiche déposée par l'un de ses comptes (plusieurs comptes : « a|b »)
 //   DEPOT                   facultatif, « propriétaire/dépôt »
 //
 // Uniquement des API web standard (fetch, Request, Response, crypto) : pas de dépendance.
@@ -58,6 +60,18 @@ function relecteurs() {
   }
   return table;
 }
+
+// Comptes GitHub de chaque relecteur, pour l'empêcher de relire ses propres fiches.
+function comptesDe(nom) {
+  for (const morceau of env("COMPTES_RELECTEURS").split(",")) {
+    const i = morceau.lastIndexOf(":");
+    if (i <= 0) continue;
+    const n = morceau.slice(0, i).trim().replace(/[^\p{L}\p{N} .'-]/gu, "").slice(0, 40);
+    if (n === nom) return new Set(morceau.slice(i + 1).split("|").map(c => c.trim().toLowerCase()).filter(Boolean));
+  }
+  return new Set();
+}
+function estSaFiche(nom, auteur) { return !!auteur && comptesDe(nom).has(String(auteur).toLowerCase()); }
 
 async function empreinte(texte) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte));
@@ -237,6 +251,7 @@ async function liste(depot, nom) {
       sha: p.head.sha, situation: situation(p, rel), relectures: rel.length,
       dernier_relecteur: rel.length ? rel[rel.length - 1].relecteur : null,
       verrou: vueVerrou(verrouActif(verrousParPr.get(p.number) || []), nom),
+      propre: estSaFiche(nom, p.user?.login),
     };
   });
 }
@@ -278,8 +293,9 @@ async function fiche(depot, numero, nom) {
     fusion_auto_possible: fichiersAcceptables(fichiers),
     controle: await etatControle(depot, pr.head.sha),
     relectures, situation: situation(pr, relectures),
+    propre: estSaFiche(nom, pr.user?.login),
     ...(await (async () => {
-      if (pr.state !== "open") return { verrou: null };
+      if (pr.state !== "open" || estSaFiche(nom, pr.user?.login)) return { verrou: null };
       try { return { verrou: await prendreVerrou(depot, nom, numero, { creer: true, commentaires }) }; }
       catch (e) { return { verrou: null, verrou_erreur: e.message }; }
     })()),
@@ -336,6 +352,8 @@ async function relire(depot, nom, demande) {
   const d = lireDemande(demande);
   const pr = await gh(`/repos/${depot}/pulls/${d.pr}`);
   if (pr.state !== "open") throw new Erreur(409, pr.merged ? "Cette fiche a déjà été fusionnée." : "Cette PR est fermée.");
+  if (estSaFiche(nom, pr.user?.login))
+    throw new Erreur(403, "Tu ne peux pas relire une fiche que tu as déposée : un autre relecteur s'en chargera.");
   if (pr.head.sha !== d.sha)
     throw new Erreur(409, "La fiche a été modifiée pendant ta relecture : recharge-la pour relire la nouvelle version.");
   const autre = verrouActif(await verrousDe(depot, d.pr, await compte()));
