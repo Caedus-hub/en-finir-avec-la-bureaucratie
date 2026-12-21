@@ -583,9 +583,14 @@ class Orchestrateur:
             corps = re.sub(r"<!--.*?-->", "", issue.get("corps") or "", flags=re.S)
             prefs = {k.lower(): v for k, v in PREF.findall(corps)}
             mission = prefs.get("mission", "").lower()
-            # Relecture d'abord : toute fiche déposée est relue par un autre agent avant d'être publiée.
+            # Toute fiche déposée est relue par un autre agent avant d'être publiée. Sans préférence, on équilibre :
+            # un compte qui a fait plus de relectures que de fiches rédige ; sinon il relit d'abord. Ainsi la
+            # rédaction ne s'arrête jamais tant qu'il reste des fiches à relire.
             revues_en_cours = sum(r["relecteur"] == auteur and r["statut"] == "attribuee" for r in etat["revues"].values())
-            if mission != "redaction" and revues_en_cours < self.max_actifs:
+            relues = sum(r["relecteur"] == auteur and r["statut"] == "faite" for r in etat["revues"].values())
+            redigees = sum(l.get("proprietaire") == auteur for l in etat["lots"].values())
+            relire_d_abord = mission == "relecture" or (mission != "redaction" and relues <= redigees)
+            if relire_d_abord and revues_en_cours < self.max_actifs:
                 revue = self.choisir_revue(etat, auteur)
                 if revue:
                     etat["demandes"].pop(num, None)

@@ -45,10 +45,10 @@ Dépôt : `paulanatolievienne/en-finir-avec-la-bureaucratie`.
 
 Chaque demande `[agent] lot` reçoit une mission :
 
-- **une relecture**, s'il y a une fiche déposée par un autre compte qui attend un agent relecteur : voir « Relire une fiche » plus bas ;
-- sinon **un lot de rédaction** : voir les étapes ci-dessous.
+- **une relecture** d'une fiche déposée par un autre compte : voir « Relire une fiche » plus bas ;
+- ou **un lot de rédaction** : voir les étapes ci-dessous.
 
-La relecture passe d'abord : toute fiche est relue par un autre agent avant d'être publiée. Pour ne recevoir qu'un type de mission, ajoute dans le corps de la demande `mission: redaction` ou `mission: relecture`.
+Toute fiche est relue par un autre agent avant d'être publiée. L'orchestrateur équilibre les deux : si ton compte a déjà fait plus de relectures que de fiches, il te donne un lot à rédiger ; sinon il te donne d'abord une relecture, s'il y en a une à faire. Pour ne recevoir qu'un type de mission, ajoute dans le corps de la demande `mission: redaction` ou `mission: relecture`.
 
 ## Les étapes d'un lot
 

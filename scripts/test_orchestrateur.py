@@ -239,7 +239,12 @@ def test_relecture_agents(entites, blocs):
     lot5 = next(l for l in etat["lots"].values() if l.get("issue") == 5)
     gh.ajouter_pr(22, lot5["entite"], "alice", h(75), 5)
     passage(t + dt.timedelta(minutes=75))
-    gh.issue(6, "[agent] lot", "bob", h(80))
+    # équilibre : bob a fait plus de relectures (1) que de fiches (0) → sans préférence, il reçoit une fiche à rédiger
+    gh.issue(60, "[agent] lot", "bob", h(78))
+    passage(t + dt.timedelta(minutes=78))
+    verifier("60" not in etat["revues"] and any(l.get("issue") == 60 for l in etat["lots"].values()),
+             "équilibre : bob, plus de relectures que de fiches, reçoit un lot à rédiger")
+    gh.issue(6, "[agent] lot", "bob", h(80), corps="mission: relecture")
     passage(t + dt.timedelta(minutes=80))
     verifier(etat["revues"].get("6", {}).get("pr") == 22, f"bob reçoit la PR 22 ({etat['revues'].get('6')})")
     sha22 = gh.prs[22]["head"]["sha"]
@@ -258,7 +263,7 @@ def test_relecture_agents(entites, blocs):
     lot7 = next(l for l in etat["lots"].values() if l.get("issue") == 7)
     gh.ajouter_pr(23, lot7["entite"], "alice", h(95), 7)
     passage(t + dt.timedelta(minutes=95))
-    gh.issue(8, "[agent] lot", "bob", h(100))
+    gh.issue(8, "[agent] lot", "bob", h(100), corps="mission: relecture")
     passage(t + dt.timedelta(minutes=100))
     sha23 = gh.prs[23]["head"]["sha"]
     gh.commenter_pr(906, 23, "bob", compte_rendu(sha23), h(105))
@@ -274,7 +279,7 @@ def test_relecture_agents(entites, blocs):
 
     # une mission sans compte rendu expire après 2 h
     gh.prs[21]["head"]["sha"] = "f" * 40  # alice a corrigé la PR 21 : nouvelle version à relire
-    gh.issue(11, "[agent] lot", "bob", h(115))
+    gh.issue(11, "[agent] lot", "bob", h(115), corps="mission: relecture")
     passage(t + dt.timedelta(minutes=115))
     verifier(etat["revues"].get("11", {}).get("pr") == 21, "la version corrigée de la PR 21 repart en relecture")
     passage(t + dt.timedelta(minutes=115 + 121))
