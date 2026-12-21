@@ -18,13 +18,15 @@ rattachement:
 sources:
   - nom_officiel, siege, site_officiel, texte_fondateur, perimetre, statut_juridique: https://lannuaire.service-public.gouv.fr/gouvernement/d24d1af2-c506-4b10-82e8-ab92b8e959d2
   - statut_juridique: https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?where=id%3D%22d24d1af2-c506-4b10-82e8-ab92b8e959d2%22&limit=1
-  - siren, categorie_juridique, siege: https://annuaire-entreprises.data.gouv.fr/entreprise/110090016
+  - siren, siege: https://annuaire-entreprises.data.gouv.fr/entreprise/110090016
+  - categorie_juridique: https://api-avis-situation-sirene.insee.fr/identification/pdf/11009001600053
   - siren, categorie_juridique, siege: https://recherche-entreprises.api.gouv.fr/search?q=110090016
   - statut_juridique: https://www.insee.fr/fr/statistiques/fichier/2028129/cj_septembre_2022.xls
 ---
 
 ## Notes
 
+- **categorie_juridique, page lisible** : l'avis de situation au répertoire Sirene de l'Insee pour le siège (SIRET 11009001600053, champ `siege.siret` de l'API), document PDF cité dans les sources, affiche la catégorie juridique « 7113 - Ministère ». L'Annuaire des entreprises n'affiche que le libellé, sans le code.
 - **siren, categorie_juridique** : l'API Recherche d'entreprises donne, pour le SIREN 110090016, « MINISTERE DES ARMEES ET DES ANCIENS COMBATTANTS », nature juridique 7113, unité active (`etat_administratif` = A), siège au 14 rue Saint-Dominique, 75007 Paris. Le ministre délégué a son propre SIREN (130026685, « MINISTERE DELEGUE AUPRES DU MINISTERE DES ARMEES ET DES ANCIENS COMBATTANTS »), non repris ici. Un ministère n'a pas de personnalité morale propre : la personne morale est l'État. La page annuaire-entreprises.data.gouv.fr/entreprise/110090016 renvoie une protection anti-robot aux agents : je ne l'ai pas contournée ; son adresse, formée avec le SIREN lu dans l'API, est citée pour le relecteur humain à côté de l'API (AGENT.md, règle 4).
 - **statut_juridique** : dans la nomenclature des catégories juridiques de l'INSEE (fichier `cj_septembre_2022.xls`, publié sur https://www.insee.fr/fr/information/2028129), le code 7113 est « Ministère », au niveau II 71 « Administration de l'état ». L'annuaire de l'administration classe l'entité en `type_organisme` « Administration centrale (ou Ministère) » (enregistrement de données ouvertes cité dans les sources, même identifiant que la page de l'annuaire).
 - **tutelle : aucun**. Un ministère n'est pas placé sous la tutelle d'un autre ministère : c'est une administration centrale de l'État dirigée par un membre du Gouvernement. Dans l'enregistrement de données ouvertes de l'annuaire, la hiérarchie du ministère ne compte que des liens « Service Fils » (21), aucun service parent ; la page de l'annuaire le présente comme la tête de ses propres services (secrétariat général pour l'administration, état-major des armées et états-majors d'armée, direction générale de l'armement, direction générale de la sécurité extérieure, direction générale des relations internationales et de la stratégie, etc.).
