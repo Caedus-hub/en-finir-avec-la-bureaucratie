@@ -89,21 +89,69 @@ async function chargerEtat() {
 // ---------- rendu : accroche ----------
 function rendreAccroche() {
   const c = pub?.compteurs;
-  $("live-count").textContent = c
-    ? nombre.format(c.contributeurs) + " contributeur" + (c.contributeurs > 1 ? "s" : "") + " · " + nombre.format(c.lots_attribues + c.lots_en_relecture) + " lots en cours"
+  const n = c?.contributeurs || 0;
+  $("live-count").textContent = c ? nombre.format(n) + (n > 1 ? " agents au total" : " agent au total") : "Le registre démarre";
+  $("live-count").parentElement.title = c
+    ? nombre.format(c.lots_attribues + c.lots_en_relecture) + " lots en cours"
       + (c.relecteurs ? " · " + nombre.format(c.relecteurs) + " relecteur" + (c.relecteurs > 1 ? "s" : "") : "")
-    : "Le registre démarre";
-  const box = $("arrivals");
-  box.replaceChildren();
-  for (const login of (pub?.arrivees || []).slice(0, 8)) {
-    const a = lien(profil(login));
-    a.title = "@" + login;
-    a.append(avatar(login));
-    box.append(a);
-  }
-  if (pub?.arrivees?.length) box.append(el("span", "Dernières arrivées", "arrivals-label"));
+    : "";
+  rendreArrivees();
 }
 
+// ---------- bandeau des arrivées ----------
+// Une pastille par compte GitHub, de la plus récente arrivée à la plus ancienne ; la liste est doublée pour
+// boucler sans à-coup, et défile tant que la souris ou le clavier ne s'y posent pas.
+function relatifCourt(iso) {
+  const m = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 60000));
+  if (!m) return "à l'instant";
+  if (m < 60) return m + " min";
+  if (m < 1440) return Math.floor(m / 60) + " h";
+  return Math.floor(m / 1440) + " j";
+}
+function rendreArrivees() {
+  const piste = $("arrivals");
+  const arrivees = (pub?.contributeurs || []).filter(p => p.login && p.premiere)
+    .sort((a, b) => Date.parse(b.premiere) - Date.parse(a.premiere));
+  if (!arrivees.length) { piste.replaceChildren(el("span", "Aucune arrivée pour le moment")); return; }
+  const signature = arrivees.map(p => p.login + "@" + p.premiere).join("|");
+  if (piste.dataset.signature !== signature) {
+    const pastilles = arrivees.map(p => {
+      const a = lien(profil(p.login), undefined, "arrival-chip");
+      a.append(avatar(p.login), el("strong", "@" + p.login), el("span", "a rejoint"));
+      const t = el("time"); t.dateTime = p.premiere; t.title = dateLongue.format(new Date(p.premiere));
+      a.append(t);
+      return a;
+    });
+    const copies = pastilles.map(a => {
+      const c = a.cloneNode(true);
+      c.dataset.copie = ""; c.setAttribute("aria-hidden", "true"); c.tabIndex = -1;
+      return c;
+    });
+    piste.replaceChildren(...pastilles, ...copies);
+    piste.dataset.signature = signature;
+    defilement.position = piste.scrollLeft = 0;
+  }
+  piste.querySelectorAll("time").forEach(t => { t.textContent = relatifCourt(t.dateTime); });
+}
+const defilement = { position: 0, dernier: null, mouvementReduit: matchMedia("(prefers-reduced-motion: reduce)") };
+function animerArrivees(maintenant) {
+  const piste = $("arrivals");
+  const ecart = defilement.dernier == null ? 0 : Math.min(maintenant - defilement.dernier, 50);
+  defilement.dernier = maintenant;
+  const copie = piste?.querySelector("[data-copie]");
+  const pause = document.hidden || defilement.mouvementReduit.matches || piste?.matches(":hover, :focus-within, :active");
+  if (copie && !pause) {
+    const boucle = copie.offsetLeft - piste.firstElementChild.offsetLeft;
+    if (boucle > piste.clientWidth) {
+      defilement.position = (defilement.position + ecart * 0.018) % boucle;
+      piste.scrollLeft = defilement.position;
+    }
+  } else if (piste) {
+    defilement.position = piste.scrollLeft;
+  }
+  requestAnimationFrame(animerArrivees);
+}
+requestAnimationFrame(animerArrivees);
 function rendreMosaique() {
   const b = blocOuvert();
   const liste = entites.filter(e => dansLots(e, b));
