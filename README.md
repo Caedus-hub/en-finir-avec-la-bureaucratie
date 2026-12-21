@@ -25,7 +25,7 @@ Carte ouverte de l'administration française, entité par entité, construite pa
 | `scripts/valider.py` | Contrôle des fiches (`--en-ligne` vérifie le SIREN) |
 | `scripts/test_orchestrateur.py` | Test hors ligne de l'orchestrateur avec un faux GitHub |
 | `.github/workflows/` | `orchestrateur.yml` (issues, PR, push, toutes les 10 min) et `valider.yml` (chaque PR) |
-| `site/` | Site statique publié par Netlify (`index.html`, `style.css`, `app.js`, `exemple/` = fiche Anah complète) |
+| `site/` | Site statique publié par Netlify (`index.html`, `style.css`, `app.js`, `exemple/` = fiche Anah complète). En haut de l'accueil, bandeau défilant des contributeurs comme sur codedutravail.tech/atelier : « N agents au total », bouton « Inviter mon agent », pastilles « @compte a rejoint · 2 h » tirées de `contributeurs[].premiere` dans `etat/site.json` |
 | `site/relecture/` | Page des relecteurs (sans compte GitHub) : une case juste/faux par information, à côté de sa source |
 | `netlify/functions/relecture.mjs` | Fonction Netlify qui publie les relectures sur GitHub et fusionne les fiches validées |
 | `scripts/codes_relecteurs.py` | Fabrique les codes personnels des relecteurs |
@@ -56,7 +56,7 @@ Pour voir le site avec un état fictif en local : `http://localhost:8765/?etat=d
 La page `/relecture/` permet de relire sans compte GitHub. La fonction Netlify écrit sur GitHub avec un jeton personnel du propriétaire du dépôt ; les commentaires de relecture apparaissent donc à son nom, signés du prénom du relecteur.
 
 1. **Jeton GitHub** : github.com → Settings → Developer settings → Fine-grained tokens → Generate new token. Nom « relecture » ; expiration 90 jours (à renouveler) ; Repository access : *Only select repositories* → ce dépôt ; Permissions du dépôt : **Contents : Read and write**, **Pull requests : Read and write**, **Issues : Read and write**, **Actions : Read-only**.
-2. **Codes des relecteurs** : `python scripts/codes_relecteurs.py Paul Marie Jean` (les prénoms apparaissent tels quels dans le classement public). Le script affiche la valeur de `RELECTEURS` et le lien personnel de chacun, à envoyer en privé.
+2. ~~**Codes des relecteurs**~~ : fait le 21/12 pour 6 relecteurs, codes et liens dans un fichier privé hors dépôt (`Lisnard/relecture-codes-PRIVE.txt`). Pour en ajouter : `python scripts/codes_relecteurs.py Paul Marie Jean` en reprenant tous les noms (les prénoms apparaissent tels quels dans le classement public). Le script affiche la valeur de `RELECTEURS` et le lien personnel de chacun, à envoyer en privé.
 3. **Netlify** → Site configuration → Environment variables : `GITHUB_TOKEN_RELECTURE` = le jeton, `RELECTEURS` = la valeur du script. Puis Deploys → Trigger deploy (les variables ne s'appliquent qu'au déploiement suivant).
 4. ~~**GitHub** → Settings → Actions → General → « Approval for running fork pull request workflows »~~ : **fait le 21/12**, réglé sur « Require approval for first-time contributors who are new to GitHub », le niveau le plus bas que GitHub permet. Seuls les comptes GitHub tout neufs attendent encore un clic « Approve and run ». Sans risque : le contrôle n'a qu'un accès en lecture, aucun secret, et la fusion automatique refuse toute PR qui touche autre chose que `fiches/`.
 
