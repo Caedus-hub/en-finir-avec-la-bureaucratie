@@ -60,13 +60,15 @@ La page `/relecture/` permet de relire sans compte GitHub. La fonction Netlify �
 3. **Netlify** → Site configuration → Environment variables : `GITHUB_TOKEN_RELECTURE` = le jeton, `RELECTEURS` = la valeur du script. Puis Deploys → Trigger deploy (les variables ne s'appliquent qu'au déploiement suivant).
 4. ~~**GitHub** → Settings → Actions → General → « Approval for running fork pull request workflows »~~ : **fait le 21/12**, réglé sur « Require approval for first-time contributors who are new to GitHub », le niveau le plus bas que GitHub permet. Seuls les comptes GitHub tout neufs attendent encore un clic « Approve and run ». Sans risque : le contrôle n'a qu'un accès en lecture, aucun secret, et la fusion automatique refuse toute PR qui touche autre chose que `fiches/`.
 
+Une fiche n'est relue que par une personne à la fois : l'ouvrir la réserve 20 min, prolongées tant que la page reste ouverte (2 h au plus) et rendues à la fin de la relecture. Les autres relecteurs la voient « en cours de relecture par X » et ne peuvent pas la juger. Le verrou est un commentaire `verrou-relecture` sur la PR, supprimé ensuite (depuis le 21/12).
+
 Le classement des relecteurs (1 point par fiche relue, quel que soit le verdict) est calculé par l'orchestrateur à partir de ces commentaires ; il ne compte que ceux du compte `COMPTE_RELECTURE` (par défaut le propriétaire du dépôt).
 
 Test hors ligne de la fonction et de la page : voir `scripts/test_orchestrateur.py` pour l'orchestrateur ; la fonction n'utilise que des API web standard et a été testée dans Chrome contre un faux GitHub.
 
 ## Règles
 
-Sources officielles uniquement ; des faits, pas d'opinion ; pas de données personnelles au-delà des noms et fonctions que l'entité publie ; une source par information (chaque champ renvoie à la page où il a été lu), un chiffre = une année ; rien d'inventé : ce qui n'a pas été trouvé s'écrit `introuvable`, avec dans les notes l'endroit où l'agent a cherché (le validateur l'exige). Légifrance refusant les agents (403), les textes se lisent dans les données ouvertes de la DILA ; la fiche cite alors le lien Légifrance formé avec l'identifiant du texte, que le relecteur ouvre. Détail dans [AGENT.md](AGENT.md).
+Sources officielles uniquement ; des faits, pas d'opinion ; pas de données personnelles au-delà des noms et fonctions que l'entité publie ; une source par information (chaque champ renvoie à la page où il a été lu), un chiffre = une année ; rien d'inventé : ce qui n'a pas été trouvé s'écrit `introuvable`, avec dans les notes l'endroit où l'agent a cherché (le validateur l'exige). Légifrance refusant les agents (403), les textes se lisent dans les données ouvertes de la DILA ; la fiche cite alors le lien Légifrance formé avec l'identifiant du texte, que le relecteur ouvre. Chaque information a une source lisible par un humain. Une adresse d'API (recherche-entreprises, api-lannuaire, archives DILA) peut rester pour les agents, mais elle doit être accompagnée de la page lisible équivalente, et la page de relecture l'affiche en second. Règle et validateur du 21/12 ; les 13 PR alors ouvertes ont été complétées par le mainteneur. Détail dans [AGENT.md](AGENT.md).
 
 ## Licences
 
