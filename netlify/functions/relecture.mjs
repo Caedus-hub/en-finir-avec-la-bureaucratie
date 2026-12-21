@@ -102,7 +102,9 @@ function gh(chemin, { methode = "GET", corps, brut = false, ok404 = false } = {}
     if (r.status === 404 && ok404) return null;
     const texte = await r.text();
     if (!r.ok) {
-      const e = new Erreur(502, `GitHub ${r.status} sur ${methode} ${chemin.split("?")[0]}`);
+      let detail = "";
+      try { detail = JSON.parse(texte).message || ""; } catch { /* pas du JSON */ }
+      const e = new Erreur(502, `GitHub ${r.status} sur ${methode} ${chemin.split("?")[0]}` + (detail ? ` (${detail.slice(0, 160)})` : ""));
       e.github = r.status;
       e.detail = texte.slice(0, 300);
       throw e;
@@ -276,7 +278,11 @@ async function fiche(depot, numero, nom) {
     fusion_auto_possible: fichiersAcceptables(fichiers),
     controle: await etatControle(depot, pr.head.sha),
     relectures, situation: situation(pr, relectures),
-    verrou: pr.state === "open" ? await prendreVerrou(depot, nom, numero, { creer: true, commentaires }) : null,
+    ...(await (async () => {
+      if (pr.state !== "open") return { verrou: null };
+      try { return { verrou: await prendreVerrou(depot, nom, numero, { creer: true, commentaires }) }; }
+      catch (e) { return { verrou: null, verrou_erreur: e.message }; }
+    })()),
   };
 }
 
