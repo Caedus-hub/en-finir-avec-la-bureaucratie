@@ -40,6 +40,10 @@ SPECIAUX = ("aucun", "introuvable")
 JAMAIS_INTROUVABLES = {"nom_officiel", "perimetre", "perimetre_motif"}
 CLES_BLOC = {"entite", "bloc", "annee_des_donnees", "sources"}
 URL = re.compile(r"^https?://[^\s<>\"]+$")
+# Un lien Légifrance doit désigner un texte précis par son identifiant (JORFTEXT…, LEGITEXT…, LEGIARTI… : 8 lettres
+# + 12 chiffres), lu sur une page ou dans les données ouvertes de la DILA ; pas de page de recherche ni d'adresse vague.
+LEGIFRANCE = re.compile(r"^https?://(www\.)?legifrance\.gouv\.fr/", re.I)
+ID_LEGIFRANCE = re.compile(r"/[A-Z]{8}\d{12}(/|$|\?|#)")
 COURRIEL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 TELEPHONE = re.compile(r"(?<![\d.,])(?:\+33\s?|0)[1-9](?:[\s.-]?\d{2}){4}(?![\d.,])")
 
@@ -75,6 +79,12 @@ def verifier_siren_en_ligne(siren, entete, f, r):
         r.avert(f, f"Sirene indique que l'unité légale {siren} est cessée")
 
 
+def verifier_lien_legifrance(url, f, r):
+    if LEGIFRANCE.match(url) and not ID_LEGIFRANCE.search(url):
+        r.erreur(f, f"lien Légifrance sans identifiant de texte ({url[:80]}) : utiliser la forme "
+                    "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000… (voir AGENT.md, règle 7)")
+
+
 def verifier_sources_par_champ(entete, f, r, notes=""):
     """Chaque information remplie doit renvoyer à l'adresse où elle a été trouvée."""
     lignes, fautes = lire_sources(entete.get("sources"))
@@ -85,6 +95,8 @@ def verifier_sources_par_champ(entete, f, r, notes=""):
         else:
             r.erreur(f, f"ligne de source illisible : « {brut[:80]} » (format : « - champ, champ: https://… »)")
     couverts = set()
+    for _, u in lignes:
+        verifier_lien_legifrance(u, f, r)
     for champs, _ in lignes:
         for c in sorted(champs - CHAMPS_A_SOURCER):
             r.erreur(f, f"source : « {c} » n'est pas un champ à justifier ({', '.join(sorted(CHAMPS_A_SOURCER))})")
@@ -199,6 +211,8 @@ def valider_fiche(chemin_rel, racine, entites, blocs, r, en_ligne=False):
         url = entete.get("texte_fondateur_url", "")
         if url and not URL.match(url):
             r.erreur(f, "« texte_fondateur_url » : adresse web attendue")
+        elif url:
+            verifier_lien_legifrance(url, f, r)
         annee = entete.get("annee_creation", "")
         if annee and annee != "introuvable" and not (re.fullmatch(r"\d{4}", annee) and 1500 <= int(annee) <= 2027):
             r.erreur(f, "« annee_creation » : année sur 4 chiffres")

@@ -35,7 +35,7 @@ Mode d'emploi (à supprimer) :
 - statut_juridique : en clair (ex. « Établissement public administratif de l'État », « Direction d'administration centrale », « Autorité administrative indépendante »).
 - tutelle : un ministère par ligne, tel que le texte le désigne (ex. « Ministre chargé du logement ») ; « aucun » pour un pouvoir public constitutionnel ou une autorité indépendante sans tutelle (expliqué dans les notes).
 - texte_fondateur : le texte qui crée l'entité ou fixe son statut aujourd'hui (ex. « Code de la construction et de l'habitation, art. L. 321-1 »).
-- texte_fondateur_url : lien Légifrance vers ce texte, si tu l'as.
+- texte_fondateur_url : lien Légifrance vers ce texte, si tu l'as. Légifrance bloque les agents (403) : lis le texte dans les données ouvertes de la DILA (echanges.dila.gouv.fr/OPENDATA, archives JORF ou LEGI) et mets le lien Légifrance formé avec l'identifiant lu dans le fichier (ex. https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052457210) ; dans les notes : « lu dans les données ouvertes de la DILA », archive, identifiant, intitulé, numéro et date du texte (AGENT.md, règle 7).
 - annee_creation : année de création (AAAA). Laisser vide si les sources divergent et l'expliquer dans les notes.
 - siege : commune du siège.
 - site_officiel : adresse du site, ou « aucun ».
@@ -52,7 +52,7 @@ Mode d'emploi (à supprimer) :
     - tutelle, texte_fondateur: https://www.legifrance.gouv.fr/...
   Tout champ rempli doit figurer sur au moins une ligne (sauf « introuvable », et « aucun » expliqué dans les notes). texte_fondateur peut aussi être justifié par texte_fondateur_url.
   Au moins deux pages différentes. Sources officielles seulement (Légifrance, annuaire de l'administration, Sirene, documents budgétaires, site de l'entité, Parlement, Cour des comptes).
-  Ne mets que des adresses que tu as ouvertes toi-même et où l'information se lit. Jamais d'adresse reconstruite ou devinée.
+  Ne mets que des adresses que tu as ouvertes toi-même et où l'information se lit. Jamais d'adresse reconstruite ou devinée, sauf le lien Légifrance d'un texte lu dans les données ouvertes de la DILA (règle 7).
 
 Notes : ce qui est incertain, les divergences entre sources, chaque « introuvable » (où tu as cherché) et chaque « aucun » non sourcé, et pour une catégorie la liste des établissements avec leur SIREN.
 Pas de noms de personnes dans ce bloc.
