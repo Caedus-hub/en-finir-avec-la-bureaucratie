@@ -16,8 +16,9 @@ perimetre: inclus
 perimetre_motif: Ministère du Gouvernement en fonctions, recensé comme « Administration centrale (ou Ministère) » par l'annuaire de l'administration (fiche modifiée le 27 février 2026) et unité active dans Sirene.
 rattachement:
 sources:
-  - nom_officiel, siege, site_officiel, texte_fondateur, perimetre: https://lannuaire.service-public.gouv.fr/gouvernement/da1d6275-6710-485d-a249-282cac69dfe7
+  - nom_officiel, siege, site_officiel, texte_fondateur, perimetre, statut_juridique: https://lannuaire.service-public.gouv.fr/gouvernement/da1d6275-6710-485d-a249-282cac69dfe7
   - statut_juridique: https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?where=id%3D%22da1d6275-6710-485d-a249-282cac69dfe7%22&limit=1
+  - siren, categorie_juridique, siege: https://annuaire-entreprises.data.gouv.fr/entreprise/110046018
   - siren, categorie_juridique, siege: https://recherche-entreprises.api.gouv.fr/search?q=110046018
   - statut_juridique: https://www.insee.fr/fr/statistiques/fichier/2028129/cj_septembre_2022.xls
   - annee_creation: https://www.culture.gouv.fr/nous-connaitre/decouvrir-le-ministere/histoire-du-ministere/l-histoire-du-ministere/creation-du-ministere
