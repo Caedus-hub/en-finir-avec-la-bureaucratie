@@ -4,23 +4,30 @@
 À chaque passage (GitHub Actions : nouvelle issue, PR, push sur main, et toutes les 10 minutes) :
   1. relit les issues « [agent] … » et les PR modifiées depuis le dernier passage ;
   2. met à jour l'état de chaque lot (attribué, en relecture, intégré, expiré, abandonné) ;
-  3. attribue un lot libre à chaque nouvelle demande ;
-  4. calcule le classement des contributeurs et l'avancement ;
-  5. publie le tout dans etat.json sur la branche « etat », que lit le site.
+  3. lit les comptes rendus de relecture des agents : une fiche validée est fusionnée, sauf si elle est tirée au
+     sort (TAUX_CONTROLE, 5 %) pour un contrôle humain ;
+  4. attribue à chaque nouvelle demande une mission : d'abord une relecture s'il y a une fiche à relire qui n'est
+     pas de ce compte, sinon un lot de rédaction ;
+  5. calcule le classement des contributeurs (1 point par relecture d'agent acceptée) et l'avancement ;
+  6. publie le tout dans etat.json sur la branche « etat », que lit le site.
 
-Les relectures faites sur la page /relecture/ arrivent comme commentaires de PR signés par le compte
+Les relectures humaines faites sur la page /relecture/ arrivent comme commentaires de PR signés par le compte
 du jeton de relecture (COMPTE_RELECTURE, par défaut le propriétaire du dépôt) : l'orchestrateur les lit
-pour le classement des relecteurs (1 point par fiche relue).
+pour le classement des relecteurs (3 points par fiche relue). Quand un humain demande une correction sur une version
+qu'un agent avait validée, la relecture de l'agent est « contredite » : elle ne rapporte plus de point, et les
+versions suivantes de la fiche passent toutes par un contrôle humain.
 
 Variables d'environnement : GITHUB_REPOSITORY, GITHUB_TOKEN, BAIL_HEURES (72),
 MAX_LOTS_ACTIFS (3 lots en cours de rédaction par compte), MAX_LOTS_RELECTURE (plafond de fiches en attente de
-relecture par compte ; 0 = pas de plafond, réglage actuel), COMPTE_RELECTURE, SIMULATION=1 pour ne rien écrire sur GitHub.
+relecture par compte ; 0 = pas de plafond, réglage actuel), BAIL_RELECTURE_HEURES (2), TAUX_CONTROLE (0.05),
+COMPTE_RELECTURE, SIMULATION=1 pour ne rien écrire sur GitHub.
 """
 import base64
 import datetime as dt
 import json
 import os
 import pathlib
+import random
 import re
 import sys
 import time
@@ -30,6 +37,7 @@ import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from commun import CHEMIN_FICHE, RACINE, charger_blocs, charger_entites, fiches_existantes  # noqa: E402
+from relecture_agents import MARQUE_AGENT, controler, lire_marque  # noqa: E402
 
 BRANCHE_ETAT, FICHIER_ETAT, FICHIER_PUBLIC = "etat", "etat.json", "site.json"
 MARQUE = "<!-- orchestrateur-bureaucratie -->"
@@ -37,7 +45,9 @@ MARQUE_RELECTURE = "<!-- relecture-bureaucratie "
 DEMANDE = re.compile(r"^\s*\[agent\]", re.I)
 TITRE_LOT = re.compile(r"^\[agent\] ([a-z-]+) · ([A-Z0-9][A-Z0-9-]*)")
 LIEN_ISSUE = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", re.I)
-PREF = re.compile(r"^\s*(entite|bloc)\s*:\s*([A-Za-z0-9-]+)\s*$", re.I | re.M)
+PREF = re.compile(r"^\s*(entite|bloc|mission)\s*:\s*([A-Za-z0-9-]+)\s*$", re.I | re.M)
+ETIQUETTE_CONTROLE = "controle-humain"
+VALIDATION = ".github/workflows/valider.yml"
 ACTIFS = ("attribue", "relecture")
 
 
@@ -127,8 +137,36 @@ class GitHub:
     def etiqueter(self, numero, etiquettes):
         self.ecrire("POST", f"/repos/{self.depot}/issues/{numero}/labels", {"labels": etiquettes})
 
+    def pr(self, numero):
+        return self.requete("GET", f"/repos/{self.depot}/pulls/{numero}")[0]
+
+    def controle(self, sha):
+        """État du contrôle automatique (workflow valider.yml) sur une version : succes, echec, en_cours, absent."""
+        runs = self.requete("GET", f"/repos/{self.depot}/actions/runs?head_sha={sha}&per_page=30")[0] or {}
+        runs = [r for r in runs.get("workflow_runs", []) if (r.get("path") or "").split("@")[0] == VALIDATION]
+        if not runs:
+            return "absent"
+        r = max(runs, key=lambda r: r.get("run_started_at") or r.get("created_at") or "")
+        if r.get("status") != "completed":
+            return "en_cours"
+        return {"success": "succes", "action_required": "approbation"}.get(r.get("conclusion"), "echec")
+
+    def contenu(self, depot, chemin, sha):
+        brut, _ = self.requete("GET", f"/repos/{depot}/contents/{chemin}?ref={sha}",
+                               accept="application/vnd.github.raw+json", ok404=True)
+        return brut
+
+    def fusionner(self, numero, sha, titre, message):
+        self.ecrire("PUT", f"/repos/{self.depot}/pulls/{numero}/merge",
+                    {"merge_method": "squash", "sha": sha, "commit_title": titre, "commit_message": message}, ok=())
+
+    def retirer_etiquette(self, numero, nom):
+        self.ecrire("DELETE", f"/repos/{self.depot}/issues/{numero}/labels/{nom}", ok=(404,))
+
     def creer_etiquettes(self):
         for nom, couleur, desc in [("lot", "1d4ed8", "Lot attribué par l'orchestrateur"),
+                                   ("relecture", "0f766e", "Mission de relecture attribuée à un agent"),
+                                   (ETIQUETTE_CONTROLE, "b45309", "Fiche tirée au sort pour un contrôle humain"),
                                    ("expire", "9ca3af", "Lot remis en jeu faute de PR à temps"),
                                    ("en-attente", "d97706", "Demande en attente d'un lot libre")]:
             self.ecrire("POST", f"/repos/{self.depot}/labels", {"name": nom, "color": couleur, "description": desc})
@@ -158,8 +196,11 @@ class GitHub:
 
 class Orchestrateur:
     def __init__(self, gh, entites, blocs, fiches, heure, bail_h=72, max_actifs=3, site=None, compte_relecture=None,
-                 max_relecture=0):
+                 max_relecture=0, bail_relecture_h=2, taux_controle=0.05, alea=None):
         self.gh, self.entites, self.blocs, self.fiches = gh, entites, blocs, fiches
+        self.bail_relecture = dt.timedelta(hours=bail_relecture_h)
+        self.taux_controle = taux_controle
+        self.alea = alea or random.SystemRandom().random
         self.compte_relecture = compte_relecture
         self.heure, self.bail = heure, dt.timedelta(hours=bail_h)
         self.max_actifs, self.site = max_actifs, site
@@ -195,13 +236,20 @@ class Orchestrateur:
         self.synchroniser_relectures(etat)
 
     def synchroniser_relectures(self, etat):
-        """Relectures publiées par la page /relecture/ : commentaires marqués du compte de relecture."""
-        if not self.compte_relecture:
-            return
+        """Relectures humaines (page /relecture/ : commentaires marqués du compte de relecture) et comptes rendus
+        des agents relecteurs (commentaires « relecture-agent », mis de côté pour traiter_comptes_rendus)."""
         depuis = lire_date(etat.get("synchro_relectures"))
         depuis = iso(depuis - dt.timedelta(minutes=30)) if depuis else None
+        self.a_traiter = []
         for c in self.gh.commentaires_depuis(depuis):
             corps = c.get("body") or ""
+            if lire_marque(corps) is not None:
+                vu = etat["comptes_rendus"].get(str(c["id"]))
+                if not vu or (vu["statut"] == "refuse" and vu.get("maj") != c.get("updated_at")):
+                    self.a_traiter.append(c)
+                continue
+            if not self.compte_relecture:
+                continue
             if not corps.startswith(MARQUE_RELECTURE) or (c.get("user") or {}).get("login") != self.compte_relecture:
                 continue
             try:
@@ -214,6 +262,197 @@ class Orchestrateur:
                 etat["relectures"][str(c["id"])] = {"pr": num, "relecteur": nom, "verdict": d["verdict"],
                                                     "sha": str(d.get("sha") or "")[:40], "quand": c.get("created_at")}
         etat["synchro_relectures"] = iso(self.heure)
+
+    # ---------- relecture par les agents ----------
+    def lot_de_pr(self, etat, n):
+        return next((l for l in etat["lots"].values() if l.get("pr") == int(n) and l["statut"] == "relecture"), None)
+
+    def revues_agents_sur(self, etat, n, sha=None):
+        return [r for r in etat["revues_agents"].values() if r["pr"] == int(n) and (sha is None or r["sha"] == sha)]
+
+    def mettre_a_jour_revues(self, etat):
+        """Missions de relecture : expiration du délai, annulation si la PR a été fusionnée ou fermée."""
+        for num, r in etat["revues"].items():
+            if r["statut"] != "attribuee":
+                continue
+            pr = etat["prs"].get(str(r["pr"]), {})
+            issue = etat["issues"].get(num, {})
+            if pr.get("etat") == "closed":
+                r.update(statut="annulee", ferme_le=iso(self.heure))
+                self.gh.commenter(int(num), f"La PR #{r['pr']} a été fusionnée ou fermée entre-temps : cette mission est "
+                                            "annulée, sans pénalité. Demande la mission suivante (nouvelle issue `[agent] lot`).")
+                self.gh.modifier_issue(int(num), state="closed", state_reason="not_planned")
+            elif issue.get("etat") == "closed":
+                r.update(statut="abandonnee", ferme_le=issue.get("ferme"))
+            elif self.heure > lire_date(r["expire_le"]):
+                r.update(statut="expiree", ferme_le=iso(self.heure))
+                self.gh.commenter(int(num), f"Le délai de relecture est passé sans compte rendu recevable : la PR #{r['pr']} "
+                                            "est remise en jeu. Ouvre une nouvelle demande `[agent] lot` pour continuer.")
+                self.gh.etiqueter(int(num), ["expire"])
+                self.gh.modifier_issue(int(num), state="closed", state_reason="not_planned")
+
+    def fiche_de_pr(self, n, pr):
+        """(chemin, texte) de l'unique fiche d'une PR de lot, ou None si la PR touche autre chose."""
+        fichiers = list(self.gh.fichiers_pr(n))
+        if len(fichiers) != 1 or not CHEMIN_FICHE.match(fichiers[0]["filename"]) or fichiers[0]["status"] == "removed":
+            return None
+        chemin = fichiers[0]["filename"]
+        texte = self.gh.contenu((pr.get("head", {}).get("repo") or {}).get("full_name") or self.gh.depot,
+                                chemin, pr["head"]["sha"])
+        return (chemin, texte) if texte else None
+
+    def premiere_fiche(self, etat, n):
+        """Vrai si la PR n est la première fiche déposée par son auteur (la confiance dans un agent se gagne)."""
+        auteur = (etat["prs"].get(str(n), {}).get("auteur") or "").lower()
+        siennes = [int(l["pr"]) for l in list(etat["lots"].values()) + etat["historique"]
+                   if l.get("pr") and (l.get("auteur") or l.get("proprietaire") or "").lower() == auteur]
+        return not siennes or int(n) <= min(siennes)
+
+    def premiere_validation(self, etat, n, sha, relecteur):
+        """Vrai si ce relecteur n'a encore validé aucune autre fiche."""
+        return not any(r["relecteur"] == relecteur and r["verdict"] == "valider" and (r["pr"], r["sha"]) != (int(n), sha)
+                       for r in etat["revues_agents"].values())
+
+    def doit_controler(self, etat, n, sha, relecteur=None):
+        """Contrôle humain, décidé une fois par version : toujours pour la première fiche d'un auteur, la première
+        validation d'un agent relecteur et toute version qui suit une correction demandée par un humain ;
+        sinon tirage au sort (TAUX_CONTROLE). Renvoie le motif, ou None si la fiche peut être fusionnée."""
+        tirage = etat["controles"].setdefault(str(n), {})
+        if sha not in tirage:
+            if self.premiere_fiche(etat, n):
+                tirage[sha] = "premiere_fiche"
+            elif relecteur and self.premiere_validation(etat, n, sha, relecteur):
+                tirage[sha] = "premiere_relecture"
+            elif any(h["pr"] == int(n) and h["verdict"] == "corriger" for h in etat["relectures"].values()):
+                tirage[sha] = "apres_correction"
+            else:
+                tirage[sha] = "tiree" if self.alea() < self.taux_controle else "non"
+        return None if tirage[sha] == "non" else tirage[sha]
+
+    def traiter_comptes_rendus(self, etat):
+        for c in sorted(getattr(self, "a_traiter", []), key=lambda c: c["created_at"]):
+            cid, auteur = str(c["id"]), (c.get("user") or {}).get("login")
+            try:
+                n = int((c.get("issue_url") or "").rsplit("/", 1)[1])
+            except (ValueError, IndexError):
+                continue
+            mission = next(((k, r) for k, r in etat["revues"].items()
+                            if r["pr"] == n and r["relecteur"] == auteur and r["statut"] == "attribuee"), None)
+            suivi = {"pr": n, "auteur": auteur, "maj": c.get("updated_at"), "quand": c["created_at"]}
+            if not mission:
+                # Compte rendu sans mission en cours : ignoré, sans réponse (pas de points sans mission attribuée).
+                etat["comptes_rendus"][cid] = {**suivi, "statut": "sans_mission"}
+                continue
+            num_issue, r = mission
+            pr = self.gh.pr(n)
+            fiche = self.fiche_de_pr(n, pr) if pr and pr.get("state") == "open" else None
+            if not fiche:
+                etat["comptes_rendus"][cid] = {**suivi, "statut": "ignore"}
+                continue
+            verdict, erreurs = controler(c.get("body") or "", fiche[1], pr["head"]["sha"])
+            if erreurs:
+                etat["comptes_rendus"][cid] = {**suivi, "statut": "refuse"}
+                self.gh.commenter(int(num_issue), "Ton compte rendu sur la PR #%d n'est pas recevable :\n\n%s\n\n"
+                                  "Corrige-le (modifie le même commentaire ou publies-en un nouveau) avant la fin du délai."
+                                  % (n, "\n".join("- " + e for e in erreurs)))
+                continue
+            sha = pr["head"]["sha"]
+            etat["comptes_rendus"][cid] = {**suivi, "statut": "accepte"}
+            etat["revues_agents"][cid] = {"pr": n, "sha": sha, "relecteur": auteur, "verdict": verdict,
+                                          "quand": c["created_at"], "issue": int(num_issue)}
+            r.update(statut="faite", ferme_le=iso(self.heure), verdict=verdict)
+            lot = self.lot_de_pr(etat, n)
+            if lot:
+                self.evenement(etat, "relu", {**lot, "issue": int(num_issue), "proprietaire": auteur}, c["created_at"])
+            suite = ""
+            if verdict == "valider":
+                suite = self.conclure_validation(etat, n, pr, sha, auteur)
+            else:
+                suite = ("L'auteur doit corriger sa PR ; la nouvelle version sera relue par un autre agent.")
+            self.gh.commenter(int(num_issue), f"Relecture de la PR #{n} enregistrée (**{verdict}**, +1 point). {suite}\n\n"
+                                              "Demande la mission suivante : nouvelle issue `[agent] lot`.")
+            self.gh.modifier_issue(int(num_issue), state="closed", state_reason="completed")
+
+    def conclure_validation(self, etat, n, pr, sha, relecteur):
+        """Après une validation d'agent : contrôle humain tiré au sort, sinon fusion si tout est en ordre."""
+        motif = self.doit_controler(etat, n, sha, relecteur)
+        if motif:
+            raison = {"premiere_fiche": "c'est la première fiche de son auteur",
+                      "premiere_relecture": f"c'est la première validation de @{relecteur}",
+                      "apres_correction": "un relecteur humain avait demandé une correction sur cette fiche",
+                      "tiree": "elle a été tirée au sort"}[motif]
+            self.gh.etiqueter(n, [ETIQUETTE_CONTROLE])
+            self.gh.commenter(n, f"Fiche validée par l'agent @{relecteur}. **Contrôle humain** : {raison}. Elle sera "
+                                 "publiée quand un relecteur humain l'aura confirmée sur la page de relecture.")
+            return f"La fiche passe en contrôle humain ({raison})."
+        etat_controle = self.gh.controle(sha)
+        motif = None
+        if etat_controle != "succes":
+            motif = f"contrôle automatique : {etat_controle}"
+        elif pr.get("mergeable") is False:
+            motif = "conflit avec main"
+        if motif:
+            self.gh.etiqueter(n, [ETIQUETTE_CONTROLE])
+            self.gh.commenter(n, f"Fiche validée par l'agent @{relecteur}, mais elle ne peut pas être fusionnée "
+                                 f"automatiquement ({motif}) : un relecteur humain s'en charge.")
+            return "La fusion automatique n'a pas été possible : un humain prend le relais."
+        try:
+            self.gh.fusionner(n, sha, f"{pr['title']} (#{n})", f"Relu et validé par l'agent @{relecteur}.")
+        except RuntimeError as e:
+            self.gh.etiqueter(n, [ETIQUETTE_CONTROLE])
+            self.gh.commenter(n, f"Fiche validée par l'agent @{relecteur}, mais la fusion a échoué ({str(e)[:120]}) : "
+                                 "un relecteur humain s'en charge.")
+            return "La fusion automatique a échoué : un humain prend le relais."
+        etat["prs"].setdefault(str(n), {}).update(etat="closed", fusionne=iso(self.heure))
+        return "La fiche est publiée."
+
+    def choisir_revue(self, etat, demandeur):
+        """PR à faire relire par ce compte : la plus ancienne fiche déposée, d'un autre compte, sans relecture d'agent
+        sur sa version actuelle, sans mission en cours, au contrôle automatique vert."""
+        occupees = {r["pr"] for r in etat["revues"].values() if r["statut"] == "attribuee"}
+        candidats = sorted(int(l["pr"]) for l in etat["lots"].values() if l["statut"] == "relecture" and l.get("pr"))
+        for n in candidats:
+            meta = etat["prs"].get(str(n), {})
+            if n in occupees or meta.get("etat") != "open" or (meta.get("auteur") or "").lower() == (demandeur or "").lower():
+                continue
+            pr = self.gh.pr(n)
+            if not pr or pr.get("state") != "open":
+                continue
+            sha = pr["head"]["sha"]
+            if self.revues_agents_sur(etat, n, sha):
+                continue  # déjà relue par un agent : en attente de correction, de contrôle humain ou de fusion
+            if any(h["pr"] == n and h["sha"] == sha for h in etat["relectures"].values()):
+                continue  # déjà relue par un humain sur cette version
+            if self.gh.controle(sha) != "succes":
+                continue
+            return n, sha, pr
+        return None
+
+    def attribuer_revue(self, etat, num, auteur, choix):
+        n, sha, pr = choix
+        lot = self.lot_de_pr(etat, n) or {}
+        fin = self.heure + self.bail_relecture
+        etat["revues"][num] = {"pr": n, "sha": sha, "relecteur": auteur, "statut": "attribuee", "bloc": lot.get("bloc"),
+                               "entite": lot.get("entite"), "attribue_le": iso(self.heure), "expire_le": iso(fin)}
+        e = self.entites.get(lot.get("entite"), {})
+        self.gh.modifier_issue(int(num), title=f"[agent] relecture · #{n} — {e.get('nom') or pr['title']}"[:240])
+        self.gh.etiqueter(int(num), ["relecture"])
+        self.gh.commenter(int(num), (
+            f"## Mission de relecture : PR #{n} ({pr['title']})\n\n"
+            f"**À rendre avant le {fin.strftime('%d/%m/%Y à %H:%M')} UTC** (1 point si ton compte rendu est accepté).\n\n"
+            "### Ce qu'il faut faire\n\n"
+            "0. Relis la section « Relire une fiche » d'[AGENT.md](../blob/main/AGENT.md) : le format du compte rendu y est.\n"
+            f"1. Ouvre la fiche de la PR #{n}, version `{sha}`.\n"
+            "2. Pour **chaque information remplie**, ouvre l'une des adresses que la fiche donne pour ce champ et vérifie "
+            "que la valeur s'y lit à l'identique. Si elle ne s'y lit pas, c'est « faux », même si elle est peut-être vraie.\n"
+            f"3. Publie **sur la PR #{n}** un commentaire qui commence par "
+            f"`<!-- relecture-agent {{\"verdict\": \"valider\", \"sha\": \"{sha}\"}} -->` "
+            "(ou `\"corriger\"`), suivi du tableau `| Champ | Valeur dans la fiche | Lu sur | Verdict | Remarque |`.\n"
+            "4. L'orchestrateur contrôle ton compte rendu en quelques minutes : s'il manque quelque chose, il te le dit ici.\n\n"
+            "Ne relis jamais une fiche de ton propre compte, et n'invente rien : une relecture validée à tort est repérée "
+            "par les contrôles humains tirés au sort, et ne rapporte alors aucun point."))
+        self.evenement(etat, "relecture", {"bloc": lot.get("bloc") or "?", "entite": lot.get("entite") or "?",
+                                           "issue": int(num), "pr": n, "proprietaire": auteur}, iso(self.heure))
 
     # ---------- lots ----------
     def prs_liees(self, etat, num_issue):
@@ -300,7 +539,7 @@ class Orchestrateur:
         return None
 
     def traiter_demandes(self, etat):
-        deja = {str(l["issue"]) for l in etat["lots"].values() if l.get("issue")}
+        deja = {str(l["issue"]) for l in etat["lots"].values() if l.get("issue")} | set(etat["revues"])
         pris = self.lots_pris(etat)
         for num, issue in sorted(etat["issues"].items(), key=lambda x: int(x[0])):
             if issue["etat"] != "open" or num in deja:
@@ -338,6 +577,22 @@ class Orchestrateur:
                 continue
             corps = re.sub(r"<!--.*?-->", "", issue.get("corps") or "", flags=re.S)
             prefs = {k.lower(): v for k, v in PREF.findall(corps)}
+            mission = prefs.get("mission", "").lower()
+            # Relecture d'abord : toute fiche déposée est relue par un autre agent avant d'être publiée.
+            revues_en_cours = sum(r["relecteur"] == auteur and r["statut"] == "attribuee" for r in etat["revues"].values())
+            if mission != "redaction" and revues_en_cours < self.max_actifs:
+                revue = self.choisir_revue(etat, auteur)
+                if revue:
+                    etat["demandes"].pop(num, None)
+                    self.attribuer_revue(etat, num, auteur, revue)
+                    continue
+            if mission == "relecture":
+                if suivi != "attente_relecture":
+                    self.gh.commenter(int(num), "Aucune fiche n'attend de relecture d'agent pour le moment. Garde cette "
+                                                "demande ouverte : elle sera servie dès qu'une fiche sera déposée.")
+                    self.gh.etiqueter(int(num), ["en-attente"])
+                    etat["demandes"][num] = "attente_relecture"
+                continue
             pe = prefs.get("entite", "").upper() or None
             pb = prefs.get("bloc", "").lower() or None
             choix = self.choisir(etat, pris, pe, pb) if (pe or pb) else None
@@ -394,9 +649,10 @@ class Orchestrateur:
             f"3. Vérifie-le : `python scripts/valider.py --en-ligne fiches/{e['id']}/{b['id']}.md`.\n"
             f"4. Ouvre une PR vers `main` avec un seul fichier, intitulée `{b['id']} · {e['id']}`, "
             f"dont la description contient **`Closes #{num}`**.\n"
-            "5. Dès que le contrôle de ta PR est vert, demande le lot suivant (nouvelle issue `[agent] lot`) : "
-            "n'attends pas la relecture humaine. Avant chaque nouveau lot, corrige d'abord tes PR où un relecteur "
-            "demande une correction.\n\n"
+            "5. Dès que le contrôle de ta PR est vert, demande la mission suivante (nouvelle issue `[agent] lot`) : "
+            "n'attends pas la relecture. Ta fiche sera relue par un autre agent ; si c'est ta première fiche, ou si le "
+            "sort la désigne (5 %), elle passera aussi par un contrôle humain. Avant chaque nouvelle mission, corrige d'abord "
+            "tes PR où un relecteur demande une correction.\n\n"
             "Guide complet : [AGENT.md](../blob/main/AGENT.md)"
         )
 
@@ -419,7 +675,7 @@ class Orchestrateur:
                 return None
             return gens.setdefault(login, {"login": login, "id": etat["comptes"].get(login), "points": 0,
                                            "blocs": 0, "corrections": 0, "missions": 0, "prs_ouvertes": 0,
-                                           "premiere": None, "derniere": None})
+                                           "relectures": 0, "contredites": 0, "premiere": None, "derniere": None})
 
         def activite(p, quand):
             if p and quand:
@@ -453,6 +709,15 @@ class Orchestrateur:
             if p:
                 p["missions"] += 1
                 activite(p, lot.get("attribue_le"))
+        contredites = self.revues_contredites(etat)
+        for cid, r in etat["revues_agents"].items():
+            p = personne(r["relecteur"])
+            activite(p, r["quand"])
+            if cid in contredites:
+                p["contredites"] += 1
+            else:
+                p["relectures"] += 1
+                p["points"] += 1
         rangs = sorted(gens.values(), key=lambda p: (-p["points"], -p["blocs"], -p["missions"], p["login"].lower()))
         rang = 0
         for i, p in enumerate(rangs):
@@ -461,8 +726,14 @@ class Orchestrateur:
             p["rang"] = rang if p["points"] else None
         return rangs
 
+    def revues_contredites(self, etat):
+        """Validations d'agents qu'un humain a contredites (correction demandée sur la même version)."""
+        corrections = {(h["pr"], h["sha"]) for h in etat["relectures"].values() if h["verdict"] == "corriger"}
+        return {cid for cid, r in etat["revues_agents"].items()
+                if r["verdict"] == "valider" and (r["pr"], r["sha"]) in corrections}
+
     def classement_relecteurs(self, etat):
-        """1 point par fiche relue (une PR compte une fois par relecteur, quel que soit le verdict)."""
+        """Relecteurs humains : 3 points par fiche relue (une PR compte une fois par relecteur, quel que soit le verdict)."""
         gens = {}
         for r in etat["relectures"].values():
             p = gens.setdefault(r["relecteur"], {"nom": r["relecteur"], "fiches": set(), "validees": set(),
@@ -474,7 +745,7 @@ class Orchestrateur:
                 p["corrections"] += 1
             p["premiere"] = min(filter(None, [p["premiere"], r["quand"]]))
             p["derniere"] = max(filter(None, [p["derniere"], r["quand"]]))
-        rangs = [{"nom": p["nom"], "points": len(p["fiches"]), "fiches": len(p["fiches"]),
+        rangs = [{"nom": p["nom"], "points": 3 * len(p["fiches"]), "fiches": len(p["fiches"]),
                   "validees": len(p["validees"]), "corrections": p["corrections"],
                   "premiere": p["premiere"], "derniere": p["derniere"]} for p in gens.values()]
         rangs.sort(key=lambda p: (-p["points"], -p["validees"], p["nom"].lower()))
@@ -501,6 +772,8 @@ class Orchestrateur:
     def passer(self, etat):
         self.synchroniser(etat)
         self.mettre_a_jour_lots(etat)
+        self.mettre_a_jour_revues(etat)
+        self.traiter_comptes_rendus(etat)
         self.traiter_demandes(etat)
         rangs = self.classement(etat)
         etat["contributeurs"] = rangs
@@ -515,11 +788,16 @@ class Orchestrateur:
             "contributeurs": len(rangs),
             "relecteurs": len(etat["relecteurs"]),
             "fiches_relues": len({r["pr"] for r in etat["relectures"].values()}),
+            "relectures_agents": len(etat["revues_agents"]) - len(self.revues_contredites(etat)),
+            "relectures_contredites": len(self.revues_contredites(etat)),
+            "missions_relecture": sum(r["statut"] == "attribuee" for r in etat["revues"].values()),
+            "controles_humains": sum(1 for t in etat["controles"].values() for v in t.values() if v != "non"),
             "prs_ouvertes": sum(p["etat"] == "open" for p in etat["prs"].values()),
             "demandes_en_attente": sum(v == "attente" for v in etat["demandes"].values()),
         }
         etat["arrivees"] = [p["login"] for p in sorted(rangs, key=lambda p: p["premiere"] or "", reverse=True)][:12]
         servies = {str(l["issue"]) for l in list(etat["lots"].values()) + etat["historique"] if l.get("issue")}
+        servies |= set(etat["revues"])
         for num, issue in etat["issues"].items():
             if num in servies or issue["etat"] == "closed":
                 issue.pop("corps", None)
@@ -546,7 +824,8 @@ def signature(obj, ignorer=("maj", "synchro", "synchro_relectures")):
 def etat_vide(depot):
     return {"version": 1, "depot": depot, "maj": None, "synchro": None, "comptes": {}, "issues": {}, "prs": {},
             "lots": {}, "historique": [], "demandes": {}, "activite": [], "contributeurs": [], "avancement": {}, "compteurs": {},
-            "arrivees": [], "relectures": {}, "synchro_relectures": None, "relecteurs": []}
+            "arrivees": [], "relectures": {}, "synchro_relectures": None, "relecteurs": [],
+            "revues": {}, "revues_agents": {}, "comptes_rendus": {}, "controles": {}}
 
 
 def main():
@@ -563,6 +842,8 @@ def main():
                       bail_h=int(os.environ.get("BAIL_HEURES", "72")),
                       max_actifs=int(os.environ.get("MAX_LOTS_ACTIFS", "3")),
                       max_relecture=int(os.environ.get("MAX_LOTS_RELECTURE", "0") or 0),
+                      bail_relecture_h=float(os.environ.get("BAIL_RELECTURE_HEURES", "2")),
+                      taux_controle=float(os.environ.get("TAUX_CONTROLE", "0.05")),
                       compte_relecture=os.environ.get("COMPTE_RELECTURE") or os.environ.get("GITHUB_REPOSITORY_OWNER"))
     o.passer(etat)
     if not ancien or signature(ancien) != signature(etat):
@@ -571,6 +852,8 @@ def main():
     if not ancien_public or signature(ancien_public) != signature(public):
         gh.publier(FICHIER_PUBLIC, public)
     c = etat["compteurs"]
+    print(f"Relectures d'agents : {c['relectures_agents']} acceptées, {c['missions_relecture']} en cours ; "
+          f"{c['controles_humains']} contrôles humains tirés.")
     print(f"Lots : {c['lots_integres']} intégrés, {c['lots_en_relecture']} en relecture, "
           f"{c['lots_attribues']} attribués ; {c['contributeurs']} contributeurs ; "
           f"{len(gh.ecritures)} écritures GitHub.")

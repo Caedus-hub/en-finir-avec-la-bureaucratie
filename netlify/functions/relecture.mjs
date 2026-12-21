@@ -28,6 +28,18 @@ const CHEMIN_FICHE = /^fiches\/[A-Z0-9][A-Z0-9-]*\/[a-z][a-z-]*\.md$/;
 const VALIDATION = ".github/workflows/valider.yml";
 const MAX_FICHIERS = 3;
 const VERROU = "<!-- verrou-relecture ";
+const MARQUE_AGENT = "<!-- relecture-agent ";
+const ETIQUETTE_CONTROLE = "controle-humain";
+
+// Comptes rendus des agents relecteurs publiés sur la PR (format décrit dans AGENT.md).
+function lireAgent(commentaire) {
+  const corps = (commentaire.body || "").trimStart();
+  if (!corps.startsWith(MARQUE_AGENT)) return null;
+  try {
+    const d = JSON.parse(corps.slice(MARQUE_AGENT.length, corps.indexOf("-->")).trim());
+    return { relecteur: commentaire.user?.login, verdict: d.verdict, sha: String(d.sha || ""), url: commentaire.html_url, quand: commentaire.created_at };
+  } catch { return null; }
+}
 const DUREE_VERROU = 20 * 60 * 1000;
 const VERROU_MAX = 2 * 3600 * 1000;
 
@@ -252,6 +264,7 @@ async function liste(depot, nom) {
       dernier_relecteur: rel.length ? rel[rel.length - 1].relecteur : null,
       verrou: vueVerrou(verrouActif(verrousParPr.get(p.number) || []), nom),
       propre: estSaFiche(nom, p.user?.login),
+      controle: (p.labels || []).some(l => l.name === ETIQUETTE_CONTROLE),
     };
   });
 }
@@ -294,6 +307,8 @@ async function fiche(depot, numero, nom) {
     controle: await etatControle(depot, pr.head.sha),
     relectures, situation: situation(pr, relectures),
     propre: estSaFiche(nom, pr.user?.login),
+    controle: (pr.labels || []).some(l => l.name === ETIQUETTE_CONTROLE),
+    agents: commentaires.map(lireAgent).filter(Boolean),
     ...(await (async () => {
       if (pr.state !== "open" || estSaFiche(nom, pr.user?.login)) return { verrou: null };
       try { return { verrou: await prendreVerrou(depot, nom, numero, { creer: true, commentaires }) }; }

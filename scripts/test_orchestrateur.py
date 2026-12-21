@@ -62,6 +62,224 @@ def verifier(cond, msg):
 verifier.echecs = 0
 
 
+# ---------- relecture par les agents ----------
+FICHE = """---
+entite: {ident}
+bloc: identite
+nom_officiel: Ministère d'essai
+siren: 130019763
+categorie_juridique: 7113
+statut_juridique: Administration centrale de l'État
+tutelle: aucun
+texte_fondateur: Décret n° 2025-1 du 1er janvier 2025
+texte_fondateur_url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052457210
+site_officiel: https://www.essai.gouv.fr
+perimetre: inclus
+perimetre_motif: Ministère de plein exercice.
+sources:
+  - nom_officiel, statut_juridique, site_officiel, perimetre: https://lannuaire.service-public.gouv.fr/gouvernement/abc
+  - siren, categorie_juridique: https://annuaire-entreprises.data.gouv.fr/entreprise/130019763
+  - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=130019763
+---
+tutelle : aucun ministère parent dans l'annuaire.
+"""
+LIGNES_JUSTES = {
+    "nom_officiel": "https://lannuaire.service-public.gouv.fr/gouvernement/abc",
+    "siren": "https://recherche-entreprises.api.gouv.fr/search?q=130019763",
+    "categorie_juridique": "https://annuaire-entreprises.data.gouv.fr/entreprise/130019763",
+    "statut_juridique": "https://lannuaire.service-public.gouv.fr/gouvernement/abc",
+    "tutelle": "notes",
+    "texte_fondateur": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052457210",
+    "site_officiel": "https://lannuaire.service-public.gouv.fr/gouvernement/abc",
+    "perimetre": "https://lannuaire.service-public.gouv.fr/gouvernement/abc",
+}
+
+
+def compte_rendu(sha, verdict="valider", sauf=(), faux=None):
+    t = f'<!-- relecture-agent {{"verdict": "{verdict}", "sha": "{sha}"}} -->\n## Relecture\n\n'
+    t += "| Champ | Valeur dans la fiche | Lu sur | Verdict | Remarque |\n|---|---|---|---|---|\n"
+    for c, u in LIGNES_JUSTES.items():
+        if c in sauf:
+            continue
+        v, r = ("faux", "la source donne 7120") if c == faux else ("juste", "")
+        t += f"| {c} | … | {u} | {v} | {r} |\n"
+    return t
+
+
+class FauxGitHubAgents(FauxGitHub):
+    def __init__(self):
+        super().__init__()
+        self.prs = {}
+
+    def ajouter_pr(self, n, ident, auteur, quand, issue):
+        self.issue(n, f"identite · {ident}", auteur, quand, pr=True, issues=[issue])
+        self.prs[n] = {"number": n, "state": "open", "title": f"identite · {ident}", "mergeable": True,
+                       "head": {"sha": f"{n:040d}", "repo": {"full_name": f"{auteur}/depot"}}}
+        self.fichiers[n] = [("added", f"fiches/{ident}/identite.md")]
+        self.textes = getattr(self, "textes", {})
+        self.textes[f"fiches/{ident}/identite.md"] = FICHE.format(ident=ident)
+
+    def commenter_pr(self, cid, n, auteur, corps, quand):
+        self.coms = [c for c in self.coms if c["id"] != cid]
+        self.coms.append({"id": cid, "body": corps, "user": {"login": auteur}, "created_at": quand, "updated_at": quand,
+                          "issue_url": f"https://api.github.com/repos/test/depot/issues/{n}"})
+
+    def commentaires_depuis(self, depuis):
+        return [c for c in self.coms if not depuis or c.get("updated_at", c["created_at"]) >= depuis]
+
+    def pr(self, numero):
+        return self.prs.get(int(numero))
+
+    def controle(self, sha):
+        return "succes"
+
+    def contenu(self, depot, chemin, sha):
+        return self.textes.get(chemin)
+
+    def fichiers_pr(self, numero):
+        return [{"status": s, "filename": f} for s, f in self.fichiers.get(int(numero), [])]
+
+    def ecrire(self, methode, chemin, corps=None, ok=(422,)):
+        if "/pulls/" in chemin:  # fusion
+            self.ecritures.append((methode, chemin, corps))
+            return None
+        n = int(chemin.split("/issues/")[1].split("/")[0]) if "/issues/" in chemin else None
+        if n and n not in self.items:  # commentaire ou étiquette sur une PR inconnue du faux dépôt
+            self.ecritures.append((methode, chemin, corps))
+            return None
+        return super().ecrire(methode, chemin, corps, ok)
+
+    def fusionnee(self, n, quand):
+        self.items[n].update(state="closed", closed_at=quand, updated_at=quand)
+        self.items[n]["pull_request"]["merged_at"] = quand
+        self.prs[n]["state"] = "closed"
+
+
+def test_relecture_agents(entites, blocs):
+    gh = FauxGitHubAgents()
+    etat = etat_vide("test/depot")
+    fiches = {"identite/ANAH"}
+    t = dt.datetime(2026, 12, 22, 8, 0, tzinfo=dt.timezone.utc)
+    tirages = [0.5]
+
+    def passage(heure):
+        Orchestrateur(gh, entites, blocs, set(fiches), heure, max_actifs=3, compte_relecture="mainteneur",
+                      alea=lambda: tirages[0]).passer(etat)
+
+    def h(minutes):
+        return iso(t + dt.timedelta(minutes=minutes))
+
+    # alice rédige sa première fiche (PR 20)
+    gh.issue(1, "[agent] lot", "alice", h(0))
+    passage(t)
+    gh.ajouter_pr(20, etat["lots"][next(k for k, l in etat["lots"].items() if l["issue"] == 1)]["entite"], "alice", h(5), 1)
+    passage(t + dt.timedelta(minutes=5))
+
+    # bob demande un lot : il reçoit d'abord la relecture de la fiche d'alice
+    gh.issue(2, "[agent] lot", "bob", h(10))
+    passage(t + dt.timedelta(minutes=10))
+    verifier(etat["revues"].get("2", {}).get("pr") == 20, "relecture d'abord : bob reçoit la PR 20 à relire")
+    verifier(gh.items[2]["title"].startswith("[agent] relecture · #20"), "titre de la mission de relecture")
+    verifier('relecture-agent {"verdict": "valider"' in gh.commentaires[2][-1], "le message donne la marque à copier")
+
+    # compte rendu incomplet → refusé, la mission reste ouverte ; corrigé → accepté
+    sha20 = gh.prs[20]["head"]["sha"]
+    gh.commenter_pr(900, 20, "bob", compte_rendu(sha20, sauf=("siren",)), h(20))
+    passage(t + dt.timedelta(minutes=20))
+    verifier(etat["comptes_rendus"]["900"]["statut"] == "refuse" and "siren" in gh.commentaires[2][-1],
+             "compte rendu incomplet refusé, avec le champ manquant")
+    verifier(etat["revues"]["2"]["statut"] == "attribuee", "la mission reste ouverte après un refus")
+    gh.commenter_pr(900, 20, "bob", compte_rendu(sha20), h(25))
+    passage(t + dt.timedelta(minutes=25))
+    verifier(etat["comptes_rendus"]["900"]["statut"] == "accepte" and gh.items[2]["state"] == "closed",
+             "compte rendu corrigé accepté, mission fermée")
+    verifier(etat["controles"]["20"][sha20] == "premiere_fiche", "première fiche d'alice : contrôle humain obligatoire")
+    verifier(not any(m == "PUT" for m, *_ in gh.ecritures), "pas de fusion avant le contrôle humain")
+    bob = next(p for p in etat["contributeurs"] if p["login"] == "bob")
+    verifier(bob["points"] == 1 and bob["relectures"] == 1, f"bob : 1 point de relecture ({bob})")
+
+    # un compte rendu sans mission ne rapporte rien
+    gh.commenter_pr(901, 20, "dave", compte_rendu(sha20), h(26))
+    passage(t + dt.timedelta(minutes=26))
+    verifier(etat["comptes_rendus"]["901"]["statut"] == "sans_mission" and len(etat["revues_agents"]) == 1,
+             "compte rendu sans mission ignoré")
+
+    # contrôle humain validé : la fiche est fusionnée, alice gagne la confiance
+    gh.relecture(902, 20, "Marie", "valider", h(30))
+    gh.coms[-1]["updated_at"] = h(30)
+    gh.fusionnee(20, h(31))
+    fiches.add(f"identite/{gh.prs[20]['title'].split(' · ')[1]}")
+    passage(t + dt.timedelta(minutes=31))
+
+    # deuxième fiche d'alice (PR 21), relue par carol : première validation de carol → contrôle humain
+    gh.issue(3, "[agent] lot", "alice", h(40), corps="mission: redaction")
+    passage(t + dt.timedelta(minutes=40))
+    lot3 = next(l for l in etat["lots"].values() if l.get("issue") == 3)
+    gh.ajouter_pr(21, lot3["entite"], "alice", h(45), 3)
+    passage(t + dt.timedelta(minutes=45))
+    gh.issue(4, "[agent] lot", "carol", h(50))
+    passage(t + dt.timedelta(minutes=50))
+    verifier(etat["revues"].get("4", {}).get("pr") == 21, "carol reçoit la PR 21")
+    sha21 = gh.prs[21]["head"]["sha"]
+    gh.commenter_pr(903, 21, "carol", compte_rendu(sha21), h(55))
+    passage(t + dt.timedelta(minutes=55))
+    verifier(etat["controles"]["21"][sha21] == "premiere_relecture", "première validation de carol : contrôle humain")
+
+    # un humain contredit carol : sa relecture ne compte plus
+    gh.relecture(904, 21, "Marie", "corriger", h(60))
+    gh.coms[-1]["updated_at"] = h(60)
+    gh.coms[-1]["body"] = gh.coms[-1]["body"].replace('"sha":"' + "a" * 40, '"sha":"' + sha21)
+    passage(t + dt.timedelta(minutes=60))
+    carol = next(p for p in etat["contributeurs"] if p["login"] == "carol")
+    verifier(carol["points"] == 0 and carol["contredites"] == 1, f"relecture contredite : 0 point ({carol})")
+
+    # troisième fiche d'alice (PR 22), relue par bob (déjà fiable), non tirée au sort → fusion automatique
+    gh.issue(5, "[agent] lot", "alice", h(70), corps="mission: redaction")
+    passage(t + dt.timedelta(minutes=70))
+    lot5 = next(l for l in etat["lots"].values() if l.get("issue") == 5)
+    gh.ajouter_pr(22, lot5["entite"], "alice", h(75), 5)
+    passage(t + dt.timedelta(minutes=75))
+    gh.issue(6, "[agent] lot", "bob", h(80))
+    passage(t + dt.timedelta(minutes=80))
+    verifier(etat["revues"].get("6", {}).get("pr") == 22, f"bob reçoit la PR 22 ({etat['revues'].get('6')})")
+    sha22 = gh.prs[22]["head"]["sha"]
+    gh.commenter_pr(905, 22, "bob", compte_rendu(sha22), h(85))
+    passage(t + dt.timedelta(minutes=85))
+    verifier(etat["controles"]["22"][sha22] == "non", "ni première fiche ni première validation : pas de contrôle")
+    verifier(any(m == "PUT" and c.endswith("/pulls/22/merge") for m, c, _ in gh.ecritures), "fusion automatique de la PR 22")
+
+    # tirage au sort : avec un tirage sous 5 %, la fiche suivante va au contrôle humain
+    tirages[0] = 0.01
+    gh.issue(7, "[agent] lot", "alice", h(90), corps="mission: redaction")
+    passage(t + dt.timedelta(minutes=90))
+    lot7 = next(l for l in etat["lots"].values() if l.get("issue") == 7)
+    gh.ajouter_pr(23, lot7["entite"], "alice", h(95), 7)
+    passage(t + dt.timedelta(minutes=95))
+    gh.issue(8, "[agent] lot", "bob", h(100))
+    passage(t + dt.timedelta(minutes=100))
+    sha23 = gh.prs[23]["head"]["sha"]
+    gh.commenter_pr(906, 23, "bob", compte_rendu(sha23), h(105))
+    passage(t + dt.timedelta(minutes=105))
+    verifier(etat["controles"]["23"][sha23] == "tiree", "tirage sous le taux : contrôle humain")
+    verifier(not any(c.endswith("/pulls/23/merge") for _, c, _ in gh.ecritures), "fiche tirée au sort non fusionnée")
+
+    # alice demande une relecture alors que seules ses fiches attendent : elle patiente
+    gh.issue(9, "[agent] lot", "alice", h(110), corps="mission: relecture")
+    passage(t + dt.timedelta(minutes=110))
+    verifier("9" not in etat["revues"] and etat["demandes"].get("9") == "attente_relecture",
+             "jamais de relecture de ses propres fiches")
+
+    # une mission sans compte rendu expire après 2 h
+    gh.prs[21]["head"]["sha"] = "f" * 40  # alice a corrigé la PR 21 : nouvelle version à relire
+    gh.issue(11, "[agent] lot", "bob", h(115))
+    passage(t + dt.timedelta(minutes=115))
+    verifier(etat["revues"].get("11", {}).get("pr") == 21, "la version corrigée de la PR 21 repart en relecture")
+    passage(t + dt.timedelta(minutes=115 + 121))
+    verifier(etat["revues"]["11"]["statut"] == "expiree" and gh.items[11]["state"] == "closed", "mission expirée après 2 h")
+    verifier(etat["compteurs"]["relectures_agents"] == 3 and etat["compteurs"]["relectures_contredites"] == 1,
+             f"compteurs de relecture ({etat['compteurs']})")
+
+
 def main():
     entites, blocs = charger_entites(), charger_blocs()
     gh = FauxGitHub()
@@ -130,8 +348,8 @@ def main():
 
     rel = {p["nom"]: p for p in etat["relecteurs"]}
     verifier(set(rel) == {"Marie", "Jean"}, f"relecteurs comptés, faux commentaire ignoré ({sorted(rel)})")
-    verifier(rel["Marie"]["points"] == 1 and rel["Marie"]["corrections"] == 1 and rel["Marie"]["validees"] == 1,
-             f"Marie : 1 point pour 1 fiche relue deux fois ({rel['Marie']})")
+    verifier(rel["Marie"]["points"] == 3 and rel["Marie"]["corrections"] == 1 and rel["Marie"]["validees"] == 1,
+             f"Marie : 3 points pour 1 fiche relue deux fois ({rel['Marie']})")
     verifier(rel["Marie"]["rang"] == 1 and rel["Jean"]["rang"] == 1, "égalité de rang entre Marie et Jean")
     verifier(etat["compteurs"]["fiches_relues"] == 1, "compteur de fiches relues")
     n_avant = len(etat["relectures"])
@@ -161,8 +379,9 @@ def main():
 
     pub = vue_publique(etat)
     taille = len(json.dumps(pub, ensure_ascii=False))
-    verifier(pub["relecteurs"] and pub["relecteurs"][0]["points"] == 1, "relecteurs publiés dans la vue publique")
+    verifier(pub["relecteurs"] and pub["relecteurs"][0]["points"] == 3, "relecteurs publiés dans la vue publique")
     verifier("identite/ADEME" in pub["lots"] and taille < 50_000, f"vue publique compacte ({taille} octets)")
+    test_relecture_agents(entites, blocs)
     print(f"\n{verifier.echecs} échec(s)")
     sys.exit(1 if verifier.echecs else 0)
 

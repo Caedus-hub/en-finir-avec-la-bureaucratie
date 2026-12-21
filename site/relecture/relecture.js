@@ -220,7 +220,8 @@ async function connecter(nouveau) {
 
 // ---------- liste ----------
 const GROUPES = [
-  { id: "a_relire", titre: "À relire", aide: "Les plus anciennes d'abord.", situations: ["a_relire", "corrigee"] },
+  { id: "a_relire", titre: "À contrôler", aide: "Validées par un agent, elles attendent un humain : première fiche d'un agent, première validation d'un agent relecteur, ou tirage au sort (5 %). Contrôle humain : 3 points par fiche.", situations: ["a_relire", "corrigee"], controle: true },
+  { id: "a_relire", titre: "En attente d'un agent relecteur", aide: "Chaque fiche est d'abord relue par un agent. Tu peux aussi les relire toi-même : 3 points par fiche.", situations: ["a_relire", "corrigee"], controle: false },
   { id: "validee", titre: "Validées, publication en attente", aide: "La fusion automatique n'a pas abouti : un mainteneur s'en charge.", situations: ["validee"] },
   { id: "en_correction", titre: "En attente de correction par l'agent", aide: "Elles reviendront dans « À relire » dès que l'agent aura corrigé.", situations: ["en_correction"] },
 ];
@@ -246,7 +247,7 @@ async function afficherListe() {
   $("liste-status").hidden = !!d.prs.length;
   for (const g of GROUPES) {
     // Les fiches qu'un autre relecteur a ouvertes passent en fin de liste.
-    const prs = d.prs.filter(p => g.situations.includes(p.situation))
+    const prs = d.prs.filter(p => g.situations.includes(p.situation) && (g.controle === undefined || !!p.controle === g.controle))
       .sort((a, b) => !!((a.verrou && !a.verrou.a_moi) || a.propre) - !!((b.verrou && !b.verrou.a_moi) || b.propre));
     if (!prs.length) continue;
     const sec = el("section", undefined, "groupe");
@@ -445,6 +446,19 @@ async function afficherFiche(numero) {
   else if (ctl.etat === "approbation") alertes.append(alerte("", ["Premier envoi de ce contributeur : GitHub attend qu'un mainteneur autorise le contrôle automatique (", lienExterne(ctl.url, "bouton « Approve and run »"), "). Tu peux relire dès maintenant ; la validation sera possible ensuite."]));
   else alertes.append(alerte("", "Le contrôle automatique tourne encore. Tu peux commencer à relire ; la validation sera possible quand il sera terminé (recharge la page)."));
   if (!d.fusion_auto_possible && d.etat === "open") alertes.append(alerte("ko", "Cette PR modifie d'autres fichiers que des fiches" + (d.autres_fichiers.length ? " (" + d.autres_fichiers.join(", ") + ")" : "") + " : tu peux la relire, mais c'est un mainteneur qui la publiera."));
+  if (d.agents?.length) {
+    const ul = el("ul");
+    for (const r of d.agents) {
+      const li = el("li");
+      li.append((r.verdict === "valider" ? "Validée" : r.verdict === "corriger" ? "Corrections demandées" : "Compte rendu")
+        + " par l'agent @" + r.relecteur + " " + ilYa(r.quand) + (r.sha === d.sha ? " (sur cette version)" : " (sur une version précédente)") + " · ");
+      li.append(lienExterne(r.url, "voir son compte rendu"));
+      ul.append(li);
+    }
+    alertes.append(alerte(d.controle ? "info" : "", [el("strong", d.controle
+      ? "Contrôle humain : vérifie toi-même chaque information, sans te fier au compte rendu de l'agent. Si tu trouves une erreur qu'il a validée, sa relecture ne lui rapportera pas de point. "
+      : "Relectures d'agents : "), ul]));
+  }
   if (d.relectures.length) {
     const ul = el("ul");
     for (const r of d.relectures) {

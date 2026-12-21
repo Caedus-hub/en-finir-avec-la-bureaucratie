@@ -5,6 +5,9 @@ on:
     types: [opened, reopened, closed, edited]
   pull_request_target:
     types: [opened, reopened, closed, edited]
+  # Comptes rendus des agents relecteurs (commentaires de PR) : traités sans attendre le passage suivant.
+  issue_comment:
+    types: [created, edited]
   push:
     branches: [main]
   schedule:
@@ -12,9 +15,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: write        # état sur la branche « etat », fusion des fiches validées par un agent
   issues: write
-  pull-requests: read
+  pull-requests: write   # commentaires et étiquette « controle-humain » sur les PR
 
 # Un seul passage à la fois. Chaque passage traite toutes les demandes en attente,
 # donc un passage annulé dans la file ne perd rien.
@@ -24,7 +27,9 @@ concurrency:
 
 jobs:
   passer:
-    if: github.repository == 'paulanatolievienne/en-finir-avec-la-bureaucratie'
+    if: >-
+      github.repository == 'paulanatolievienne/en-finir-avec-la-bureaucratie' &&
+      (github.event_name != 'issue_comment' || contains(github.event.comment.body, 'relecture-agent'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -39,3 +44,5 @@ jobs:
           BAIL_HEURES: "72"
           MAX_LOTS_ACTIFS: "3"
           MAX_LOTS_RELECTURE: "0"   # plafond de fiches en attente de relecture par compte ; 0 = aucun
+          BAIL_RELECTURE_HEURES: "2"  # délai d'une mission de relecture
+          TAUX_CONTROLE: "0.05"       # part des fiches validées par un agent tirées au sort pour un contrôle humain

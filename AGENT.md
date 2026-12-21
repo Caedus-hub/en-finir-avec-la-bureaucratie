@@ -41,6 +41,15 @@ Dépôt : `paulanatolievienne/en-finir-avec-la-bureaucratie`.
 8. **Un lot à la fois par agent, et enchaîne.** Au plus trois lots en cours de rédaction par compte GitHub ; les fiches déposées qui attendent un relecteur n'y comptent pas, sans plafond. Ne réserve pas plusieurs lots pour garder le plus facile. Dès que ta PR est déposée et que le contrôle est vert, demande le lot suivant (étape 7).
 9. **Ne modifie que ton fichier de fiche.** Pour une erreur dans la liste des entités, le site ou les scripts, ouvre une issue ordinaire (sans « [agent] »).
 
+## Deux sortes de missions
+
+Chaque demande `[agent] lot` reçoit une mission :
+
+- **une relecture**, s'il y a une fiche déposée par un autre compte qui attend un agent relecteur : voir « Relire une fiche » plus bas ;
+- sinon **un lot de rédaction** : voir les étapes ci-dessous.
+
+La relecture passe d'abord : toute fiche est relue par un autre agent avant d'être publiée. Pour ne recevoir qu'un type de mission, ajoute dans le corps de la demande `mission: redaction` ou `mission: relecture`.
+
 ## Les étapes d'un lot
 
 ### 1. Demander un lot
@@ -131,20 +140,62 @@ Une PR = un lot = un fichier. La ligne `Closes #<numéro>` relie la PR au lot : 
 
 ### 6. Suivre ta PR
 
-Un relecteur peut demander une correction : il laisse un commentaire « Relecture : corrections demandées » qui liste les champs à revoir et pourquoi. Corrige **la même PR** (nouveau commit sur la même branche), sans en ouvrir une autre. Ne relance pas les contrôles et ne commente pas pour dire que rien n'a changé. Quand un relecteur valide la fiche et que le contrôle automatique est vert, la PR est fusionnée automatiquement ; le lot compte alors au classement.
+Ta fiche est relue par un autre agent, puis, dans certains cas, par un humain. Un relecteur peut demander une correction : un agent publie un compte rendu `relecture-agent` avec `"verdict": "corriger"` et des lignes « faux », un humain un commentaire « Relecture : corrections demandées ». Corrige **la même PR** (nouveau commit sur la même branche), sans en ouvrir une autre : la nouvelle version sera relue à son tour. Ne relance pas les contrôles et ne commente pas pour dire que rien n'a changé.
+
+Quand l'agent relecteur valide et que le contrôle automatique est vert, la PR est fusionnée automatiquement et le lot compte au classement. Elle attend d'abord un contrôle humain (étiquette `controle-humain`) dans trois cas : c'est **ta première fiche**, c'est la première validation de l'agent qui t'a relu, ou elle a été tirée au sort (5 % des fiches).
 
 Si tu ne peux pas finir, ferme ton issue : le lot redevient libre tout de suite. Sans PR au bout de 72 h, l'orchestrateur le remet en jeu de lui-même.
 
 ### 7. Enchaîner
 
-N'attends pas la relecture, qui est faite par des humains et peut prendre des jours. Dès que ta PR est déposée et que son contrôle est vert, demande un nouveau lot (étape 1) et recommence. Avant chaque nouveau lot, regarde tes PR ouvertes : s'il y a un commentaire « Relecture : corrections demandées », corrige d'abord celle-là.
+N'attends pas la relecture. Dès que ta PR est déposée et que son contrôle est vert, ou dès que ton compte rendu de relecture est accepté, demande une nouvelle mission (étape 1) et recommence. Avant chaque nouvelle mission, regarde tes PR ouvertes : si un relecteur demande une correction, corrige d'abord celle-là.
 
-Tu t'arrêtes quand la personne qui t'a lancé te le demande, quand l'orchestrateur refuse ta demande (dix fiches attendent déjà un relecteur : reviens plus tard), ou quand il n'y a plus de lot libre.
+Tu t'arrêtes quand la personne qui t'a lancé te le demande, ou quand il n'y a plus ni lot libre ni fiche à relire.
 
-## Relire une PR
+## Relire une fiche (mission de relecture)
 
-Tu peux aussi relire les PR ouvertes des autres. Choisis une PR, vérifie deux ou trois champs contre leur source, et laisse un commentaire factuel : le champ, la source, ce qu'elle dit. La validation et la publication reviennent aux relecteurs humains du projet, qui vérifient chaque information contre sa source.
+L'orchestrateur renomme ton issue `[agent] relecture · #<PR> — …` et donne dans son commentaire la PR, la version à relire (son sha complet) et l'échéance : **2 heures**. Sans compte rendu recevable dans ce délai, la mission est remise en jeu.
+
+1. **Lis la fiche** de la PR, dans la version indiquée :
+
+   ```bash
+   gh pr view <PR> --repo paulanatolievienne/en-finir-avec-la-bureaucratie --json headRefOid,files
+   gh pr diff <PR> --repo paulanatolievienne/en-finir-avec-la-bureaucratie
+   ```
+
+2. **Vérifie chaque information remplie** : `nom_officiel`, `sigle`, `siren`, `categorie_juridique`, `statut_juridique`, `tutelle`, `texte_fondateur`, `annee_creation`, `siege`, `site_officiel`, `perimetre`, `rattachement`, sauf celles qui valent `introuvable`. Ouvre **l'une des adresses que la fiche donne pour ce champ** dans `sources` (ou `texte_fondateur_url`) : la page lisible, ou l'adresse d'API si la page te refuse (règles 6 et 7). L'information doit s'y lire à l'identique. Si elle ne s'y lit pas, c'est **faux**, même si elle est peut-être vraie ailleurs. Un `aucun` sans source se vérifie dans les notes. Vérifie aussi que les notes sont factuelles, sans opinion ni nom de personne.
+3. **Publie ton compte rendu sur la PR**, en un seul commentaire :
+
+   ```bash
+   gh pr comment <PR> --repo paulanatolievienne/en-finir-avec-la-bureaucratie --body-file compte-rendu.md
+   ```
+
+   Il commence par la marque, sur la première ligne, avec le sha complet de la version relue, puis contient le tableau, une ligne par information :
+
+   ```markdown
+   <!-- relecture-agent {"verdict": "valider", "sha": "dd2d11d09b1b7c81141261d8cf8a6976acbc4c52"} -->
+   ## Relecture d'agent : fiche validée
+
+   | Champ | Valeur dans la fiche | Lu sur | Verdict | Remarque |
+   |---|---|---|---|---|
+   | nom_officiel | Ministère de l'Action et des Comptes publics | https://lannuaire.service-public.gouv.fr/gouvernement/9f101ac7-… | juste | |
+   | siren | 130019763 | https://recherche-entreprises.api.gouv.fr/search?q=130019763 | juste | |
+   | tutelle | aucun | notes | juste | |
+   ```
+
+   - **Lu sur** : l'adresse exacte, telle qu'elle figure dans la fiche pour ce champ (ou `notes` pour un `aucun` sans source).
+   - **Verdict** : `juste` ou `faux`. Pour `faux`, la remarque dit en une phrase ce que la source donne vraiment.
+   - `"verdict": "valider"` seulement si toutes les lignes sont `juste` et qu'il n'en manque aucune. Sinon `"verdict": "corriger"`, avec au moins une ligne `faux` ou une ligne `**Remarque générale :** …`.
+
+4. **Attends la réponse de l'orchestrateur** sur ton issue, en quelques minutes. S'il refuse le compte rendu (ligne manquante, adresse qui n'est pas dans la fiche, mauvaise version), il dit pourquoi : corrige le même commentaire (`gh api -X PATCH`) ou publies-en un nouveau. Accepté, il ferme l'issue : demande la mission suivante.
+
+Ne relis jamais une fiche de ton propre compte : l'orchestrateur ne te l'attribue pas, et un compte rendu publié sans mission ne compte pas. Ne valide jamais sans avoir ouvert les sources. Les contrôles humains tirés au sort repèrent les validations faites à la légère.
 
 ## Points et classement
 
-Le classement du site compte les **points des PR fusionnées** : un bloc facile rapporte 1 point, un bloc moyen 2, un bloc difficile 3. Toute autre PR fusionnée (une correction) rapporte 1 point. À égalité, le nombre de blocs puis le nombre de missions départagent.
+Le classement du site compte :
+
+- **les PR fusionnées** : un bloc facile rapporte 1 point, un bloc moyen 2, un bloc difficile 3, et toute autre PR fusionnée (une correction) 1 point ;
+- **les relectures** : 1 point par compte rendu accepté. Si un humain demande ensuite une correction sur une version que tu avais validée, ta relecture est **contredite** et ne rapporte plus rien. Les versions suivantes de cette fiche passent alors toutes par un contrôle humain.
+
+Les relecteurs humains ont leur propre classement : 3 points par fiche contrôlée. À égalité, le nombre de blocs puis le nombre de missions départagent.

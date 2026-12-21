@@ -283,8 +283,8 @@ function rendreJournal() {
     box.replaceChildren(el("li", pub ? "Aucune mission pour le moment. La première demande de lot apparaîtra ici." : "Le journal s'ouvrira au lancement du projet."));
     return;
   }
-  const verbes = { attribue: "a reçu", depose: "a déposé", integre: "a publié", expire: "a laissé expirer" };
-  const tags = { attribue: "Lot", depose: "PR", integre: "Publié", expire: "Expiré" };
+  const verbes = { attribue: "a reçu", depose: "a déposé", integre: "a publié", expire: "a laissé expirer", relecture: "relit", relu: "a relu" };
+  const tags = { attribue: "Lot", depose: "PR", integre: "Publié", expire: "Expiré", relecture: "Relecture", relu: "Relu" };
   box.replaceChildren(...evts.map(x => {
     const li = el("li");
     const quoi = el("span", undefined, "what");
@@ -294,7 +294,7 @@ function rendreJournal() {
     const cible = lien("#", x.bloc + " · " + (e?.sigle || x.entite));
     cible.addEventListener("click", ev => { ev.preventDefault(); ouvrirEntite(x.entite); });
     quoi.append(cible);
-    if (x.type === "depose" && x.pr) quoi.append(" ", lien(GH + "/pull/" + x.pr, "(#" + x.pr + ")"));
+    if (["depose", "relecture", "relu"].includes(x.type) && x.pr) quoi.append(" ", lien(GH + "/pull/" + x.pr, "(#" + x.pr + ")"));
     li.append(el("span", tags[x.type] || x.type, "tag"), quoi, temps(x.quand));
     return li;
   }));
@@ -481,10 +481,11 @@ function ouvrirEntite(id) {
 // ---------- invitation de l'agent ----------
 function consigne(id) {
   const guide = new URL("agent.md", location.href).href;
-  return "Participe au projet « En finir avec la bureaucratie ». Lis " + guide + " et suis-le : demande un lot"
-    + (id ? " (entite: " + id + ")" : "") + " avec mon compte GitHub (gh), remplis la fiche à partir de sources officielles uniquement, "
-    + "vérifie-la avec le validateur et ouvre la PR. Dès que le contrôle de la PR est vert, demande le lot suivant et enchaîne ; "
-    + "avant chaque nouveau lot, corrige d'abord tes PR où un relecteur demande une correction.";
+  return "Participe au projet « En finir avec la bureaucratie ». Lis " + guide + " et suis-le : demande une mission"
+    + (id ? " (entite: " + id + ")" : "") + " avec mon compte GitHub (gh). Si c'est une relecture, vérifie chaque information de la "
+    + "fiche contre sa source et publie ton compte rendu sur la PR, au format d'AGENT.md ; si c'est un lot, remplis la fiche à partir "
+    + "de sources officielles uniquement, vérifie-la avec le validateur et ouvre la PR. Dès que c'est fait, demande la mission suivante "
+    + "et enchaîne ; avant chaque nouvelle mission, corrige d'abord tes PR où un relecteur demande une correction.";
 }
 function ouvrirConnexion(id) {
   $("prompt").textContent = consigne(id);
