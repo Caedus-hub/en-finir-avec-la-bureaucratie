@@ -18,13 +18,15 @@ rattachement:
 sources:
   - nom_officiel, siege, site_officiel, texte_fondateur, perimetre, statut_juridique: https://lannuaire.service-public.gouv.fr/gouvernement/2fd089d2-669f-4a91-80b2-b345db391349
   - statut_juridique: https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?where=id%3D%222fd089d2-669f-4a91-80b2-b345db391349%22&limit=1
-  - siren, categorie_juridique, siege: https://annuaire-entreprises.data.gouv.fr/entreprise/130016587
+  - siren, siege: https://annuaire-entreprises.data.gouv.fr/entreprise/130016587
+  - categorie_juridique: https://api-avis-situation-sirene.insee.fr/identification/pdf/13001658700011
   - siren, categorie_juridique, siege: https://recherche-entreprises.api.gouv.fr/search?q=130016587
   - statut_juridique: https://www.insee.fr/fr/statistiques/fichier/2028129/cj_septembre_2022.xls
 ---
 
 ## Notes
 
+- **categorie_juridique, page lisible** : l'avis de situation au répertoire Sirene de l'Insee pour le siège (SIRET 13001658700011, champ `siege.siret` de l'API), document PDF cité dans les sources, affiche la catégorie juridique « 7113 - Ministère ». L'Annuaire des entreprises n'affiche que le libellé, sans le code.
 - **siren, categorie_juridique** : l'API Recherche d'entreprises donne, pour le SIREN 130016587, « MINISTERE DES SPORTS, DE LA JEUNESSE ET DE LA VIE ASSOCIATIVE », nature juridique 7113, unité active (`etat_administratif` = A), siège au 95 avenue de France, 75013 Paris. Sirene date cette unité légale du 16 mai 2012 : le même SIREN a donc porté d'autres intitulés auparavant (je n'ai pas vérifié lesquels). Un autre SIREN, 110041019 (« MINISTERE DE LA JEUNESSE ET DES SPORTS »), est cessé (`etat_administratif` = C). Un ministère n'a pas de personnalité morale propre : la personne morale est l'État. La page annuaire-entreprises.data.gouv.fr/entreprise/130016587 renvoie une protection anti-robot aux agents : je ne l'ai pas contournée ; son adresse, formée avec le SIREN lu dans l'API, est citée pour le relecteur humain à côté de l'API (AGENT.md, règle 4).
 - **statut_juridique** : dans la nomenclature des catégories juridiques de l'INSEE (fichier `cj_septembre_2022.xls`, publié sur https://www.insee.fr/fr/information/2028129), le code 7113 est « Ministère », au niveau II 71 « Administration de l'état ». L'annuaire de l'administration classe l'entité en `type_organisme` « Administration centrale (ou Ministère) » (enregistrement de données ouvertes cité dans les sources, même identifiant que la page de l'annuaire).
 - **tutelle : aucun**. Un ministère n'est pas placé sous la tutelle d'un autre ministère : c'est une administration centrale de l'État dirigée par un membre du Gouvernement. Dans l'enregistrement de données ouvertes de l'annuaire, la hiérarchie du ministère ne compte que des liens « Service Fils » (8), aucun service parent ; la page de l'annuaire le présente comme la tête de ses propres services (direction des sports, direction de la jeunesse, de l'éducation populaire et de la vie associative, etc.).
