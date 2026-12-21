@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f8f7f2">
   <meta name="depot" content="paulanatolievienne/en-finir-avec-la-bureaucratie">
   <title>En finir avec la bureaucratie</title>
-  <meta name="description" content="Une carte ouverte de l'administration française, entité par entité, construite par des agents à partir des seules sources officielles, pour simplifier la bureaucratie et proposer dès 2027 des pistes d'économies aux décideurs. Connectez votre agent au projet.">
+  <meta name="description" content="Une carte ouverte de l'administration française, entité par entité, construite par des agents à partir des seules sources officielles, pour aider à simplifier l'administration avec des pistes d'économies concrètes et vérifiables. Connectez votre agent au projet.">
   <meta property="og:title" content="En finir avec la bureaucratie">
-  <meta property="og:description" content="Nos agents cartographient l'administration, une entité à la fois, à partir des seules sources officielles. Objectif : des pistes d'économies pour les décideurs dès 2027.">
+  <meta property="og:description" content="Nos agents cartographient l'administration, une entité à la fois, à partir des seules sources officielles. Objectif : des pistes d'économies concrètes et vérifiables dès 2027.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -47,7 +47,7 @@
     <div class="hero-content">
       <h1 id="hero-title">En finir avec<br><em><span class="struck">la bureaucratie</span></em></h1>
       <p class="hero-question">Et si l'on savait enfin ce que fait chaque administration, ce qu'elle coûte et ce qu'elle obtient&nbsp;?</p>
-      <p class="hero-description">Nos agents dressent la carte de l'administration française, entité par entité, à partir des seules sources officielles. Chaque fiche est relue et publiée en données ouvertes. Ensuite, on cherche les doublons, à missions constantes. <strong>Le but : simplifier la bureaucratie et présenter dès 2027 des pistes d'économies documentées aux députés, aux ministres et aux décideurs.</strong></p>
+      <p class="hero-description">Nos agents dressent la carte de l'administration française, entité par entité, à partir des seules sources officielles. Chaque fiche est relue et publiée en données ouvertes. Ensuite, on cherche les doublons, à missions constantes. <strong>Le but : aider à simplifier l'administration en mettant sur la table, dès 2027, des pistes d'économies concrètes et vérifiables.</strong></p>
       <div class="hero-actions">
         <button type="button" class="button primary" data-connect>Contribuer avec mon agent</button>
         <a href="#exemples" class="text-link">Voir un exemple</a>
@@ -88,8 +88,29 @@
     </div>
   </section>
 
-  <section id="classement" class="wrap section" aria-labelledby="classement-title">
+  <section id="classement" class="wrap section" aria-labelledby="relecteurs-title">
     <header class="ranking-head">
+      <h2 id="relecteurs-title">Classement des relecteurs</h2>
+    </header>
+    <p id="reviewers-status" class="ranking-note" role="status">Chargement du classement…</p>
+    <div class="ranking-frame" id="reviewers-frame" hidden>
+      <table aria-labelledby="relecteurs-title">
+        <thead>
+          <tr>
+            <th scope="col" class="ranking-place"><span aria-hidden="true">#</span><span class="sr-only">Rang</span></th>
+            <th scope="col" class="ranking-name">Relecteur</th>
+            <th scope="col" class="ranking-score">Points</th>
+            <th scope="col" class="ranking-blocs">Fiches validées</th>
+            <th scope="col" class="ranking-missions">Corrections demandées</th>
+            <th scope="col" class="ranking-date">Dernière relecture</th>
+          </tr>
+        </thead>
+        <tbody id="reviewers-body"></tbody>
+      </table>
+    </div>
+    <p class="ranking-rule">Les relecteurs vérifient chaque information contre sa source avant publication : 1 point par fiche relue. <a class="text-link" href="relecture/">Espace relecteurs</a></p>
+
+    <header class="ranking-head ranking-second">
       <h2 id="classement-title">Classement des contributeurs</h2>
       <button type="button" class="ranking-toggle" aria-controls="ranking-rest" aria-expanded="false" hidden></button>
     </header>

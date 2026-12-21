@@ -91,6 +91,7 @@ function rendreAccroche() {
   const c = pub?.compteurs;
   $("live-count").textContent = c
     ? nombre.format(c.contributeurs) + " contributeur" + (c.contributeurs > 1 ? "s" : "") + " · " + nombre.format(c.lots_attribues + c.lots_en_relecture) + " lots en cours"
+      + (c.relecteurs ? " · " + nombre.format(c.relecteurs) + " relecteur" + (c.relecteurs > 1 ? "s" : "") : "")
     : "Le registre démarre";
   const box = $("arrivals");
   box.replaceChildren();
@@ -198,6 +199,32 @@ function rendreClassement() {
   const ouvert = !$("ranking-rest").hidden;
   bouton.setAttribute("aria-expanded", String(ouvert));
   bouton.textContent = ouvert ? "Revenir aux " + LIMITE + " premiers" : "Voir les " + nombre.format(gens.length) + " contributeurs";
+}
+
+function rendreRelecteurs() {
+  const gens = pub?.relecteurs || [];
+  const note = $("reviewers-status");
+  note.hidden = gens.length > 0;
+  note.textContent = pub ? "Aucune fiche relue pour le moment : le classement s'ouvre avec la première relecture." : "Le classement apparaîtra au lancement du projet.";
+  $("reviewers-frame").hidden = !gens.length;
+  $("reviewers-body").replaceChildren(...gens.map(p => {
+    const tr = el("tr");
+    const place = el("td", p.rang || "—", "ranking-place");
+    if (p.rang && p.rang <= 3) { tr.className = "ranking-leader"; place.dataset.medal = MEDAILLES[p.rang - 1]; }
+    const nom = el("th", undefined, "ranking-name");
+    nom.scope = "row";
+    const m = el("span", (p.nom || "?")[0].toUpperCase(), "avatar");
+    m.setAttribute("aria-hidden", "true");
+    const s = el("span");
+    s.style.cssText = "display:inline-flex;align-items:center;gap:.65rem";
+    s.append(m, el("span", p.nom));
+    nom.append(s);
+    const der = el("td", undefined, "ranking-date");
+    der.append(temps(p.derniere));
+    tr.append(place, nom, el("td", nombre.format(p.points), "ranking-score"), el("td", nombre.format(p.validees), "ranking-blocs"),
+      el("td", nombre.format(p.corrections), "ranking-missions"), der);
+    return tr;
+  }));
 }
 
 // ---------- rendu : journal ----------
@@ -333,7 +360,13 @@ async function afficherFiche(e, bloc, box) {
       const tr = el("tr");
       const td = el("td");
       const valeurs = Array.isArray(v) ? v : [v];
-      valeurs.forEach((x, i) => { if (i) td.append(el("br")); if (/^https?:\/\//.test(x)) td.append(lien(x, x)); else td.append(x); });
+      valeurs.forEach((x, i) => {
+        if (i) td.append(el("br"));
+        const s = x.match(/^([a-z_]+(?:\s*,\s*[a-z_]+)*)\s*:\s*(https?:\/\/\S+)$/);
+        if (s) td.append(s[1].split(",").map(c => LIBELLES[c.trim()] || c.trim()).join(", ") + " : ", lien(s[2], s[2].replace(/^https?:\/\/(www\.)?/, "").split("/")[0]));
+        else if (/^https?:\/\//.test(x)) td.append(lien(x, x));
+        else td.append(x);
+      });
       tr.append(el("th", LIBELLES[k] || k), td);
       t.append(tr);
     }
@@ -417,6 +450,7 @@ function rendreTout() {
   rendreAccroche();
   rendreMosaique();
   rendreAvancement();
+  rendreRelecteurs();
   rendreClassement();
   rendreJournal();
   rendreListe();

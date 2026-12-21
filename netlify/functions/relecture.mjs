@@ -1,0 +1,302 @@
+// Fonction Netlify de la page de relecture (/relecture/).
+//
+// Elle fait le lien entre les relecteurs, qui n'ont pas besoin de compte GitHub, et le dépôt :
+//   GET  ?action=moi              → nom du relecteur (vérifie le code)
+//   GET  ?action=liste            → PR ouvertes et où en est leur relecture
+//   GET  ?action=fiche&pr=N       → contenu de la fiche proposée, contrôle automatique, relectures passées
+//   POST ?action=relire           → publie la relecture sur la PR ; si la fiche est validée, la fusionne
+//
+// Le code personnel du relecteur arrive dans l'en-tête « X-Code-Relecteur ».
+// Variables d'environnement (réglages Netlify) :
+//   GITHUB_TOKEN_RELECTURE  jeton GitHub limité à ce dépôt (lecture et écriture des PR et commentaires)
+//   RELECTEURS              « Prénom:code,Prénom:code » (codes produits par scripts/codes_relecteurs.py)
+//   DEPOT                   facultatif, « propriétaire/dépôt »
+//
+// Uniquement des API web standard (fetch, Request, Response, crypto) : pas de dépendance.
+
+const DEPOT_DEFAUT = "paulanatolievienne/en-finir-avec-la-bureaucratie";
+const MARQUE = "<!-- relecture-bureaucratie ";
+const CHEMIN_FICHE = /^fiches\/[A-Z0-9][A-Z0-9-]*\/[a-z][a-z-]*\.md$/;
+const VALIDATION = ".github/workflows/valider.yml";
+const MAX_FICHIERS = 3;
+
+export const config = { path: "/api/relecture" };
+
+function env(cle) {
+  return globalThis.Netlify?.env?.get(cle) ?? globalThis.process?.env?.[cle] ?? "";
+}
+
+function reponse(statut, corps) {
+  return new Response(JSON.stringify(corps), {
+    status: statut,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+class Erreur extends Error {
+  constructor(statut, message) { super(message); this.statut = statut; }
+}
+
+// ---------- relecteurs ----------
+function relecteurs() {
+  const table = new Map();
+  for (const morceau of env("RELECTEURS").split(",")) {
+    const i = morceau.lastIndexOf(":");
+    if (i <= 0) continue;
+    const nom = morceau.slice(0, i).trim().replace(/[^\p{L}\p{N} .'-]/gu, "").slice(0, 40);
+    const code = morceau.slice(i + 1).trim();
+    if (nom && code.length >= 12) table.set(code, nom);
+  }
+  return table;
+}
+
+async function empreinte(texte) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte));
+  return new Uint8Array(h);
+}
+
+async function identifier(req) {
+  const code = (req.headers.get("X-Code-Relecteur") || "").trim();
+  if (!code) throw new Erreur(401, "Code de relecteur manquant.");
+  const donne = await empreinte(code);
+  let trouve = null;
+  for (const [c, nom] of relecteurs()) {
+    const attendu = await empreinte(c);
+    let diff = 0;
+    for (let i = 0; i < attendu.length; i++) diff |= attendu[i] ^ donne[i];
+    if (diff === 0) trouve = nom;
+  }
+  if (!trouve) {
+    await new Promise(r => setTimeout(r, 400));
+    throw new Erreur(401, "Code de relecteur inconnu.");
+  }
+  return trouve;
+}
+
+// ---------- GitHub ----------
+function gh(chemin, { methode = "GET", corps, brut = false, ok404 = false } = {}) {
+  const jeton = env("GITHUB_TOKEN_RELECTURE");
+  if (!jeton) throw new Erreur(500, "Le jeton GitHub de la relecture n'est pas configuré sur Netlify.");
+  const base = env("GITHUB_API") || "https://api.github.com";
+  const url = chemin.startsWith("http") ? chemin : base + chemin;
+  return fetch(url, {
+    method: methode,
+    headers: {
+      Accept: brut ? "application/vnd.github.raw+json" : "application/vnd.github+json",
+      Authorization: "Bearer " + jeton,
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "relecture-bureaucratie",
+      ...(corps ? { "Content-Type": "application/json" } : {}),
+    },
+    body: corps ? JSON.stringify(corps) : undefined,
+  }).then(async r => {
+    if (r.status === 404 && ok404) return null;
+    const texte = await r.text();
+    if (!r.ok) {
+      const e = new Erreur(502, `GitHub ${r.status} sur ${methode} ${chemin.split("?")[0]}`);
+      e.github = r.status;
+      e.detail = texte.slice(0, 300);
+      throw e;
+    }
+    return brut ? texte : (texte ? JSON.parse(texte) : null);
+  });
+}
+
+async function pages(chemin, max = 10) {
+  const tout = [];
+  for (let p = 1; p <= max; p++) {
+    const lot = await gh(chemin + (chemin.includes("?") ? "&" : "?") + `per_page=100&page=${p}`);
+    tout.push(...lot);
+    if (lot.length < 100) break;
+  }
+  return tout;
+}
+
+let compteMemo = null;
+async function compte() {
+  if (!compteMemo) compteMemo = (await gh("/user")).login;
+  return compteMemo;
+}
+
+function lireMarque(commentaire, login) {
+  const corps = commentaire.body || "";
+  if (!corps.startsWith(MARQUE) || commentaire.user?.login !== login) return null;
+  try {
+    const d = JSON.parse(corps.slice(MARQUE.length, corps.indexOf(" -->")));
+    return { ...d, quand: commentaire.created_at, url: commentaire.html_url, texte: corps.slice(corps.indexOf("-->") + 3).trim() };
+  } catch { return null; }
+}
+
+function situation(pr, relectures) {
+  const der = relectures[relectures.length - 1];
+  if (!der) return "a_relire";
+  if (der.verdict === "valider") return der.sha === pr.head.sha ? "validee" : "a_relire";
+  return der.sha === pr.head.sha ? "en_correction" : "corrigee";
+}
+
+// ---------- actions ----------
+async function liste(depot) {
+  const prs = (await pages(`/repos/${depot}/pulls?state=open&sort=created&direction=asc`, 5)).filter(p => !p.draft);
+  const login = await compte();
+  const parPr = new Map();
+  if (prs.length) {
+    const depuis = prs.map(p => p.created_at).sort()[0];
+    const commentaires = await pages(`/repos/${depot}/issues/comments?since=${depuis}&sort=created&direction=asc`, 30);
+    for (const c of commentaires) {
+      const m = lireMarque(c, login);
+      const n = Number((c.issue_url || "").split("/").pop());
+      if (m && n) (parPr.get(n) || parPr.set(n, []).get(n)).push(m);
+    }
+  }
+  return prs.map(p => {
+    const rel = parPr.get(p.number) || [];
+    return {
+      pr: p.number, titre: p.title, auteur: p.user?.login, cree: p.created_at, maj: p.updated_at,
+      sha: p.head.sha, situation: situation(p, rel), relectures: rel.length,
+      dernier_relecteur: rel.length ? rel[rel.length - 1].relecteur : null,
+    };
+  });
+}
+
+async function etatControle(depot, sha) {
+  const r = await gh(`/repos/${depot}/actions/runs?head_sha=${sha}&per_page=30`);
+  const runs = (r.workflow_runs || []).filter(w => w.path === VALIDATION || (w.path || "").startsWith(VALIDATION + "@"));
+  runs.sort((a, b) => (b.run_started_at || b.created_at).localeCompare(a.run_started_at || a.created_at));
+  const d = runs[0];
+  if (!d) return { etat: "absent" };
+  if (d.status === "waiting" || d.status === "action_required" || d.conclusion === "action_required")
+    return { etat: "approbation", url: d.html_url };
+  if (d.status !== "completed") return { etat: "en_cours", url: d.html_url };
+  return { etat: d.conclusion === "success" ? "succes" : "echec", url: d.html_url };
+}
+
+function fichiersAcceptables(fichiers) {
+  return fichiers.length > 0 && fichiers.length <= MAX_FICHIERS &&
+    fichiers.every(f => CHEMIN_FICHE.test(f.filename) && f.status !== "removed" && f.status !== "renamed");
+}
+
+async function fiche(depot, numero) {
+  const pr = await gh(`/repos/${depot}/pulls/${numero}`);
+  const fichiers = await gh(`/repos/${depot}/pulls/${numero}/files?per_page=100`);
+  const login = await compte();
+  const commentaires = await pages(`/repos/${depot}/issues/${numero}/comments`, 5);
+  const relectures = commentaires.map(c => lireMarque(c, login)).filter(Boolean);
+  const contenus = [];
+  for (const f of fichiers.filter(f => CHEMIN_FICHE.test(f.filename) && f.status !== "removed").slice(0, MAX_FICHIERS)) {
+    const contenu = await gh(f.contents_url, { brut: true });
+    const avant = f.status === "added" ? null
+      : await gh(`/repos/${depot}/contents/${f.filename}?ref=${pr.base.ref}`, { brut: true, ok404: true });
+    contenus.push({ chemin: f.filename, statut: f.status, contenu, avant });
+  }
+  return {
+    pr: pr.number, titre: pr.title, auteur: pr.user?.login, url: pr.html_url, etat: pr.merged ? "fusionnee" : pr.state,
+    sha: pr.head.sha, cree: pr.created_at, description: (pr.body || "").slice(0, 3000),
+    fichiers: contenus, autres_fichiers: fichiers.filter(f => !CHEMIN_FICHE.test(f.filename)).map(f => f.filename),
+    fusion_auto_possible: fichiersAcceptables(fichiers),
+    controle: await etatControle(depot, pr.head.sha),
+    relectures, situation: situation(pr, relectures),
+  };
+}
+
+function cellule(t) {
+  return String(t || "").replace(/\r?\n/g, " ").replace(/\|/g, "\\|").replace(/</g, "&lt;").replace(/>/g, "&gt;").trim();
+}
+
+function texteRelecture(nom, d, sha) {
+  const valide = d.verdict === "valider";
+  const marque = MARQUE + JSON.stringify({ v: 1, relecteur: nom, verdict: d.verdict, sha }) + " -->";
+  let t = marque + "\n" + (valide ? "## Relecture : fiche validée ✅\n\n" : "## Relecture : corrections demandées\n\n");
+  t += `Relu par **${cellule(nom)}** sur la version \`${sha.slice(0, 7)}\`.\n\n`;
+  const fautes = d.champs.filter(c => !c.ok);
+  if (fautes.length) {
+    t += "| Champ | À corriger |\n|---|---|\n";
+    for (const c of fautes) t += `| \`${cellule(c.champ)}\` | ${cellule(c.remarque) || "valeur ou source à revoir"} |\n`;
+    t += "\n";
+  }
+  const justes = d.champs.filter(c => c.ok).map(c => "`" + cellule(c.champ) + "`");
+  if (justes.length) t += `Vérifiés contre leur source : ${justes.join(", ")}.\n\n`;
+  const remarques = d.champs.filter(c => c.ok && c.remarque);
+  for (const c of remarques) t += `- \`${cellule(c.champ)}\` : ${cellule(c.remarque)}\n`;
+  if (remarques.length) t += "\n";
+  if (d.remarque) t += `**Remarque générale :** ${cellule(d.remarque)}\n\n`;
+  t += valide ? "La fiche est fusionnée automatiquement si le contrôle automatique est vert."
+    : "Corrige **la même PR** (nouveau commit sur la même branche) : la fiche sera relue de nouveau.";
+  return t;
+}
+
+function lireDemande(d) {
+  if (!d || typeof d !== "object") throw new Erreur(400, "Demande illisible.");
+  const pr = Number(d.pr);
+  if (!Number.isInteger(pr) || pr <= 0) throw new Erreur(400, "Numéro de PR manquant.");
+  if (typeof d.sha !== "string" || !/^[0-9a-f]{40}$/.test(d.sha)) throw new Erreur(400, "Version de la fiche manquante.");
+  if (!["valider", "corriger"].includes(d.verdict)) throw new Erreur(400, "Verdict inconnu.");
+  if (!Array.isArray(d.champs) || d.champs.length > 80) throw new Erreur(400, "Liste des champs illisible.");
+  const champs = d.champs.map(c => ({
+    champ: String(c?.champ || "").slice(0, 60),
+    ok: c?.ok === true,
+    remarque: String(c?.remarque || "").slice(0, 1000),
+  })).filter(c => c.champ);
+  const remarque = String(d.remarque || "").slice(0, 3000);
+  if (d.verdict === "valider" && (!champs.length || champs.some(c => !c.ok)))
+    throw new Erreur(400, "Pour valider, chaque champ doit être coché « juste ».");
+  if (d.verdict === "corriger" && !champs.some(c => !c.ok) && !remarque.trim())
+    throw new Erreur(400, "Indique au moins un champ faux ou une remarque.");
+  return { pr, sha: d.sha, verdict: d.verdict, champs, remarque };
+}
+
+async function relire(depot, nom, demande) {
+  const d = lireDemande(demande);
+  const pr = await gh(`/repos/${depot}/pulls/${d.pr}`);
+  if (pr.state !== "open") throw new Erreur(409, pr.merged ? "Cette fiche a déjà été fusionnée." : "Cette PR est fermée.");
+  if (pr.head.sha !== d.sha)
+    throw new Erreur(409, "La fiche a été modifiée pendant ta relecture : recharge-la pour relire la nouvelle version.");
+  const fichiers = await gh(`/repos/${depot}/pulls/${d.pr}/files?per_page=100`);
+  if (d.verdict === "valider") {
+    if (!fichiersAcceptables(fichiers))
+      throw new Erreur(422, "Cette PR touche d'autres fichiers que des fiches : elle doit être fusionnée par un mainteneur.");
+    const controle = await etatControle(depot, d.sha);
+    if (controle.etat === "approbation")
+      throw new Erreur(409, "Le contrôle automatique attend l'autorisation d'un mainteneur sur GitHub (premier envoi de ce contributeur).");
+    if (controle.etat === "en_cours" || controle.etat === "absent")
+      throw new Erreur(409, "Le contrôle automatique n'est pas terminé : réessaie dans quelques minutes.");
+    if (controle.etat !== "succes")
+      throw new Erreur(409, "Le contrôle automatique a trouvé des erreurs : demande plutôt une correction.");
+    if (pr.mergeable === false) throw new Erreur(409, "La PR est en conflit avec la branche principale : demande une correction.");
+  }
+  await gh(`/repos/${depot}/issues/${d.pr}/comments`, { methode: "POST", corps: { body: texteRelecture(nom, d, d.sha) } });
+  if (d.verdict !== "valider") return { ok: true, fusion: false, message: "Corrections demandées : l'agent va les reprendre." };
+  try {
+    await gh(`/repos/${depot}/pulls/${d.pr}/merge`, {
+      methode: "PUT",
+      corps: { merge_method: "squash", sha: d.sha, commit_title: `${pr.title} (#${d.pr})`, commit_message: `Relu et validé par ${nom}.` },
+    });
+    return { ok: true, fusion: true, message: "Fiche validée et publiée. Merci !" };
+  } catch (e) {
+    return { ok: true, fusion: false, message: "Relecture enregistrée, mais la fusion a échoué (" + (e.github || "?") + ") : un mainteneur la fera." };
+  }
+}
+
+export default async function relecture(req) {
+  try {
+    const url = new URL(req.url);
+    const action = url.searchParams.get("action");
+    const depot = env("DEPOT") || DEPOT_DEFAUT;
+    const nom = await identifier(req);
+    if (req.method === "GET" && action === "moi") return reponse(200, { nom });
+    if (req.method === "GET" && action === "liste") return reponse(200, { nom, prs: await liste(depot) });
+    if (req.method === "GET" && action === "fiche") {
+      const n = Number(url.searchParams.get("pr"));
+      if (!Number.isInteger(n) || n <= 0) throw new Erreur(400, "Numéro de PR manquant.");
+      return reponse(200, await fiche(depot, n));
+    }
+    if (req.method === "POST" && action === "relire") {
+      let corps;
+      try { corps = await req.json(); } catch { throw new Erreur(400, "Demande illisible."); }
+      return reponse(200, await relire(depot, nom, corps));
+    }
+    throw new Erreur(404, "Action inconnue.");
+  } catch (e) {
+    if (e instanceof Erreur) return reponse(e.statut, { erreur: e.message });
+    return reponse(500, { erreur: "Erreur inattendue." });
+  }
+}

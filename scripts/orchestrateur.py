@@ -8,8 +8,12 @@
   4. calcule le classement des contributeurs et l'avancement ;
   5. publie le tout dans etat.json sur la branche « etat », que lit le site.
 
+Les relectures faites sur la page /relecture/ arrivent comme commentaires de PR signés par le compte
+du jeton de relecture (COMPTE_RELECTURE, par défaut le propriétaire du dépôt) : l'orchestrateur les lit
+pour le classement des relecteurs (1 point par fiche relue).
+
 Variables d'environnement : GITHUB_REPOSITORY, GITHUB_TOKEN, BAIL_HEURES (72),
-MAX_LOTS_ACTIFS (3), SIMULATION=1 pour ne rien écrire sur GitHub.
+MAX_LOTS_ACTIFS (3), COMPTE_RELECTURE, SIMULATION=1 pour ne rien écrire sur GitHub.
 """
 import base64
 import datetime as dt
@@ -28,6 +32,7 @@ from commun import CHEMIN_FICHE, RACINE, charger_blocs, charger_entites, fiches_
 
 BRANCHE_ETAT, FICHIER_ETAT, FICHIER_PUBLIC = "etat", "etat.json", "site.json"
 MARQUE = "<!-- orchestrateur-bureaucratie -->"
+MARQUE_RELECTURE = "<!-- relecture-bureaucratie "
 DEMANDE = re.compile(r"^\s*\[agent\]", re.I)
 TITRE_LOT = re.compile(r"^\[agent\] ([a-z-]+) · ([A-Z0-9][A-Z0-9-]*)")
 LIEN_ISSUE = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", re.I)
@@ -105,6 +110,10 @@ class GitHub:
         q = "?state=all&sort=updated&direction=asc" + (f"&since={depuis}" if depuis else "")
         return self.pages(f"/repos/{self.depot}/issues{q}")
 
+    def commentaires_depuis(self, depuis):
+        q = "?sort=updated&direction=asc" + (f"&since={depuis}" if depuis else "")
+        return self.pages(f"/repos/{self.depot}/issues/comments{q}")
+
     def fichiers_pr(self, numero):
         return [f for f in self.pages(f"/repos/{self.depot}/pulls/{numero}/files")]
 
@@ -147,8 +156,9 @@ class GitHub:
 
 
 class Orchestrateur:
-    def __init__(self, gh, entites, blocs, fiches, heure, bail_h=72, max_actifs=3, site=None):
+    def __init__(self, gh, entites, blocs, fiches, heure, bail_h=72, max_actifs=3, site=None, compte_relecture=None):
         self.gh, self.entites, self.blocs, self.fiches = gh, entites, blocs, fiches
+        self.compte_relecture = compte_relecture
         self.heure, self.bail = heure, dt.timedelta(hours=bail_h)
         self.max_actifs, self.site = max_actifs, site
         self.ordre = sorted(entites.values(), key=lambda e: e["priorite"])
@@ -179,6 +189,28 @@ class Orchestrateur:
             if pr["fusionne"] and pr["fichiers"] is None:
                 pr["fichiers"] = [(f["status"][0].upper(), f["filename"]) for f in self.gh.fichiers_pr(num)][:300]
         etat["synchro"] = iso(self.heure)
+        self.synchroniser_relectures(etat)
+
+    def synchroniser_relectures(self, etat):
+        """Relectures publiées par la page /relecture/ : commentaires marqués du compte de relecture."""
+        if not self.compte_relecture:
+            return
+        depuis = lire_date(etat.get("synchro_relectures"))
+        depuis = iso(depuis - dt.timedelta(minutes=30)) if depuis else None
+        for c in self.gh.commentaires_depuis(depuis):
+            corps = c.get("body") or ""
+            if not corps.startswith(MARQUE_RELECTURE) or (c.get("user") or {}).get("login") != self.compte_relecture:
+                continue
+            try:
+                d = json.loads(corps[len(MARQUE_RELECTURE):corps.index(" -->")])
+                num = int((c.get("issue_url") or "").rsplit("/", 1)[1])
+            except (ValueError, IndexError):
+                continue
+            nom = str(d.get("relecteur") or "")[:40]
+            if nom and d.get("verdict") in ("valider", "corriger"):
+                etat["relectures"][str(c["id"])] = {"pr": num, "relecteur": nom, "verdict": d["verdict"],
+                                                    "sha": str(d.get("sha") or "")[:40], "quand": c.get("created_at")}
+        etat["synchro_relectures"] = iso(self.heure)
 
     # ---------- lots ----------
     def prs_liees(self, etat, num_issue):
@@ -411,6 +443,30 @@ class Orchestrateur:
             p["rang"] = rang if p["points"] else None
         return rangs
 
+    def classement_relecteurs(self, etat):
+        """1 point par fiche relue (une PR compte une fois par relecteur, quel que soit le verdict)."""
+        gens = {}
+        for r in etat["relectures"].values():
+            p = gens.setdefault(r["relecteur"], {"nom": r["relecteur"], "fiches": set(), "validees": set(),
+                                                  "corrections": 0, "premiere": None, "derniere": None})
+            p["fiches"].add(r["pr"])
+            if r["verdict"] == "valider":
+                p["validees"].add(r["pr"])
+            else:
+                p["corrections"] += 1
+            p["premiere"] = min(filter(None, [p["premiere"], r["quand"]]))
+            p["derniere"] = max(filter(None, [p["derniere"], r["quand"]]))
+        rangs = [{"nom": p["nom"], "points": len(p["fiches"]), "fiches": len(p["fiches"]),
+                  "validees": len(p["validees"]), "corrections": p["corrections"],
+                  "premiere": p["premiere"], "derniere": p["derniere"]} for p in gens.values()]
+        rangs.sort(key=lambda p: (-p["points"], -p["validees"], p["nom"].lower()))
+        rang = 0
+        for i, p in enumerate(rangs):
+            if i == 0 or p["points"] != rangs[i - 1]["points"]:
+                rang = i + 1
+            p["rang"] = rang
+        return rangs
+
     def avancement(self, etat):
         res = {}
         for b in self.blocs.values():
@@ -431,6 +487,7 @@ class Orchestrateur:
         rangs = self.classement(etat)
         etat["contributeurs"] = rangs
         etat["avancement"] = self.avancement(etat)
+        etat["relecteurs"] = self.classement_relecteurs(etat)
         lots = etat["lots"].values()
         etat["compteurs"] = {
             "entites": len(self.entites),
@@ -438,6 +495,8 @@ class Orchestrateur:
             "lots_attribues": sum(l["statut"] == "attribue" for l in lots),
             "lots_en_relecture": sum(l["statut"] == "relecture" for l in lots),
             "contributeurs": len(rangs),
+            "relecteurs": len(etat["relecteurs"]),
+            "fiches_relues": len({r["pr"] for r in etat["relectures"].values()}),
             "prs_ouvertes": sum(p["etat"] == "open" for p in etat["prs"].values()),
             "demandes_en_attente": sum(v == "attente" for v in etat["demandes"].values()),
         }
@@ -459,17 +518,17 @@ def vue_publique(etat):
                          l.get("integre_le") or l.get("depose_le") or l.get("attribue_le"), l.get("expire_le")]
     return {"version": 1, "depot": etat["depot"], "maj": etat["maj"], "compteurs": etat["compteurs"],
             "avancement": etat["avancement"], "arrivees": etat["arrivees"],
-            "contributeurs": etat["contributeurs"], "activite": etat["activite"][:60], "lots": lots}
+            "contributeurs": etat["contributeurs"], "relecteurs": etat["relecteurs"], "activite": etat["activite"][:60], "lots": lots}
 
 
-def signature(obj, ignorer=("maj", "synchro")):
+def signature(obj, ignorer=("maj", "synchro", "synchro_relectures")):
     return json.dumps({k: v for k, v in obj.items() if k not in ignorer}, sort_keys=True, ensure_ascii=False)
 
 
 def etat_vide(depot):
     return {"version": 1, "depot": depot, "maj": None, "synchro": None, "comptes": {}, "issues": {}, "prs": {},
             "lots": {}, "historique": [], "demandes": {}, "activite": [], "contributeurs": [], "avancement": {}, "compteurs": {},
-            "arrivees": []}
+            "arrivees": [], "relectures": {}, "synchro_relectures": None, "relecteurs": []}
 
 
 def main():
@@ -484,7 +543,8 @@ def main():
         gh.creer_etiquettes()
     o = Orchestrateur(gh, charger_entites(), charger_blocs(), fiches_existantes(RACINE), maintenant(),
                       bail_h=int(os.environ.get("BAIL_HEURES", "72")),
-                      max_actifs=int(os.environ.get("MAX_LOTS_ACTIFS", "3")))
+                      max_actifs=int(os.environ.get("MAX_LOTS_ACTIFS", "3")),
+                      compte_relecture=os.environ.get("COMPTE_RELECTURE") or os.environ.get("GITHUB_REPOSITORY_OWNER"))
     o.passer(etat)
     if not ancien or signature(ancien) != signature(etat):
         gh.publier(FICHIER_ETAT, etat)

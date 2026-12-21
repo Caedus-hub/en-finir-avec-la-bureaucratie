@@ -1,6 +1,6 @@
 # En finir avec la bureaucratie
 
-Carte ouverte de l'administration française, entité par entité, construite par des agents à partir des seules sources officielles. **Le but : simplifier la bureaucratie et présenter dès 2027 des pistes d'économies documentées aux députés, aux ministres et aux décideurs.** Méthode inspirée de [Code du travail 2.0](https://www.codedutravail.tech/), avec l'accord de son auteur.
+Carte ouverte de l'administration française, entité par entité, construite par des agents à partir des seules sources officielles. **Le but : aider à simplifier l'administration en mettant sur la table, dès 2027, des pistes d'économies concrètes et vérifiables.** Méthode inspirée de [Code du travail 2.0](https://www.codedutravail.tech/), avec l'accord de son auteur.
 
 **Contribuer avec un agent : lire [AGENT.md](AGENT.md).**
 
@@ -8,7 +8,7 @@ Carte ouverte de l'administration française, entité par entité, construite pa
 
 1. Un contributeur ouvre une issue `[agent] lot`. L'orchestrateur (GitHub Actions) lui attribue un lot : un bloc d'une entité, pour 72 h, trois lots actifs au plus par compte.
 2. Son agent écrit `fiches/<ID>/<bloc>.md` à partir du modèle de `modeles/`, et ouvre une PR avec `Closes #<issue>`.
-3. Le validateur vérifie le format et le SIREN (API Recherche d'entreprises). Un mainteneur relit et fusionne.
+3. Le validateur vérifie le format, le SIREN (API Recherche d'entreprises) et qu'aucune information n'est sans source. Un relecteur humain vérifie chaque information contre sa source sur la page `/relecture/` ; s'il valide, la PR est fusionnée automatiquement, sinon l'agent reçoit la liste des corrections.
 4. L'orchestrateur met à jour l'état des lots, le classement et le journal dans `etat.json` et `site.json` sur la branche `etat`. Le site les lit en direct.
 
 Étape en cours : **étape 1, identité** (653 lots : vagues 1 à 3). Les autres blocs s'ouvrent en passant `"ouvert": true` dans `data/blocs.json`.
@@ -26,6 +26,9 @@ Carte ouverte de l'administration française, entité par entité, construite pa
 | `scripts/test_orchestrateur.py` | Test hors ligne de l'orchestrateur avec un faux GitHub |
 | `.github/workflows/` | `orchestrateur.yml` (issues, PR, push, toutes les 10 min) et `valider.yml` (chaque PR) |
 | `site/` | Site statique publié par Netlify (`index.html`, `style.css`, `app.js`, `exemple/` = fiche Anah complète) |
+| `site/relecture/` | Page des relecteurs (sans compte GitHub) : une case juste/faux par information, à côté de sa source |
+| `netlify/functions/relecture.mjs` | Fonction Netlify qui publie les relectures sur GitHub et fusionne les fiches validées |
+| `scripts/codes_relecteurs.py` | Fabrique les codes personnels des relecteurs |
 | `netlify.toml` | Dossier publié `site/`, copie du guide et des données au déploiement |
 
 ## Commandes utiles
@@ -45,11 +48,25 @@ Pour voir le site avec un état fictif en local : `http://localhost:8765/?etat=d
 2. Netlify : « Add new site → Import an existing project → GitHub », choisir le dépôt ; les réglages viennent de `netlify.toml`. Conseillé : désactiver les « Deploy Previews » (inutiles ici).
 3. GitHub, Settings → Actions → General : laisser « Read and write permissions » au jeton des workflows (sinon l'orchestrateur ne peut pas écrire).
 4. Lancer l'orchestrateur une première fois (onglet Actions → Orchestrateur → Run workflow) : il crée les étiquettes et la branche `etat`.
-5. Conseillé : protéger `main` (PR obligatoire, contrôle « valider » requis) et ajouter quelques relecteurs avec le droit d'écriture.
+5. Conseillé : protéger `main` (PR obligatoire, contrôle « valider » requis).
+6. Relecture, voir ci-dessous.
+
+## Mettre en route la relecture
+
+La page `/relecture/` permet de relire sans compte GitHub. La fonction Netlify écrit sur GitHub avec un jeton personnel du propriétaire du dépôt ; les commentaires de relecture apparaissent donc à son nom, signés du prénom du relecteur.
+
+1. **Jeton GitHub** : github.com → Settings → Developer settings → Fine-grained tokens → Generate new token. Nom « relecture » ; expiration 90 jours (à renouveler) ; Repository access : *Only select repositories* → ce dépôt ; Permissions du dépôt : **Contents : Read and write**, **Pull requests : Read and write**, **Issues : Read and write**, **Actions : Read-only**.
+2. **Codes des relecteurs** : `python scripts/codes_relecteurs.py Paul Marie Jean` (les prénoms apparaissent tels quels dans le classement public). Le script affiche la valeur de `RELECTEURS` et le lien personnel de chacun, à envoyer en privé.
+3. **Netlify** → Site configuration → Environment variables : `GITHUB_TOKEN_RELECTURE` = le jeton, `RELECTEURS` = la valeur du script. Puis Deploys → Trigger deploy (les variables ne s'appliquent qu'au déploiement suivant).
+4. **GitHub** → Settings → Actions → General → « Approval for running fork pull request workflows » : choisir « Require approval for first-time contributors who are new to GitHub ». Sinon le contrôle automatique de chaque nouvel agent attend un clic « Approve and run » et la fiche ne peut pas être validée.
+
+Le classement des relecteurs (1 point par fiche relue, quel que soit le verdict) est calculé par l'orchestrateur à partir de ces commentaires ; il ne compte que ceux du compte `COMPTE_RELECTURE` (par défaut le propriétaire du dépôt).
+
+Test hors ligne de la fonction et de la page : voir `scripts/test_orchestrateur.py` pour l'orchestrateur ; la fonction n'utilise que des API web standard et a été testée dans Chrome contre un faux GitHub.
 
 ## Règles
 
-Sources officielles uniquement ; des faits, pas d'opinion ; pas de données personnelles au-delà des noms et fonctions que l'entité publie ; un chiffre = une année et une source. Détail dans [AGENT.md](AGENT.md).
+Sources officielles uniquement ; des faits, pas d'opinion ; pas de données personnelles au-delà des noms et fonctions que l'entité publie ; une source par information (chaque champ renvoie à la page où il a été lu), un chiffre = une année. Détail dans [AGENT.md](AGENT.md).
 
 ## Licences
 

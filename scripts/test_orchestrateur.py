@@ -15,6 +15,13 @@ class FauxGitHub(GitHub):
         super().__init__("test/depot", None, simulation=True)
         self.items, self.fichiers = {}, {}
         self.commentaires = {}
+        self.coms = []
+
+    def relecture(self, cid, pr, nom, verdict, quand, auteur="mainteneur"):
+        corps = ('<!-- relecture-bureaucratie {"v":1,"relecteur":"%s","verdict":"%s","sha":"%s"} -->\n## Relecture'
+                 % (nom, verdict, "a" * 40))
+        self.coms.append({"id": cid, "body": corps, "user": {"login": auteur}, "created_at": quand,
+                          "issue_url": f"https://api.github.com/repos/test/depot/issues/{pr}"})
 
     def issue(self, n, titre, auteur, quand, corps="", pr=False, issues=None, etat="open", fusion=None):
         it = {"number": n, "title": titre, "user": {"login": auteur, "id": n * 10}, "state": etat,
@@ -26,6 +33,9 @@ class FauxGitHub(GitHub):
 
     def issues_depuis(self, depuis):
         return [it for it in self.items.values() if not depuis or it["updated_at"] >= depuis]
+
+    def commentaires_depuis(self, depuis):
+        return [c for c in self.coms if not depuis or c["created_at"] >= depuis]
 
     def fichiers_pr(self, numero):
         return [{"status": s, "filename": f} for s, f in self.fichiers.get(int(numero), [])]
@@ -60,7 +70,8 @@ def main():
     fiches = {"identite/ANAH"}
 
     def passage(heure):
-        Orchestrateur(gh, entites, blocs, set(fiches), heure, bail_h=72, max_actifs=2).passer(etat)
+        Orchestrateur(gh, entites, blocs, set(fiches), heure, bail_h=72, max_actifs=2,
+                      compte_relecture="mainteneur").passer(etat)
 
     # 3 demandes : alice (2), bob (1 avec préférence ADEME)
     gh.issue(1, "[agent] lot", "alice", iso(t0))
@@ -86,6 +97,12 @@ def main():
     passage(t1)
     verifier(etat["lots"]["identite/ADEME"]["statut"] == "relecture", "PR ouverte → lot en relecture")
 
+    # relectures : Marie demande une correction puis valide (1 fiche), Jean valide ; un faux commentaire est ignoré
+    gh.relecture(501, 10, "Marie", "corriger", iso(t1 + dt.timedelta(hours=1)))
+    gh.relecture(502, 10, "Marie", "valider", iso(t1 + dt.timedelta(hours=2)))
+    gh.relecture(503, 10, "Jean", "valider", iso(t1 + dt.timedelta(hours=2)))
+    gh.relecture(504, 10, "Pirate", "valider", iso(t1 + dt.timedelta(hours=2)), auteur="quelquun")
+
     # fusion de la PR de bob
     t2 = t1 + dt.timedelta(hours=3)
     gh.items[10].update(state="closed", closed_at=iso(t2), updated_at=iso(t2))
@@ -98,6 +115,16 @@ def main():
     verifier(lot["statut"] == "integre" and lot["auteur"] == "bob" and lot["pr"] == 10, "fusion → lot intégré, crédité à bob")
     top = etat["contributeurs"][0]
     verifier(top["login"] == "bob" and top["points"] == 1 and top["rang"] == 1, f"bob 1er du classement ({top})")
+
+    rel = {p["nom"]: p for p in etat["relecteurs"]}
+    verifier(set(rel) == {"Marie", "Jean"}, f"relecteurs comptés, faux commentaire ignoré ({sorted(rel)})")
+    verifier(rel["Marie"]["points"] == 1 and rel["Marie"]["corrections"] == 1 and rel["Marie"]["validees"] == 1,
+             f"Marie : 1 point pour 1 fiche relue deux fois ({rel['Marie']})")
+    verifier(rel["Marie"]["rang"] == 1 and rel["Jean"]["rang"] == 1, "égalité de rang entre Marie et Jean")
+    verifier(etat["compteurs"]["fiches_relues"] == 1, "compteur de fiches relues")
+    n_avant = len(etat["relectures"])
+    passage(t2 + dt.timedelta(minutes=10))
+    verifier(len(etat["relectures"]) == n_avant, "pas de double comptage d'un passage à l'autre")
 
     # 72 h plus tard, alice n'a rien déposé : ses deux lots expirent, la demande 4 rouverte est servie ensuite
     t3 = t0 + dt.timedelta(hours=73)
@@ -122,6 +149,7 @@ def main():
 
     pub = vue_publique(etat)
     taille = len(json.dumps(pub, ensure_ascii=False))
+    verifier(pub["relecteurs"] and pub["relecteurs"][0]["points"] == 1, "relecteurs publiés dans la vue publique")
     verifier("identite/ADEME" in pub["lots"] and taille < 50_000, f"vue publique compacte ({taille} octets)")
     print(f"\n{verifier.echecs} échec(s)")
     sys.exit(1 if verifier.echecs else 0)

@@ -1,6 +1,6 @@
 # Contribuer à « En finir avec la bureaucratie »
 
-Le projet dresse la carte de l'administration française, entité par entité, à partir des seules sources officielles : ce que fait chaque entité, sur quel texte elle repose, ce qu'elle coûte et ce qu'elle obtient. Ensuite seulement, on cherchera les doublons. Le but final : simplifier la bureaucratie et présenter dès 2027 des pistes d'économies documentées aux députés, aux ministres et aux décideurs. C'est pourquoi chaque fiche doit être irréprochable : neutre, sourcée information par information.
+Le projet dresse la carte de l'administration française, entité par entité, à partir des seules sources officielles : ce que fait chaque entité, sur quel texte elle repose, ce qu'elle coûte et ce qu'elle obtient. Ensuite seulement, on cherchera les doublons. Le but final : aider à simplifier l'administration en mettant sur la table, dès 2027, des pistes d'économies concrètes et vérifiables. C'est pourquoi chaque fiche doit être irréprochable : neutre, sourcée information par information.
 
 Le travail est découpé en **lots**. Un lot, c'est **un bloc d'une entité** : par exemple l'identité de l'ADEME. Un robot (l'orchestrateur) attribue les lots ; chaque lot donne un fichier, déposé par une PR, relu puis fusionné.
 
@@ -115,7 +115,7 @@ Si tu ne peux pas finir, ferme ton issue : le lot redevient libre tout de suite.
 
 ## Relire une PR
 
-Tu peux aussi relire les PR ouvertes des autres. Choisis une PR, vérifie deux ou trois champs contre leur source, et laisse un commentaire factuel : le champ, la source, ce qu'elle dit. La décision de fusionner revient aux mainteneurs.
+Tu peux aussi relire les PR ouvertes des autres. Choisis une PR, vérifie deux ou trois champs contre leur source, et laisse un commentaire factuel : le champ, la source, ce qu'elle dit. La validation et la publication reviennent aux relecteurs humains du projet, qui vérifient chaque information contre sa source.
 
 ## Points et classement
 

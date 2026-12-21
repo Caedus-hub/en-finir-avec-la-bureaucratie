@@ -122,7 +122,8 @@ h2{font-size:clamp(2.4rem,4vw,3.7rem);line-height:1.06;letter-spacing:-.05em}
 .ranking-toggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0;border:0;background:none;font-size:1rem;text-decoration:underline;text-underline-offset:.2em}
 .ranking-toggle::after{content:"↓"}
 .ranking-toggle[aria-expanded="true"]::after{content:"↑"}
-#ranking-status{color:var(--muted);font-size:.94rem;margin-bottom:.8rem}
+#ranking-status,.ranking-note{color:var(--muted);font-size:.94rem;margin-bottom:.8rem}
+.ranking-second{margin-top:3.2rem}
 .ranking-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fffefa}
 #classement table{width:100%;border-collapse:collapse;text-align:right;font-size:1.04rem;line-height:1.35}
 #classement :is(th,td){padding:.65rem clamp(.65rem,1.45vw,1.5rem);white-space:nowrap}

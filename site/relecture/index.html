@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="depot" content="paulanatolievienne/en-finir-avec-la-bureaucratie">
+  <title>Relecture · En finir avec la bureaucratie</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="relecture.css">
+  <script src="relecture.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="icon-stamp" viewBox="0 0 24 24"><path d="M9 3h6v3.5c0 1.3-1 2-1 3.5V12h4.5a2.5 2.5 0 012.5 2.5V16H3v-1.5A2.5 2.5 0 015.5 12H10V10c0-1.5-1-2.2-1-3.5zM4 19.5h16"/></symbol>
+  <symbol id="icon-external" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></symbol>
+</svg>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a href="../" class="brand"><span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-stamp"/></svg></span><span>En finir avec la bureaucratie</span></a>
+    <nav aria-label="Relecture"><span id="who" class="who" hidden></span><button type="button" id="logout" class="text-link" hidden>Changer de code</button></nav>
+  </div>
+</header>
+
+<main id="main" class="wrap rel">
+  <!-- Connexion -->
+  <section id="v-login" class="rel-login" hidden aria-labelledby="login-title">
+    <div class="eyebrow"><span class="rule"></span> Espace relecteurs</div>
+    <h1 id="login-title" class="rel-title">Relire les fiches</h1>
+    <p class="rel-lead">Ton code personnel t'a été envoyé avec ton lien de relecteur. Il suffit de l'ouvrir une fois : cet appareil s'en souviendra.</p>
+    <form id="login-form" class="login-form">
+      <label for="code">Code de relecteur</label>
+      <div class="login-row"><input id="code" name="code" type="password" autocomplete="current-password" required minlength="12"><button class="button primary" type="submit">Entrer</button></div>
+      <p id="login-error" class="rel-error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <!-- Liste des fiches -->
+  <section id="v-liste" hidden aria-labelledby="liste-title">
+    <div class="eyebrow"><span class="rule"></span> Espace relecteurs</div>
+    <h1 id="liste-title" class="rel-title">Fiches à relire</h1>
+    <details class="guide" id="guide">
+      <summary>Comment relire une fiche (2 minutes)</summary>
+      <ol>
+        <li><strong>Ouvre chaque source.</strong> À côté de chaque information, un lien mène à la page où l'agent l'a lue.</li>
+        <li><strong>Vérifie que l'information s'y lit vraiment</strong>, à l'identique : un chiffre, un nom, une année. Si la page ne la donne pas, c'est « faux », même si l'information est peut-être vraie.</li>
+        <li><strong>Coche « Juste » ou « Faux »</strong> pour chaque ligne. Pour « Faux », dis en une phrase ce qui ne va pas : l'agent corrigera.</li>
+        <li><strong>Valide</strong> quand tout est juste : la fiche est publiée tout de suite. Sinon, <strong>demande une correction</strong>.</li>
+      </ol>
+      <p>Une fiche décrit, elle ne juge pas : signale tout mot d'opinion (« trop », « inutile ») et tout nom de personne.</p>
+    </details>
+    <p id="liste-status" class="rel-status" role="status">Chargement…</p>
+    <div id="liste-groupes"></div>
+  </section>
+
+  <!-- Une fiche -->
+  <section id="v-fiche" hidden aria-labelledby="fiche-title">
+    <button type="button" class="text-link back" id="back">← Toutes les fiches</button>
+    <div class="eyebrow" id="fiche-eyebrow"><span class="rule"></span> Relecture</div>
+    <h1 id="fiche-title" class="rel-title"></h1>
+    <p id="fiche-meta" class="rel-meta"></p>
+    <div id="fiche-alertes"></div>
+    <div id="fiche-entite" class="entite-box" hidden></div>
+    <div id="fiche-corps"></div>
+    <form id="verdict" class="verdict" hidden>
+      <label for="remarque">Remarque générale <span class="opt">(facultatif)</span></label>
+      <textarea id="remarque" rows="3" maxlength="3000" placeholder="Ce que l'agent doit savoir, par exemple une meilleure source."></textarea>
+      <p id="verdict-aide" class="verdict-aide" role="status"></p>
+      <div class="verdict-actions">
+        <button type="button" class="button primary" id="b-valider" disabled>Valider et publier la fiche</button>
+        <button type="button" class="button secondary" id="b-corriger" disabled>Demander une correction</button>
+      </div>
+    </form>
+    <div id="resultat" class="resultat" role="status" hidden></div>
+  </section>
+</main>
+</body>
+</html>
