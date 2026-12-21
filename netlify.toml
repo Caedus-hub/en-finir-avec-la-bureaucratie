@@ -1,9 +1,18 @@
-# Site statique : aucun outil à installer. La construction copie le guide et les données dans site/.
+# Site statique : aucun outil à installer. La construction copie les données dans site/ (copie de secours :
+# le site lit data/*.json et AGENT.md en direct sur GitHub).
 [build]
   publish = "site"
-  command = "cp AGENT.md site/agent.md && mkdir -p site/data && cp data/entites.json data/blocs.json site/data/"
-  # Ne reconstruit pas le site quand seules des fiches changent (le site les lit en direct sur GitHub).
-  ignore = "if [ -z \"$CACHED_COMMIT_REF\" ] || [ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ]; then exit 1; fi; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/ data/ AGENT.md netlify.toml netlify/"
+  command = "mkdir -p site/data && cp data/entites.json data/blocs.json site/data/"
+  # Chaque déploiement coûte 15 crédits Netlify (300 par mois en offre gratuite) : on ne reconstruit que si le code
+  # du site ou de la fonction change. Fiches, données, guide et README sont lus en direct sur GitHub.
+  ignore = "if [ -z \"$CACHED_COMMIT_REF\" ] || [ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ]; then exit 1; fi; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/ netlify.toml netlify/"
+
+# Anciennes adresses du guide (consignes déjà copiées par des contributeurs) : renvoi vers la version à jour.
+[[redirects]]
+  from = "/agent.md"
+  to = "https://raw.githubusercontent.com/paulanatolievienne/en-finir-avec-la-bureaucratie/main/AGENT.md"
+  status = 302
+  force = true
 
 # Fonction de la page de relecture (/api/relecture) : voir netlify/functions/relecture.mjs.
 # Variables à définir dans Netlify : GITHUB_TOKEN_RELECTURE, RELECTEURS (voir README).
@@ -23,8 +32,3 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
-[[headers]]
-  for = "/agent.md"
-  [headers.values]
-    Content-Type = "text/markdown; charset=utf-8"
-    Cache-Control = "public, max-age=300"

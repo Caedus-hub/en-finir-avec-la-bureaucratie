@@ -520,7 +520,7 @@ async function envoyer(verdict) {
 // ---------- démarrage ----------
 async function chargerEntites() {
   try {
-    const r = await fetch("../data/entites.json", { cache: "force-cache" });
+    const r = await fetch("https://raw.githubusercontent.com/paulanatolievienne/en-finir-avec-la-bureaucratie/main/data/entites.json", { cache: "no-store" });
     const d = await r.json();
     entites = new Map(d.entites.map(e => [e.id, e]));
   } catch { entites = new Map(); }

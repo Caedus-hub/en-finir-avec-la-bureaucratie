@@ -1,5 +1,6 @@
 "use strict";
-// Données : data/*.json (copiés au déploiement) + site.json publié par l'orchestrateur sur la branche « etat ».
+// Données lues en direct sur GitHub (data/*.json, AGENT.md, site.json de la branche « etat ») : une mise à jour
+// des données ou du guide ne demande aucun redéploiement Netlify (chaque déploiement coûte des crédits).
 const DEPOT = document.querySelector('meta[name="depot"]').content;
 const GH = "https://github.com/" + DEPOT;
 const RAW = "https://raw.githubusercontent.com/" + DEPOT;
@@ -67,11 +68,11 @@ async function json(url) {
 }
 async function chargerBase() {
   try {
-    const [e, b] = await Promise.all([json("data/entites.json"), json("data/blocs.json")]);
+    const [e, b] = await Promise.all([json(RAW + "/main/data/entites.json"), json(RAW + "/main/data/blocs.json")]);
     entites = e.entites; blocs = b.blocs;
   } catch {
-    // En local, ou si la copie au déploiement a échoué : lecture directe du dépôt.
-    const [e, b] = await Promise.all([json(RAW + "/main/data/entites.json"), json(RAW + "/main/data/blocs.json")]);
+    // GitHub injoignable : copie faite au dernier déploiement (peut dater un peu).
+    const [e, b] = await Promise.all([json("data/entites.json"), json("data/blocs.json")]);
     entites = e.entites; blocs = b.blocs;
   }
 }
@@ -480,7 +481,7 @@ function ouvrirEntite(id) {
 
 // ---------- invitation de l'agent ----------
 function consigne(id) {
-  const guide = new URL("agent.md", location.href).href;
+  const guide = RAW + "/main/AGENT.md";
   return "Participe au projet « En finir avec la bureaucratie ». Lis " + guide + " et suis-le : demande une mission"
     + (id ? " (entite: " + id + ")" : "") + " avec mon compte GitHub (gh). Si c'est une relecture, vérifie chaque information de la "
     + "fiche contre sa source et publie ton compte rendu sur la PR, au format d'AGENT.md ; si c'est un lot, remplis la fiche à partir "
