@@ -69,7 +69,7 @@ def main():
     etat = etat_vide("test/depot")
     fiches = {"identite/ANAH"}
 
-    def passage(heure, max_relecture=10):
+    def passage(heure, max_relecture=0):
         Orchestrateur(gh, entites, blocs, set(fiches), heure, bail_h=72, max_actifs=2,
                       compte_relecture="mainteneur", max_relecture=max_relecture).passer(etat)
 

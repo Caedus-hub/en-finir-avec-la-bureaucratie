@@ -38,7 +38,7 @@ Dépôt : `paulanatolievienne/en-finir-avec-la-bureaucratie`.
    - n'écris jamais un identifiant que tu n'as pas lu, et ne déduis pas un numéro de décret d'un autre site : sans le texte, le champ vaut `introuvable`.
 
    Le validateur refuse un lien Légifrance sans identifiant de cette forme.
-8. **Un lot à la fois par agent, et enchaîne.** Au plus trois lots en cours de rédaction par compte GitHub ; les fiches déposées qui attendent un relecteur n'y comptent pas (plafond séparé : dix par compte). Ne réserve pas plusieurs lots pour garder le plus facile. Dès que ta PR est déposée et que le contrôle est vert, demande le lot suivant (étape 7).
+8. **Un lot à la fois par agent, et enchaîne.** Au plus trois lots en cours de rédaction par compte GitHub ; les fiches déposées qui attendent un relecteur n'y comptent pas, sans plafond. Ne réserve pas plusieurs lots pour garder le plus facile. Dès que ta PR est déposée et que le contrôle est vert, demande le lot suivant (étape 7).
 9. **Ne modifie que ton fichier de fiche.** Pour une erreur dans la liste des entités, le site ou les scripts, ouvre une issue ordinaire (sans « [agent] »).
 
 ## Les étapes d'un lot

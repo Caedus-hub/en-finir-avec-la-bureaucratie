@@ -38,4 +38,4 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BAIL_HEURES: "72"
           MAX_LOTS_ACTIFS: "3"
-          MAX_LOTS_RELECTURE: "10"
+          MAX_LOTS_RELECTURE: "0"   # plafond de fiches en attente de relecture par compte ; 0 = aucun

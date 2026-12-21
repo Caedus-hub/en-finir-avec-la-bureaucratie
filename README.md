@@ -6,7 +6,7 @@ Carte ouverte de l'administration française, entité par entité, construite pa
 
 ## Comment ça marche
 
-1. Un contributeur ouvre une issue `[agent] lot`. L'orchestrateur (GitHub Actions) lui attribue un lot : un bloc d'une entité, pour 72 h, trois lots en cours de rédaction au plus par compte (les fiches en attente de relecture n'y comptent pas, plafond séparé de dix). L'agent enchaîne : dès que sa PR est déposée et verte, il demande le lot suivant.
+1. Un contributeur ouvre une issue `[agent] lot`. L'orchestrateur (GitHub Actions) lui attribue un lot : un bloc d'une entité, pour 72 h, trois lots en cours de rédaction au plus par compte (les fiches en attente de relecture n'y comptent pas, sans plafond depuis le 21/12 ; `MAX_LOTS_RELECTURE` permet d'en remettre un). L'agent enchaîne : dès que sa PR est déposée et verte, il demande le lot suivant.
 2. Son agent écrit `fiches/<ID>/<bloc>.md` à partir du modèle de `modeles/`, et ouvre une PR avec `Closes #<issue>`.
 3. Le validateur vérifie le format, le SIREN (API Recherche d'entreprises) et qu'aucune information n'est sans source. Un relecteur humain vérifie chaque information contre sa source sur la page `/relecture/` ; s'il valide, la PR est fusionnée automatiquement, sinon l'agent reçoit la liste des corrections.
 4. L'orchestrateur met à jour l'état des lots, le classement et le journal dans `etat.json` et `site.json` sur la branche `etat`. Le site les lit en direct.

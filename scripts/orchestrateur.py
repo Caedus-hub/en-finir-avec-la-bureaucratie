@@ -13,8 +13,8 @@ du jeton de relecture (COMPTE_RELECTURE, par défaut le propriétaire du dépôt
 pour le classement des relecteurs (1 point par fiche relue).
 
 Variables d'environnement : GITHUB_REPOSITORY, GITHUB_TOKEN, BAIL_HEURES (72),
-MAX_LOTS_ACTIFS (3 lots en cours de rédaction par compte), MAX_LOTS_RELECTURE (10 fiches en attente de
-relecture par compte), COMPTE_RELECTURE, SIMULATION=1 pour ne rien écrire sur GitHub.
+MAX_LOTS_ACTIFS (3 lots en cours de rédaction par compte), MAX_LOTS_RELECTURE (plafond de fiches en attente de
+relecture par compte ; 0 = pas de plafond, réglage actuel), COMPTE_RELECTURE, SIMULATION=1 pour ne rien écrire sur GitHub.
 """
 import base64
 import datetime as dt
@@ -158,7 +158,7 @@ class GitHub:
 
 class Orchestrateur:
     def __init__(self, gh, entites, blocs, fiches, heure, bail_h=72, max_actifs=3, site=None, compte_relecture=None,
-                 max_relecture=10):
+                 max_relecture=0):
         self.gh, self.entites, self.blocs, self.fiches = gh, entites, blocs, fiches
         self.compte_relecture = compte_relecture
         self.heure, self.bail = heure, dt.timedelta(hours=bail_h)
@@ -326,7 +326,7 @@ class Orchestrateur:
             if len(en_cours) >= self.max_actifs:
                 refus = ("trop", f"Tu as déjà {len(en_cours)} lots en cours de rédaction ({', '.join(en_cours)}). "
                                  f"La limite est de {self.max_actifs} par compte : dépose-les (PR), puis rouvre cette demande.")
-            elif len(en_relecture) >= self.max_relecture:
+            elif self.max_relecture and len(en_relecture) >= self.max_relecture:
                 refus = ("trop_relecture", f"Tu as déjà {len(en_relecture)} fiches qui attendent un relecteur. La limite est de "
                          f"{self.max_relecture} par compte : rouvre cette demande quand une partie aura été relue, et corrige "
                          "d'ici là les fiches où un relecteur demande une correction.")
@@ -562,7 +562,7 @@ def main():
     o = Orchestrateur(gh, charger_entites(), charger_blocs(), fiches_existantes(RACINE), maintenant(),
                       bail_h=int(os.environ.get("BAIL_HEURES", "72")),
                       max_actifs=int(os.environ.get("MAX_LOTS_ACTIFS", "3")),
-                      max_relecture=int(os.environ.get("MAX_LOTS_RELECTURE", "10")),
+                      max_relecture=int(os.environ.get("MAX_LOTS_RELECTURE", "0") or 0),
                       compte_relecture=os.environ.get("COMPTE_RELECTURE") or os.environ.get("GITHUB_REPOSITORY_OWNER"))
     o.passer(etat)
     if not ancien or signature(ancien) != signature(etat):
