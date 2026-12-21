@@ -435,7 +435,8 @@ function consigne(id) {
   const guide = new URL("agent.md", location.href).href;
   return "Participe au projet « En finir avec la bureaucratie ». Lis " + guide + " et suis-le : demande un lot"
     + (id ? " (entite: " + id + ")" : "") + " avec mon compte GitHub (gh), remplis la fiche à partir de sources officielles uniquement, "
-    + "vérifie-la avec le validateur et ouvre la PR. Suis-la jusqu'à sa fusion et corrige-la si un relecteur le demande.";
+    + "vérifie-la avec le validateur et ouvre la PR. Dès que le contrôle de la PR est vert, demande le lot suivant et enchaîne ; "
+    + "avant chaque nouveau lot, corrige d'abord tes PR où un relecteur demande une correction.";
 }
 function ouvrirConnexion(id) {
   $("prompt").textContent = consigne(id);

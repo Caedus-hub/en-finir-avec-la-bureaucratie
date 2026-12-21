@@ -69,9 +69,9 @@ def main():
     etat = etat_vide("test/depot")
     fiches = {"identite/ANAH"}
 
-    def passage(heure):
+    def passage(heure, max_relecture=10):
         Orchestrateur(gh, entites, blocs, set(fiches), heure, bail_h=72, max_actifs=2,
-                      compte_relecture="mainteneur").passer(etat)
+                      compte_relecture="mainteneur", max_relecture=max_relecture).passer(etat)
 
     # 3 demandes : alice (2), bob (1 avec préférence ADEME)
     gh.issue(1, "[agent] lot", "alice", iso(t0))
@@ -96,6 +96,18 @@ def main():
     gh.issue(10, "identite · ADEME", "bob", iso(t1), pr=True, issues=[2])
     passage(t1)
     verifier(etat["lots"]["identite/ADEME"]["statut"] == "relecture", "PR ouverte → lot en relecture")
+
+    # bob enchaîne : sa fiche en relecture ne compte pas dans la limite de rédaction, seulement dans celle de relecture
+    gh.issue(6, "[agent] lot", "bob", iso(t1))
+    passage(t1, max_relecture=1)
+    verifier(gh.items[6]["state"] == "closed" and etat["demandes"].get("6") == "trop_relecture",
+             "demande refusée quand le plafond de fiches en relecture est atteint")
+    verifier("attendent un relecteur" in gh.commentaires[6][-1], "message de refus propre à la relecture")
+    gh.items[6].update(state="open", updated_at=iso(t1 + dt.timedelta(minutes=5)))
+    passage(t1 + dt.timedelta(minutes=5))
+    servi6 = [v for v in etat["lots"].values() if v.get("issue") == 6]
+    verifier(servi6 and servi6[0]["statut"] == "attribue",
+             "une fiche en relecture ne bloque pas le lot suivant (limite de rédaction à 2)")
 
     # relectures : Marie demande une correction puis valide (1 fiche), Jean valide ; un faux commentaire est ignoré
     gh.relecture(501, 10, "Marie", "corriger", iso(t1 + dt.timedelta(hours=1)))

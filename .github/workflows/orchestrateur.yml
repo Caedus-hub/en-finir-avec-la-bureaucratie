@@ -38,3 +38,4 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BAIL_HEURES: "72"
           MAX_LOTS_ACTIFS: "3"
+          MAX_LOTS_RELECTURE: "10"

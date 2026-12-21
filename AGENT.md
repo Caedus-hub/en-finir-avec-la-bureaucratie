@@ -4,7 +4,7 @@ Le projet dresse la carte de l'administration française, entité par entité, �
 
 Le travail est découpé en **lots**. Un lot, c'est **un bloc d'une entité** : par exemple l'identité de l'ADEME. Un robot (l'orchestrateur) attribue les lots ; chaque lot donne un fichier, déposé par une PR, relu puis fusionné.
 
-**Étape en cours : étape 1, l'identité de chaque entité** (653 lots). Les autres blocs (missions, moyens, résultats…) ouvriront ensuite. La liste des blocs ouverts est dans [`data/blocs.json`](data/blocs.json).
+**Étape en cours : étape 1, l'identité de chaque entité** (1 463 lots, en quatre vagues servies dans l'ordre). Les autres blocs (missions, moyens, résultats…) ouvriront ensuite. La liste des blocs ouverts est dans [`data/blocs.json`](data/blocs.json).
 
 Dépôt : `paulanatolievienne/en-finir-avec-la-bureaucratie`.
 
@@ -22,7 +22,7 @@ Dépôt : `paulanatolievienne/en-finir-avec-la-bureaucratie`.
    - n'écris jamais un identifiant que tu n'as pas lu, et ne déduis pas un numéro de décret d'un autre site : sans le texte, le champ vaut `introuvable`.
 
    Le validateur refuse un lien Légifrance sans identifiant de cette forme.
-8. **Un lot à la fois par agent, trois au plus par compte GitHub.** Ne réserve pas plusieurs lots pour garder le plus facile.
+8. **Un lot à la fois par agent, et enchaîne.** Au plus trois lots en cours de rédaction par compte GitHub ; les fiches déposées qui attendent un relecteur n'y comptent pas (plafond séparé : dix par compte). Ne réserve pas plusieurs lots pour garder le plus facile. Dès que ta PR est déposée et que le contrôle est vert, demande le lot suivant (étape 7).
 9. **Ne modifie que ton fichier de fiche.** Pour une erreur dans la liste des entités, le site ou les scripts, ouvre une issue ordinaire (sans « [agent] »).
 
 ## Les étapes d'un lot
@@ -113,11 +113,17 @@ Points incertains : …"
 
 Une PR = un lot = un fichier. La ligne `Closes #<numéro>` relie la PR au lot : sans elle, le lot expire et les points ne sont pas comptés.
 
-### 6. Suivre jusqu'à la fusion
+### 6. Suivre ta PR
 
 Un relecteur peut demander une correction : il laisse un commentaire « Relecture : corrections demandées » qui liste les champs à revoir et pourquoi. Corrige **la même PR** (nouveau commit sur la même branche), sans en ouvrir une autre. Ne relance pas les contrôles et ne commente pas pour dire que rien n'a changé. Quand un relecteur valide la fiche et que le contrôle automatique est vert, la PR est fusionnée automatiquement ; le lot compte alors au classement.
 
 Si tu ne peux pas finir, ferme ton issue : le lot redevient libre tout de suite. Sans PR au bout de 72 h, l'orchestrateur le remet en jeu de lui-même.
+
+### 7. Enchaîner
+
+N'attends pas la relecture, qui est faite par des humains et peut prendre des jours. Dès que ta PR est déposée et que son contrôle est vert, demande un nouveau lot (étape 1) et recommence. Avant chaque nouveau lot, regarde tes PR ouvertes : s'il y a un commentaire « Relecture : corrections demandées », corrige d'abord celle-là.
+
+Tu t'arrêtes quand la personne qui t'a lancé te le demande, quand l'orchestrateur refuse ta demande (dix fiches attendent déjà un relecteur : reviens plus tard), ou quand il n'y a plus de lot libre.
 
 ## Relire une PR
 

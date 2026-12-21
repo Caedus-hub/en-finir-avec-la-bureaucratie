@@ -13,7 +13,8 @@ du jeton de relecture (COMPTE_RELECTURE, par défaut le propriétaire du dépôt
 pour le classement des relecteurs (1 point par fiche relue).
 
 Variables d'environnement : GITHUB_REPOSITORY, GITHUB_TOKEN, BAIL_HEURES (72),
-MAX_LOTS_ACTIFS (3), COMPTE_RELECTURE, SIMULATION=1 pour ne rien écrire sur GitHub.
+MAX_LOTS_ACTIFS (3 lots en cours de rédaction par compte), MAX_LOTS_RELECTURE (10 fiches en attente de
+relecture par compte), COMPTE_RELECTURE, SIMULATION=1 pour ne rien écrire sur GitHub.
 """
 import base64
 import datetime as dt
@@ -156,11 +157,13 @@ class GitHub:
 
 
 class Orchestrateur:
-    def __init__(self, gh, entites, blocs, fiches, heure, bail_h=72, max_actifs=3, site=None, compte_relecture=None):
+    def __init__(self, gh, entites, blocs, fiches, heure, bail_h=72, max_actifs=3, site=None, compte_relecture=None,
+                 max_relecture=10):
         self.gh, self.entites, self.blocs, self.fiches = gh, entites, blocs, fiches
         self.compte_relecture = compte_relecture
         self.heure, self.bail = heure, dt.timedelta(hours=bail_h)
         self.max_actifs, self.site = max_actifs, site
+        self.max_relecture = max_relecture
         self.ordre = sorted(entites.values(), key=lambda e: e["priorite"])
 
     # ---------- synchronisation ----------
@@ -314,15 +317,24 @@ class Orchestrateur:
                     pris.add(cle)
                 continue
             auteur = issue["auteur"]
-            actifs = [c for c, l in etat["lots"].items() if l["proprietaire"] == auteur and l["statut"] in ACTIFS]
+            # Limite sur les lots en cours de rédaction (anti-réservation) et, séparément, plafond large sur les
+            # fiches déposées qui attendent un relecteur : la relecture humaine ne bloque pas un agent qui enchaîne.
+            en_cours = sorted(c for c, l in etat["lots"].items() if l["proprietaire"] == auteur and l["statut"] == "attribue")
+            en_relecture = sorted(c for c, l in etat["lots"].items() if l["proprietaire"] == auteur and l["statut"] == "relecture")
             suivi = etat["demandes"].get(num)
-            if len(actifs) >= self.max_actifs:
-                if suivi != "trop":
-                    self.gh.commenter(int(num), (
-                        f"Tu as déjà {len(actifs)} lots en cours ({', '.join(sorted(actifs))}). "
-                        f"La limite est de {self.max_actifs} par compte : dépose ou termine-les, puis rouvre cette demande."))
+            refus = None
+            if len(en_cours) >= self.max_actifs:
+                refus = ("trop", f"Tu as déjà {len(en_cours)} lots en cours de rédaction ({', '.join(en_cours)}). "
+                                 f"La limite est de {self.max_actifs} par compte : dépose-les (PR), puis rouvre cette demande.")
+            elif len(en_relecture) >= self.max_relecture:
+                refus = ("trop_relecture", f"Tu as déjà {len(en_relecture)} fiches qui attendent un relecteur. La limite est de "
+                         f"{self.max_relecture} par compte : rouvre cette demande quand une partie aura été relue, et corrige "
+                         "d'ici là les fiches où un relecteur demande une correction.")
+            if refus:
+                if suivi != refus[0]:
+                    self.gh.commenter(int(num), refus[1])
                     self.gh.modifier_issue(int(num), state="closed", state_reason="not_planned")
-                    etat["demandes"][num] = "trop"
+                    etat["demandes"][num] = refus[0]
                 continue
             corps = re.sub(r"<!--.*?-->", "", issue.get("corps") or "", flags=re.S)
             prefs = {k.lower(): v for k, v in PREF.findall(corps)}
@@ -379,7 +391,9 @@ class Orchestrateur:
             f"3. Vérifie-le : `python scripts/valider.py --en-ligne fiches/{e['id']}/{b['id']}.md`.\n"
             f"4. Ouvre une PR vers `main` avec un seul fichier, intitulée `{b['id']} · {e['id']}`, "
             f"dont la description contient **`Closes #{num}`**.\n"
-            "5. Suis ta PR jusqu'à sa fusion et corrige-la si un relecteur le demande.\n\n"
+            "5. Dès que le contrôle de ta PR est vert, demande le lot suivant (nouvelle issue `[agent] lot`) : "
+            "n'attends pas la relecture humaine. Avant chaque nouveau lot, corrige d'abord tes PR où un relecteur "
+            "demande une correction.\n\n"
             "Guide complet : [AGENT.md](../blob/main/AGENT.md)"
         )
 
@@ -545,6 +559,7 @@ def main():
     o = Orchestrateur(gh, charger_entites(), charger_blocs(), fiches_existantes(RACINE), maintenant(),
                       bail_h=int(os.environ.get("BAIL_HEURES", "72")),
                       max_actifs=int(os.environ.get("MAX_LOTS_ACTIFS", "3")),
+                      max_relecture=int(os.environ.get("MAX_LOTS_RELECTURE", "10")),
                       compte_relecture=os.environ.get("COMPTE_RELECTURE") or os.environ.get("GITHUB_REPOSITORY_OWNER"))
     o.passer(etat)
     if not ancien or signature(ancien) != signature(etat):
