@@ -61,6 +61,41 @@ function ilYa(iso) {
   return "il y a " + Math.round(h / 24) + " j";
 }
 function hote(url) { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; } }
+const heure = iso => new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+// ---------- sources : la page lisible d'abord, l'adresse d'API en second (pour les agents) ----------
+const NOMS_SITES = {
+  "annuaire-entreprises.data.gouv.fr": "Annuaire des entreprises (Sirene)",
+  "lannuaire.service-public.gouv.fr": "Annuaire de l'administration",
+  "legifrance.gouv.fr": "Légifrance",
+  "data.economie.gouv.fr": "data.economie.gouv.fr",
+};
+const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/;
+function estMachine(url) {
+  return /^https?:\/\/(recherche-entreprises\.api\.gouv\.fr|api-lannuaire\.service-public\.fr|echanges\.dila\.gouv\.fr)\//i.test(url)
+    || /^https?:\/\/(api\.[^/?#]*|[^/?#]*\.api\.[^/?#]*)([/?#]|$)|^https?:\/\/[^/?#]+\/([^?#]*\/)?api\/|\.(json|xml|zip|gz)([?#]|$)/i.test(url);
+}
+// Page lisible équivalente à une adresse d'API, pour les fiches déposées avant la règle des deux liens.
+function equivalentLisible(url, ent, toutes) {
+  try {
+    const u = new URL(url);
+    if (u.hostname === "recherche-entreprises.api.gouv.fr") {
+      const q = (u.searchParams.get("q") || "").replace(/\s/g, "");
+      const siren = /^\d{9}$/.test(q) ? q : (/^\d{9}$/.test(ent.siren || "") ? ent.siren : "");
+      return siren ? "https://annuaire-entreprises.data.gouv.fr/entreprise/" + siren : null;
+    }
+    if (u.hostname === "api-lannuaire.service-public.fr") {
+      const id = (decodeURIComponent(url).match(UUID) || [])[0];
+      if (!id) return null;
+      return toutes.find(x => x.includes("lannuaire.service-public.gouv.fr") && x.includes(id))
+        || "https://lannuaire.service-public.gouv.fr/gouvernement/" + id;
+    }
+    if (u.hostname === "echanges.dila.gouv.fr")
+      return /legifrance\.gouv\.fr/.test(ent.texte_fondateur_url || "") ? ent.texte_fondateur_url : null;
+  } catch { /* adresse illisible */ }
+  return null;
+}
+function nomSite(url) { const h = hote(url); return NOMS_SITES[h] || h; }
 
 async function api(action, { methode = "GET", params = {}, corps } = {}) {
   const q = new URLSearchParams({ action, ...params });
@@ -107,13 +142,21 @@ function lireEntete(texte) {
 
 function sourcesParChamp(ent) {
   const parChamp = {}, libres = [];
+  const toutes = (Array.isArray(ent.sources) ? ent.sources : []).map(s => (s.match(LIGNE_SOURCE) || [])[2] || s);
+  const ajouter = (c, u) => { const l = (parChamp[c] ||= []); if (!l.includes(u)) l.push(u); };
   for (const s of Array.isArray(ent.sources) ? ent.sources : []) {
     const m = s.match(LIGNE_SOURCE);
-    if (m) for (const c of m[1].split(",")) (parChamp[c.trim()] ||= []).push(m[2]);
+    if (m) for (const c of m[1].split(",")) ajouter(c.trim(), m[2]);
     else if (/^https?:\/\//.test(s)) libres.push(s);
   }
-  if (ent.texte_fondateur_url && /^https?:\/\//.test(ent.texte_fondateur_url))
-    (parChamp.texte_fondateur ||= []).push(ent.texte_fondateur_url);
+  if (ent.texte_fondateur_url && /^https?:\/\//.test(ent.texte_fondateur_url)) ajouter("texte_fondateur", ent.texte_fondateur_url);
+  // Un champ qui n'a qu'une adresse d'API reçoit sa page lisible équivalente (fiches anciennes).
+  for (const [c, l] of Object.entries(parChamp)) {
+    if (l.some(u => !estMachine(u))) continue;
+    for (const u of [...l]) { const e = equivalentLisible(u, ent, toutes); if (e) ajouter(c, e); }
+  }
+  // La page lisible d'abord, l'adresse d'API ensuite.
+  for (const l of Object.values(parChamp)) l.sort((a, b) => estMachine(a) - estMachine(b));
   if (parChamp.perimetre) parChamp.perimetre_motif ||= parChamp.perimetre;
   return { parChamp, libres };
 }
@@ -190,6 +233,7 @@ function nomEntite(titre) {
 }
 
 async function afficherListe() {
+  liberer();
   vue("liste");
   history.replaceState(null, "", location.pathname);
   $("liste-status").hidden = false;
@@ -201,7 +245,9 @@ async function afficherListe() {
   $("liste-status").textContent = d.prs.length ? "" : "Aucune fiche n'attend de relecture pour le moment. Reviens un peu plus tard !";
   $("liste-status").hidden = !!d.prs.length;
   for (const g of GROUPES) {
-    const prs = d.prs.filter(p => g.situations.includes(p.situation));
+    // Les fiches qu'un autre relecteur a ouvertes passent en fin de liste.
+    const prs = d.prs.filter(p => g.situations.includes(p.situation))
+      .sort((a, b) => (a.verrou && !a.verrou.a_moi) - (b.verrou && !b.verrou.a_moi));
     if (!prs.length) continue;
     const sec = el("section", undefined, "groupe");
     sec.append(el("h2", g.titre + " (" + prs.length + ")"), el("p", g.aide));
@@ -212,9 +258,13 @@ async function afficherListe() {
       const n = nomEntite(p.titre);
       const titre = el("div", n.titre, "carte-titre");
       if (p.situation === "corrigee") titre.append(el("span", "corrigée", "badge b-corrigee"));
+      const pris = p.verrou && !p.verrou.a_moi;
+      if (pris) titre.append(el("span", "en cours de relecture par " + p.verrou.relecteur, "badge b-verrou"));
+      if (p.verrou?.a_moi) titre.append(el("span", "tu la relis", "badge b-corrigee"));
       t.append(titre, el("div", [n.sous, "proposée par @" + p.auteur, ilYa(p.cree),
         p.dernier_relecteur ? "dernière relecture : " + p.dernier_relecteur : ""].filter(Boolean).join(" · "), "carte-sous"));
-      const b = el("button", g.id === "a_relire" ? "Relire" : "Voir", "button " + (g.id === "a_relire" ? "primary" : "secondary"));
+      const relire = g.id === "a_relire" && !pris;
+      const b = el("button", relire ? "Relire" : "Voir", "button " + (relire ? "primary" : "secondary"));
       b.type = "button";
       b.addEventListener("click", () => afficherFiche(p.pr));
       li.append(t, b);
@@ -241,7 +291,10 @@ function ligneChamp(cle, titre, aide, remplirValeur, sources, exigerSource) {
   remplirValeur(v);
   if (sources.length) {
     const s = el("div", undefined, "l-sources");
-    sources.forEach((u, i) => { const a = lienExterne(u, "Source" + (sources.length > 1 ? " " + (i + 1) : "") + " : " + hote(u)); a.append(icone("external")); s.append(a); });
+    const lisibles = sources.filter(u => !estMachine(u)), machines = sources.filter(estMachine);
+    lisibles.forEach((u, i) => { const a = lienExterne(u, "Source" + (lisibles.length > 1 ? " " + (i + 1) : "") + " : " + nomSite(u)); a.append(icone("external")); s.append(a); });
+    if (!lisibles.length) s.append(el("span", "Pas de page lisible pour cette information : demande-la à l'agent.", "sans-source"));
+    machines.forEach(u => { const a = lienExterne(u, "données brutes pour les agents (" + hote(u) + ")"); a.className = "source-machine"; s.append(a); });
     v.append(s);
   } else if (exigerSource) {
     v.append(el("div", "Aucune source pour cette information.", "sans-source"));
@@ -331,7 +384,33 @@ function majVerdict() {
   $("verdict-aide").textContent = aide;
 }
 
+// ---------- verrou : une fiche n'est relue que par une personne à la fois ----------
+let garde = null, prVerrou = null;
+function liberer() {
+  clearInterval(garde); garde = null;
+  if (!prVerrou || !code) return;
+  const n = prVerrou; prVerrou = null;
+  fetch(API + "?action=liberer&pr=" + n, { method: "POST", keepalive: true, headers: { "X-Code-Relecteur": code } }).catch(() => {});
+}
+function surveiller(numero) {
+  prVerrou = numero;
+  garde = setInterval(async () => {
+    try {
+      const r = await api("garder", { methode: "POST", params: { pr: numero } });
+      if (!r.verrou?.a_moi) perdreVerrou(r.verrou);
+    } catch { /* réseau : on réessaiera */ }
+  }, 4 * 60 * 1000);
+}
+function perdreVerrou(v) {
+  clearInterval(garde); garde = null; prVerrou = null;
+  $("verdict").hidden = true;
+  $("fiche-alertes").prepend(alerte("ko", v
+    ? v.relecteur + " a repris cette fiche : ta relecture ne peut plus être envoyée. Choisis une autre fiche."
+    : "Ta réservation de cette fiche a expiré (plus de 2 h). Recharge la page pour la reprendre si personne d'autre ne l'a ouverte."));
+}
+
 async function afficherFiche(numero) {
+  liberer();
   vue("fiche");
   history.replaceState(null, "", "#pr-" + numero);
   verdicts = {};
@@ -353,6 +432,10 @@ async function afficherFiche(numero) {
   meta.append(lienExterne(d.url, "PR n° " + d.pr + " sur GitHub"));
 
   const alertes = $("fiche-alertes");
+  const pris = d.verrou && !d.verrou.a_moi;
+  if (pris) alertes.append(alerte("ko", d.verrou.relecteur + " relit cette fiche en ce moment (réservée jusqu'à " + heure(d.verrou.jusqu)
+    + " au moins). Pour ne pas faire le travail en double, choisis une autre fiche : tu peux lire celle-ci, pas la juger."));
+  else if (d.verrou?.a_moi) alertes.append(alerte("info", "Cette fiche t'est réservée tant que cette page reste ouverte : les autres relecteurs la voient « en cours de relecture »."));
   if (d.etat !== "open") alertes.append(alerte("info", d.etat === "fusionnee" ? "Cette fiche est déjà publiée." : "Cette PR est fermée."));
   const ctl = d.controle;
   if (ctl.etat === "succes") alertes.append(alerte("ok", "Contrôle automatique réussi : le format, le SIREN et la présence des sources sont bons. À toi de vérifier le contenu."));
@@ -389,7 +472,8 @@ async function afficherFiche(numero) {
     det.append(el("summary", "Message de l'agent"), el("div", d.description, "description"));
     corps.append(det);
   }
-  if (d.etat === "open" && d.fichiers.length) { $("verdict").hidden = false; majVerdict(); }
+  if (d.etat === "open" && d.fichiers.length && !pris) { $("verdict").hidden = false; majVerdict(); }
+  if (d.verrou?.a_moi) surveiller(d.pr);
 }
 
 async function envoyer(verdict) {
@@ -399,6 +483,7 @@ async function envoyer(verdict) {
   $("verdict-aide").textContent = "Envoi…";
   try {
     const r = await api("relire", { methode: "POST", corps: { pr: d.pr, sha: d.sha, verdict, champs, remarque: $("remarque").value.trim() } });
+    clearInterval(garde); garde = null; prVerrou = null;   // la fonction a déjà rendu la fiche
     $("verdict").hidden = true;
     const res = $("resultat");
     res.replaceChildren(alerte(r.fusion || verdict === "corriger" ? "ok" : "", r.message));
@@ -432,7 +517,8 @@ function brancher() {
     try { await connecter($("code").value); await afficherListe(); }
     catch (e) { if (e.message !== "401") { $("login-error").textContent = e.message; $("login-error").hidden = false; } }
   });
-  $("logout").addEventListener("click", () => deconnecter());
+  $("logout").addEventListener("click", () => { liberer(); deconnecter(); });
+  window.addEventListener("pagehide", liberer);
   $("back").addEventListener("click", afficherListe);
   $("remarque").addEventListener("input", () => courante && majVerdict());
   $("b-valider").addEventListener("click", () => envoyer("valider"));

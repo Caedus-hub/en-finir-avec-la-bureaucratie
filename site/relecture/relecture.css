@@ -35,6 +35,8 @@
 .carte-sous{color:var(--muted);font-size:.86rem}
 .badge{display:inline-block;padding:.08rem .5rem;border-radius:99px;font-size:.74rem;font-weight:650;vertical-align:.1em;margin-left:.35rem}
 .b-corrigee{background:#e3e9f8;color:var(--blue)}
+.b-verrou{background:#f6e7c8;color:#7a4b00}
+.source-machine{flex-basis:100%;font-size:.76rem!important;font-weight:400!important;color:#716f65!important;border-bottom-color:transparent!important}
 .b-attente{background:#f4ead2;color:#7a5a0f}
 .b-validee{background:#dff0e5;color:#1f6b3d}
 .b-echec{background:#f7dedc;color:var(--red)}

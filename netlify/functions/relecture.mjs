@@ -5,6 +5,12 @@
 //   GET  ?action=liste            → PR ouvertes et où en est leur relecture
 //   GET  ?action=fiche&pr=N       → contenu de la fiche proposée, contrôle automatique, relectures passées
 //   POST ?action=relire           → publie la relecture sur la PR ; si la fiche est validée, la fusionne
+//   POST ?action=garder&pr=N      → prolonge le verrou du relecteur sur la fiche (la page l'appelle toutes les 4 min)
+//   POST ?action=liberer&pr=N     → rend la fiche aux autres relecteurs
+//
+// Verrou : ouvrir une fiche la réserve au relecteur pendant 20 min, prolongées tant que sa page reste ouverte
+// (2 h au plus). Pendant ce temps, les autres la voient « en cours de relecture » et ne peuvent pas la juger.
+// Le verrou est un commentaire marqué sur la PR, supprimé à la fin de la relecture.
 //
 // Le code personnel du relecteur arrive dans l'en-tête « X-Code-Relecteur ».
 // Variables d'environnement (réglages Netlify) :
@@ -19,6 +25,9 @@ const MARQUE = "<!-- relecture-bureaucratie ";
 const CHEMIN_FICHE = /^fiches\/[A-Z0-9][A-Z0-9-]*\/[a-z][a-z-]*\.md$/;
 const VALIDATION = ".github/workflows/valider.yml";
 const MAX_FICHIERS = 3;
+const VERROU = "<!-- verrou-relecture ";
+const DUREE_VERROU = 20 * 60 * 1000;
+const VERROU_MAX = 2 * 3600 * 1000;
 
 export const config = { path: "/api/relecture" };
 
@@ -127,6 +136,75 @@ function lireMarque(commentaire, login) {
   } catch { return null; }
 }
 
+// ---------- verrou de relecture ----------
+function lireVerrou(commentaire, login) {
+  const corps = commentaire.body || "";
+  if (!corps.startsWith(VERROU) || commentaire.user?.login !== login) return null;
+  try {
+    const d = JSON.parse(corps.slice(VERROU.length, corps.indexOf(" -->")));
+    if (!d.relecteur || !d.jusqu) return null;
+    return { id: commentaire.id, relecteur: d.relecteur, debut: d.debut || commentaire.created_at, jusqu: d.jusqu };
+  } catch { return null; }
+}
+
+// Le plus ancien verrou encore valable l'emporte (deux relecteurs qui ouvrent la fiche à la même seconde).
+function verrouActif(verrous, maintenant = Date.now()) {
+  return verrous.filter(v => Date.parse(v.jusqu) > maintenant).sort((a, b) => a.id - b.id)[0] || null;
+}
+
+const heureParis = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
+
+function texteVerrou(nom, debut, jusqu) {
+  return VERROU + JSON.stringify({ v: 1, relecteur: nom, debut, jusqu }) + " -->\n"
+    + `🔒 **${cellule(nom)}** relit cette fiche (réservée jusqu'à ${heureParis.format(new Date(jusqu))}, heure de Paris, `
+    + "prolongée tant que sa page est ouverte). Ce message disparaît à la fin de la relecture.";
+}
+
+async function verrousDe(depot, numero, login, commentaires) {
+  const liste = commentaires || await pages(`/repos/${depot}/issues/${numero}/comments`, 5);
+  return liste.map(c => lireVerrou(c, login)).filter(Boolean);
+}
+
+async function supprimer(depot, ids) {
+  for (const id of ids) await gh(`/repos/${depot}/issues/comments/${id}`, { methode: "DELETE", ok404: true }).catch(() => {});
+}
+
+function vueVerrou(v, nom) {
+  return v ? { relecteur: v.relecteur, jusqu: v.jusqu, a_moi: v.relecteur === nom } : null;
+}
+
+// Ouvre (creer = true) ou prolonge le verrou du relecteur. Renvoie le verrou en vigueur, à lui ou à un autre.
+async function prendreVerrou(depot, nom, numero, { creer, commentaires } = {}) {
+  const login = await compte();
+  const maintenant = Date.now();
+  const verrous = await verrousDe(depot, numero, login, commentaires);
+  await supprimer(depot, verrous.filter(v => Date.parse(v.jusqu) <= maintenant).map(v => v.id));
+  const actif = verrouActif(verrous, maintenant);
+  if (actif && actif.relecteur !== nom) return vueVerrou(actif, nom);
+  const jusqu = new Date(maintenant + DUREE_VERROU).toISOString();
+  if (actif) {
+    if (maintenant - Date.parse(actif.debut) > VERROU_MAX) return vueVerrou(actif, nom);
+    await gh(`/repos/${depot}/issues/comments/${actif.id}`, { methode: "PATCH", corps: { body: texteVerrou(nom, actif.debut, jusqu) } });
+    return vueVerrou({ ...actif, jusqu }, nom);
+  }
+  if (!creer) return null;
+  const debut = new Date(maintenant).toISOString();
+  const cree = await gh(`/repos/${depot}/issues/${numero}/comments`, { methode: "POST", corps: { body: texteVerrou(nom, debut, jusqu) } });
+  const gagnant = verrouActif(await verrousDe(depot, numero, login));
+  if (gagnant && gagnant.id !== cree.id) {
+    await supprimer(depot, [cree.id]);
+    return vueVerrou(gagnant, nom);
+  }
+  return { relecteur: nom, jusqu, a_moi: true };
+}
+
+async function libererVerrou(depot, nom, numero) {
+  const login = await compte();
+  const verrous = await verrousDe(depot, numero, login);
+  await supprimer(depot, verrous.filter(v => v.relecteur === nom || Date.parse(v.jusqu) <= Date.now()).map(v => v.id));
+  return { ok: true };
+}
+
 function situation(pr, relectures) {
   const der = relectures[relectures.length - 1];
   if (!der) return "a_relire";
@@ -135,10 +213,10 @@ function situation(pr, relectures) {
 }
 
 // ---------- actions ----------
-async function liste(depot) {
+async function liste(depot, nom) {
   const prs = (await pages(`/repos/${depot}/pulls?state=open&sort=created&direction=asc`, 5)).filter(p => !p.draft);
   const login = await compte();
-  const parPr = new Map();
+  const parPr = new Map(), verrousParPr = new Map();
   if (prs.length) {
     const depuis = prs.map(p => p.created_at).sort()[0];
     const commentaires = await pages(`/repos/${depot}/issues/comments?since=${depuis}&sort=created&direction=asc`, 30);
@@ -146,6 +224,8 @@ async function liste(depot) {
       const m = lireMarque(c, login);
       const n = Number((c.issue_url || "").split("/").pop());
       if (m && n) (parPr.get(n) || parPr.set(n, []).get(n)).push(m);
+      const v = lireVerrou(c, login);
+      if (v && n) (verrousParPr.get(n) || verrousParPr.set(n, []).get(n)).push(v);
     }
   }
   return prs.map(p => {
@@ -154,6 +234,7 @@ async function liste(depot) {
       pr: p.number, titre: p.title, auteur: p.user?.login, cree: p.created_at, maj: p.updated_at,
       sha: p.head.sha, situation: situation(p, rel), relectures: rel.length,
       dernier_relecteur: rel.length ? rel[rel.length - 1].relecteur : null,
+      verrou: vueVerrou(verrouActif(verrousParPr.get(p.number) || []), nom),
     };
   });
 }
@@ -175,7 +256,7 @@ function fichiersAcceptables(fichiers) {
     fichiers.every(f => CHEMIN_FICHE.test(f.filename) && f.status !== "removed" && f.status !== "renamed");
 }
 
-async function fiche(depot, numero) {
+async function fiche(depot, numero, nom) {
   const pr = await gh(`/repos/${depot}/pulls/${numero}`);
   const fichiers = await gh(`/repos/${depot}/pulls/${numero}/files?per_page=100`);
   const login = await compte();
@@ -195,6 +276,7 @@ async function fiche(depot, numero) {
     fusion_auto_possible: fichiersAcceptables(fichiers),
     controle: await etatControle(depot, pr.head.sha),
     relectures, situation: situation(pr, relectures),
+    verrou: pr.state === "open" ? await prendreVerrou(depot, nom, numero, { creer: true, commentaires }) : null,
   };
 }
 
@@ -250,6 +332,9 @@ async function relire(depot, nom, demande) {
   if (pr.state !== "open") throw new Erreur(409, pr.merged ? "Cette fiche a déjà été fusionnée." : "Cette PR est fermée.");
   if (pr.head.sha !== d.sha)
     throw new Erreur(409, "La fiche a été modifiée pendant ta relecture : recharge-la pour relire la nouvelle version.");
+  const autre = verrouActif(await verrousDe(depot, d.pr, await compte()));
+  if (autre && autre.relecteur !== nom)
+    throw new Erreur(409, `${autre.relecteur} relit cette fiche en ce moment : choisis-en une autre.`);
   const fichiers = await gh(`/repos/${depot}/pulls/${d.pr}/files?per_page=100`);
   if (d.verdict === "valider") {
     if (!fichiersAcceptables(fichiers))
@@ -264,6 +349,7 @@ async function relire(depot, nom, demande) {
     if (pr.mergeable === false) throw new Erreur(409, "La PR est en conflit avec la branche principale : demande une correction.");
   }
   await gh(`/repos/${depot}/issues/${d.pr}/comments`, { methode: "POST", corps: { body: texteRelecture(nom, d, d.sha) } });
+  await libererVerrou(depot, nom, d.pr).catch(() => {});
   if (d.verdict !== "valider") return { ok: true, fusion: false, message: "Corrections demandées : l'agent va les reprendre." };
   try {
     await gh(`/repos/${depot}/pulls/${d.pr}/merge`, {
@@ -283,11 +369,13 @@ export default async function relecture(req) {
     const depot = env("DEPOT") || DEPOT_DEFAUT;
     const nom = await identifier(req);
     if (req.method === "GET" && action === "moi") return reponse(200, { nom });
-    if (req.method === "GET" && action === "liste") return reponse(200, { nom, prs: await liste(depot) });
-    if (req.method === "GET" && action === "fiche") {
+    if (req.method === "GET" && action === "liste") return reponse(200, { nom, prs: await liste(depot, nom) });
+    if (["fiche", "garder", "liberer"].includes(action)) {
       const n = Number(url.searchParams.get("pr"));
       if (!Number.isInteger(n) || n <= 0) throw new Erreur(400, "Numéro de PR manquant.");
-      return reponse(200, await fiche(depot, n));
+      if (req.method === "GET" && action === "fiche") return reponse(200, await fiche(depot, n, nom));
+      if (req.method === "POST" && action === "garder") return reponse(200, { verrou: await prendreVerrou(depot, nom, n, { creer: false }) });
+      if (req.method === "POST" && action === "liberer") return reponse(200, await libererVerrou(depot, nom, n));
     }
     if (req.method === "POST" && action === "relire") {
       let corps;
