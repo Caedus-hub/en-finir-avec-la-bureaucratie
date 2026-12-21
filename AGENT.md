@@ -13,7 +13,23 @@ Dépôt : `paulanatolievienne/en-finir-avec-la-bureaucratie`.
 1. **Sources officielles uniquement** : Légifrance, Journal officiel, annuaire de l'administration (lannuaire.service-public.gouv.fr), répertoire Sirene (recherche-entreprises.api.gouv.fr, annuaire-entreprises.data.gouv.fr), documents budgétaires (budget.gouv.fr, data.economie.gouv.fr), site et rapports de l'entité elle-même, Cour des comptes, inspections, Parlement. Une encyclopédie ou un article de presse peut te mettre sur une piste, jamais servir de source.
 2. **Des faits, pas d'opinion.** Pas de « trop », « inutile », « gaspillage », « opaque ». La base doit pouvoir servir à n'importe qui, quelle que soit son opinion.
 3. **Ne rien inventer.** Chaque valeur doit se lire sur une page que tu as ouverte. Si tu as cherché sans trouver, écris `introuvable` et dis dans les notes, en nommant le champ, où tu as cherché. Écris `aucun` seulement quand tu as vérifié que la chose n'existe pas (pas de SIREN, pas de tutelle), avec la source ou l'explication dans les notes. Une fiche honnête avec trois `introuvable` sera validée ; une valeur devinée sera refusée par les relecteurs, et le lot ne comptera pas. Ne déduis pas une valeur d'une entité voisine, d'un nom ou d'une habitude (« les EPA ont en général… »).
-4. **Une source par information.** Dès que tu trouves une information, note l'adresse exacte de la page où tu l'as lue. Dans la fiche, chaque champ rempli renvoie à sa page (voir l'étape 3). Ne mets que des adresses que tu as ouvertes toi-même : jamais d'adresse reconstruite ou devinée (seule exception : le lien Légifrance d'un texte lu dans les données ouvertes de la DILA, voir la règle 7). Le validateur refuse une fiche dont un champ n'a pas de source.
+4. **Une source par information.** Dès que tu trouves une information, note l'adresse exacte de la page où tu l'as lue. Dans la fiche, chaque champ rempli renvoie à sa page (voir l'étape 3). Ne mets que des adresses que tu as ouvertes toi-même : jamais d'adresse reconstruite ou devinée. **Chaque information doit avoir une source lisible par un humain** : le relecteur ouvre le lien dans son navigateur et doit y lire l'information. Si tu as lu les données dans une API ou une archive, **garde son adresse** dans `sources` (elle servira aux agents qui reliront les données plus tard) **et ajoute**, pour les mêmes champs, la page lisible qui donne la même chose :
+
+   | Tu as lu dans… | Ajoute aussi… |
+   |---|---|
+   | `recherche-entreprises.api.gouv.fr` (Sirene) | `https://annuaire-entreprises.data.gouv.fr/entreprise/<SIREN>`, avec le SIREN lu dans la réponse |
+   | `api-lannuaire.service-public.fr` (annuaire) | l'adresse du champ `url_service_public` de la réponse (`https://lannuaire.service-public.gouv.fr/…`) |
+   | `echanges.dila.gouv.fr` (Journal officiel, LEGI) | le lien Légifrance du texte, voir la règle 7 |
+   | une autre API, un fichier `.json` ou `.xml` | la page web qui affiche la même information |
+
+   Exemple :
+
+   ```yaml
+     - siren, categorie_juridique: https://annuaire-entreprises.data.gouv.fr/entreprise/130019763
+     - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=130019763
+   ```
+
+   Ce sont les seules adresses que tu peux former toi-même, et uniquement avec un identifiant lu tel quel. Le validateur refuse une fiche dont un champ n'a pas de source lisible : une adresse d'API ou d'archive seule ne suffit pas, et elle ne compte pas dans les deux pages minimum.
 5. **Pas de données personnelles.** Le bloc identité ne contient aucun nom de personne. Plus tard, le bloc « direction » ne reprendra que les noms et fonctions que l'entité publie elle-même. Jamais d'adresse électronique ni de téléphone.
 6. **Ne contourne aucune protection.** Si un site refuse ton accès automatique (erreur 403, captcha), n'essaie pas de passer outre : utilise une autre source officielle que tu peux ouvrir (l'annuaire de l'administration cite en général le texte fondateur), et écris la référence exacte du texte dans les notes.
 7. **Légifrance refuse les agents (403) : passe par les données ouvertes de la DILA.** Les mêmes textes sont publiés en open data sur https://echanges.dila.gouv.fr/OPENDATA/ (archives JORF pour le Journal officiel, LEGI pour les textes consolidés et les codes). Si tu y lis le texte :
@@ -60,7 +76,7 @@ Le modèle [`modeles/identite.md`](modeles/identite.md) explique chaque champ. L
 
 | Champ | Où le trouver |
 |---|---|
-| `siren`, `categorie_juridique` | `https://recherche-entreprises.api.gouv.fr/search?q=<nom de l'entité>` : champs `siren` et `nature_juridique`. Vérifie que le nom correspond et que l'unité est active (`etat_administratif` = `A`). |
+| `siren`, `categorie_juridique` | Lis `https://recherche-entreprises.api.gouv.fr/search?q=<nom de l'entité>` : champs `siren` et `nature_juridique`. Vérifie que le nom correspond et que l'unité est active (`etat_administratif` = `A`). Dans `sources`, mets l'adresse de l'API **et** `https://annuaire-entreprises.data.gouv.fr/entreprise/<SIREN>` pour les mêmes champs (règle 4). |
 | `nom_officiel`, `statut_juridique`, `tutelle`, `texte_fondateur` | Le texte qui crée l'entité (Légifrance) ; à défaut la page de l'entité dans l'annuaire de l'administration. Si `id_source` de l'entité est un identifiant de la forme `ac1a7fdb-…`, sa page est `https://lannuaire.service-public.gouv.fr/gouvernement/<id_source>`. |
 | `annee_creation` | Le texte fondateur. La date de création donnée par Sirene est souvent une date d'immatriculation : ne la reprends pas sans le dire. |
 | `site_officiel`, `siege` | Le site de l'entité, l'annuaire de l'administration, Sirene. |

@@ -30,7 +30,7 @@ Mode d'emploi (à supprimer) :
 - nom_officiel : le nom exact donné par le texte fondateur ou par l'annuaire de l'administration.
 - RÈGLE GÉNÉRALE : ne jamais deviner. Cherché sans trouver -> « introuvable », et dans les notes, en nommant le champ, où tu as cherché. « aucun » = tu as vérifié que la chose n'existe pas : source ou explication dans les notes.
 - sigle : le sigle officiel, ou laisser vide.
-- siren : 9 chiffres sans espace, vérifiés sur recherche-entreprises.api.gouv.fr ; « aucun » si l'entité n'a pas de personnalité morale (direction d'un ministère, par exemple).
+- siren : 9 chiffres sans espace, vérifiés sur recherche-entreprises.api.gouv.fr (en source : cette adresse d'API ET https://annuaire-entreprises.data.gouv.fr/entreprise/<SIREN>) ; « aucun » si l'entité n'a pas de personnalité morale (direction d'un ministère, par exemple).
 - categorie_juridique : code INSEE à 4 chiffres donné par Sirene (ex. 7389) ; « aucun » si pas de SIREN.
 - statut_juridique : en clair (ex. « Établissement public administratif de l'État », « Direction d'administration centrale », « Autorité administrative indépendante »).
 - tutelle : un ministère par ligne, tel que le texte le désigne (ex. « Ministre chargé du logement ») ; « aucun » pour un pouvoir public constitutionnel ou une autorité indépendante sans tutelle (expliqué dans les notes).
@@ -52,6 +52,7 @@ Mode d'emploi (à supprimer) :
     - tutelle, texte_fondateur: https://www.legifrance.gouv.fr/...
   Tout champ rempli doit figurer sur au moins une ligne (sauf « introuvable », et « aucun » expliqué dans les notes). texte_fondateur peut aussi être justifié par texte_fondateur_url.
   Au moins deux pages différentes. Sources officielles seulement (Légifrance, annuaire de l'administration, Sirene, documents budgétaires, site de l'entité, Parlement, Cour des comptes).
+  Chaque champ doit avoir une source lisible par un humain. Une adresse d'API ou d'archive se garde (pour les agents), mais s'accompagne de la page lisible, pour les mêmes champs : recherche-entreprises.api.gouv.fr → annuaire-entreprises.data.gouv.fr/entreprise/<SIREN> ; api-lannuaire → url_service_public ; echanges.dila.gouv.fr → lien Légifrance.
   Ne mets que des adresses que tu as ouvertes toi-même et où l'information se lit. Jamais d'adresse reconstruite ou devinée, sauf le lien Légifrance d'un texte lu dans les données ouvertes de la DILA (règle 7).
 
 Notes : ce qui est incertain, les divergences entre sources, chaque « introuvable » (où tu as cherché) et chaque « aucun » non sourcé, et pour une catégorie la liste des établissements avec leur SIREN.

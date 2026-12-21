@@ -79,6 +79,30 @@ def verifier_siren_en_ligne(siren, entete, f, r):
         r.avert(f, f"Sirene indique que l'unité légale {siren} est cessée")
 
 
+# Adresses faites pour les machines (API, archives brutes). Elles restent utiles aux agents, qui pourront relire
+# les données plus tard, mais un relecteur humain n'y peut rien vérifier : chaque information qu'elles prouvent
+# doit AUSSI renvoyer à une page lisible (le remplacement indiqué).
+ADRESSES_MACHINE = (
+    (re.compile(r"^https?://recherche-entreprises\.api\.gouv\.fr/", re.I),
+     "la fiche lisible https://annuaire-entreprises.data.gouv.fr/entreprise/<SIREN>"),
+    (re.compile(r"^https?://api-lannuaire\.service-public\.fr/", re.I),
+     "la page de l'annuaire donnée par le champ « url_service_public » de l'API (https://lannuaire.service-public.gouv.fr/…)"),
+    (re.compile(r"^https?://echanges\.dila\.gouv\.fr/", re.I),
+     "le lien Légifrance du texte (AGENT.md, règle 7) ; « lu dans les données ouvertes de la DILA » va dans les notes"),
+    (re.compile(r"^https?://(api\.[^/?#]*|[^/?#]*\.api\.[^/?#]*)([/?#]|$)|^https?://[^/?#]+/([^?#]*/)?api/"
+                r"|\.(json|xml|zip|gz)([?#]|$)", re.I),
+     "la page web lisible qui donne la même information"),
+)
+
+
+def page_lisible_pour(url):
+    """None si l'adresse est lisible par un humain, sinon la page lisible à citer en plus."""
+    for motif, remplacement in ADRESSES_MACHINE:
+        if motif.search(url):
+            return remplacement
+    return None
+
+
 def verifier_lien_legifrance(url, f, r):
     if LEGIFRANCE.match(url) and not ID_LEGIFRANCE.search(url):
         r.erreur(f, f"lien Légifrance sans identifiant de texte ({url[:80]}) : utiliser la forme "
@@ -94,15 +118,28 @@ def verifier_sources_par_champ(entete, f, r, notes=""):
                         "(les champs que cette page prouve)")
         else:
             r.erreur(f, f"ligne de source illisible : « {brut[:80]} » (format : « - champ, champ: https://… »)")
-    couverts = set()
+    couverts, par_machine = set(), {}
     for _, u in lignes:
         verifier_lien_legifrance(u, f, r)
-    for champs, _ in lignes:
+    for champs, u in lignes:
         for c in sorted(champs - CHAMPS_A_SOURCER):
             r.erreur(f, f"source : « {c} » n'est pas un champ à justifier ({', '.join(sorted(CHAMPS_A_SOURCER))})")
-        couverts |= champs
-    if entete.get("texte_fondateur_url"):
+        remplacement = page_lisible_pour(u)
+        if remplacement:
+            for c in champs:
+                par_machine.setdefault(c, remplacement)
+        else:
+            couverts |= champs
+    tf_url = entete.get("texte_fondateur_url")
+    if isinstance(tf_url, str) and URL.match(tf_url) and not page_lisible_pour(tf_url):
         couverts.add("texte_fondateur")
+    for c in sorted(set(par_machine) - couverts):
+        v = entete.get(c)
+        if v in (None, "", [], "introuvable") or c not in CHAMPS_A_SOURCER:
+            continue
+        r.erreur(f, f"« {c} » n'a qu'une source d'API ou d'archive, illisible pour le relecteur : garde-la et ajoute "
+                    f"{par_machine[c]} (AGENT.md, règle 4)")
+        couverts.add(c)
     for cle in sorted(CHAMPS_A_SOURCER):
         v = entete.get(cle)
         if v == "introuvable":
@@ -118,8 +155,8 @@ def verifier_sources_par_champ(entete, f, r, notes=""):
             continue
         r.erreur(f, f"« {cle} » est rempli mais aucune source ne le justifie : "
                     f"ajouter « - {cle}: <adresse de la page où tu l'as lu> » dans « sources »")
-    if len({u for _, u in lignes}) < 2:
-        r.erreur(f, "« sources » : au moins deux pages différentes")
+    if len({u for _, u in lignes if not page_lisible_pour(u)}) < 2:
+        r.erreur(f, "« sources » : au moins deux pages différentes lisibles par un humain (les adresses d'API ne comptent pas)")
 
 
 def valider_fiche(chemin_rel, racine, entites, blocs, r, en_ligne=False):
@@ -161,6 +198,8 @@ def valider_fiche(chemin_rel, racine, entites, blocs, r, en_ligne=False):
         for s in sources:
             if not URL.match(s):
                 r.erreur(f, f"source qui n'est pas une adresse web : {s[:80]}")
+        if len([s for s in sources if URL.match(s) and not page_lisible_pour(s)]) < 2:
+            r.erreur(f, "« sources » : au moins deux pages lisibles par un humain (les adresses d'API ne comptent pas)")
     sans_commentaires = re.sub(r"<!--.*?-->", "", texte, flags=re.S)
     if COURRIEL.search(sans_commentaires):
         r.erreur(f, "adresse électronique trouvée : pas de coordonnées personnelles dans les fiches")
@@ -213,6 +252,9 @@ def valider_fiche(chemin_rel, racine, entites, blocs, r, en_ligne=False):
             r.erreur(f, "« texte_fondateur_url » : adresse web attendue")
         elif url:
             verifier_lien_legifrance(url, f, r)
+            if page_lisible_pour(url):
+                r.erreur(f, f"« texte_fondateur_url » doit être une page lisible ({url[:80]}) : "
+                            f"mets {page_lisible_pour(url)}")
         annee = entete.get("annee_creation", "")
         if annee and annee != "introuvable" and not (re.fullmatch(r"\d{4}", annee) and 1500 <= int(annee) <= 2027):
             r.erreur(f, "« annee_creation » : année sur 4 chiffres")
