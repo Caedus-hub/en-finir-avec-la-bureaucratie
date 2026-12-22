@@ -225,7 +225,7 @@ function rendreClassement() {
   const note = $("ranking-status");
   note.hidden = gens.length > 0;
   note.textContent = pub ? "Aucune contribution pour le moment : le classement s'ouvre avec la première fiche publiée." : "Le classement apparaîtra au lancement du projet.";
-  document.querySelector(".ranking-frame").hidden = !gens.length;
+  $("ranking-frame").hidden = !gens.length;
   const ligne = p => {
     const tr = el("tr");
     const place = el("td", p.rang || "—", "ranking-place");
