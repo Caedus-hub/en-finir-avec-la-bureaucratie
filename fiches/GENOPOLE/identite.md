@@ -31,5 +31,5 @@ sources:
 ## Notes
 
 - La convention fixe le début du GIP au 20 février 2002. Le PLF confirme le SIREN du groupement, distinct de celui de l’association homonyme.
-- Le champ tutelle indique le ministère qui représente l’État dans la convention et dont le ministre désigne le commissaire du Gouvernement (article 2 de l’arrêté). Le PLF rattache le GIP au ministère de l’enseignement supérieur, de la recherche et de l’espace.
+- Le champ tutelle indique le ministère qui représente l’État dans la convention et dont le ministre désigne le commissaire du Gouvernement (article 3 de l’arrêté). Le PLF rattache le GIP au ministère de l’enseignement supérieur, de la recherche et de l’espace.
 - L’avis Sirene du siège (p. 1) confirme le SIREN, la catégorie juridique et la commune. L’Annuaire des entreprises n’a pas affiché la fiche lors de la consultation automatisée.
