@@ -32,7 +32,11 @@ class FauxGitHub(GitHub):
         self.items[n] = it
 
     def issues_depuis(self, depuis):
-        return [it for it in self.items.values() if not depuis or it["updated_at"] >= depuis]
+        return [it for it in self.items.values()
+                if not it.get("disparu") and (not depuis or it["updated_at"] >= depuis)]
+
+    def numeros_ouverts(self):
+        return {n for n, it in self.items.items() if it["state"] == "open" and not it.get("disparu")}
 
     def commentaires_depuis(self, depuis):
         return [c for c in self.coms if not depuis or c["created_at"] >= depuis]
@@ -128,7 +132,8 @@ class FauxGitHubAgents(FauxGitHub):
         return [c for c in self.coms if not depuis or c.get("updated_at", c["created_at"]) >= depuis]
 
     def pr(self, numero):
-        return self.prs.get(int(numero))
+        it = self.items.get(int(numero), {})
+        return None if it.get("disparu") else self.prs.get(int(numero))
 
     def controle(self, sha):
         return "succes"
@@ -153,6 +158,46 @@ class FauxGitHubAgents(FauxGitHub):
         self.items[n].update(state="closed", closed_at=quand, updated_at=quand)
         self.items[n]["pull_request"]["merged_at"] = quand
         self.prs[n]["state"] = "closed"
+
+
+def test_compte_disparu(entites, blocs):
+    """Compte GitHub suspendu : ses issues et PR renvoient 404 et disparaissent des listes (panne du 22/12)."""
+    gh = FauxGitHubAgents()
+    etat = etat_vide("test/depot")
+    t = dt.datetime(2026, 12, 22, 8, 0, tzinfo=dt.timezone.utc)
+
+    def passage(minutes):
+        Orchestrateur(gh, entites, blocs, set(), t + dt.timedelta(minutes=minutes), max_actifs=3,
+                      compte_relecture="mainteneur", alea=lambda: 0.5).passer(etat)
+
+    def h(minutes):
+        return iso(t + dt.timedelta(minutes=minutes))
+
+    gh.issue(1, "[agent] lot", "nico", h(0))
+    passage(0)
+    lot = next(k for k, l in etat["lots"].items() if l["issue"] == 1)
+    gh.ajouter_pr(20, etat["lots"][lot]["entite"], "nico", h(5), 1)
+    passage(5)
+    gh.issue(2, "[agent] lot", "kev", h(10), corps="mission: relecture")
+    passage(10)
+    verifier(etat["revues"].get("2", {}).get("pr") == 20, "kev reçoit la PR 20 de nico à relire")
+    # le compte de nico est suspendu : sa PR et son issue deviennent introuvables
+    gh.items[1]["disparu"] = gh.items[20]["disparu"] = True
+    gh.issue(3, "[agent] lot", "kev", h(20), corps="mission: relecture")
+    try:
+        passage(20)
+        ok = True
+    except Exception as e:  # noqa
+        ok = False
+        print("   ", e)
+    verifier(ok, "compte disparu : le passage ne plante pas")
+    verifier(etat["prs"]["20"]["etat"] == "introuvable", "PR du compte disparu marquée introuvable")
+    verifier(etat["revues"]["2"]["statut"] == "annulee", "mission de relecture sur la PR disparue annulée")
+    verifier(etat["lots"][lot]["statut"] not in ("relecture", "attribue"), "lot du compte disparu remis en jeu")
+    verifier("3" not in etat["revues"], "aucune relecture attribuée sur une PR disparue")
+    gh.issue(4, "[agent] lot", "kev", h(30))
+    passage(30)
+    verifier(any(l.get("issue") == 4 for l in etat["lots"].values()), "kev reçoit ensuite un lot à rédiger")
 
 
 def test_relecture_agents(entites, blocs):
@@ -390,6 +435,7 @@ def main():
     verifier(pub["relecteurs"] and pub["relecteurs"][0]["points"] == 3, "relecteurs publiés dans la vue publique")
     verifier("identite/ADEME" in pub["lots"] and taille < 50_000, f"vue publique compacte ({taille} octets)")
     test_relecture_agents(entites, blocs)
+    test_compte_disparu(entites, blocs)
     print(f"\n{verifier.echecs} échec(s)")
     sys.exit(1 if verifier.echecs else 0)
 

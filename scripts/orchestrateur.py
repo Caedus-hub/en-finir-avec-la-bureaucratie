@@ -105,7 +105,8 @@ class GitHub:
             m = re.search(r'<([^>]+)>;\s*rel="next"', lien)
             url = m.group(1) if m else None
 
-    def ecrire(self, methode, chemin, corps=None, ok=(422,)):
+    def ecrire(self, methode, chemin, corps=None, ok=(404, 422)):
+        # 404 : issue ou PR devenue introuvable (compte suspendu ou supprimé) : on passe.
         self.ecritures.append((methode, chemin, corps))
         if self.simulation:
             return None
@@ -138,7 +139,12 @@ class GitHub:
         self.ecrire("POST", f"/repos/{self.depot}/issues/{numero}/labels", {"labels": etiquettes})
 
     def pr(self, numero):
-        return self.requete("GET", f"/repos/{self.depot}/pulls/{numero}")[0]
+        """La PR, ou None si elle est introuvable (404 : compte de l'auteur suspendu ou supprimé)."""
+        return self.requete("GET", f"/repos/{self.depot}/pulls/{numero}", ok404=True)[0]
+
+    def numeros_ouverts(self):
+        """Numéros de toutes les issues et PR ouvertes et visibles (une issue ou PR d'un compte suspendu n'y figure plus)."""
+        return {it["number"] for it in self.pages(f"/repos/{self.depot}/issues?state=open")}
 
     def controle(self, sha):
         """État du contrôle automatique (workflow valider.yml) sur une version : succes, echec, en_cours, absent."""
@@ -235,6 +241,16 @@ class Orchestrateur:
         etat["synchro"] = iso(self.heure)
         self.synchroniser_relectures(etat)
 
+    def reperer_disparus(self, etat):
+        """Issues et PR ouvertes dans l'état mais absentes de GitHub (compte de l'auteur suspendu ou supprimé) :
+        marquées « introuvable ». Leurs lots sont remis en jeu, leurs missions de relecture annulées."""
+        visibles = self.gh.numeros_ouverts()
+        for table in ("prs", "issues"):
+            for num, it in etat[table].items():
+                if it.get("etat") == "open" and int(num) not in visibles:
+                    it["etat"] = "introuvable"
+                    it["ferme"] = it.get("ferme") or iso(self.heure)
+
     def synchroniser_relectures(self, etat):
         """Relectures humaines (page /relecture/ : commentaires marqués du compte de relecture) et comptes rendus
         des agents relecteurs (commentaires « relecture-agent », mis de côté pour traiter_comptes_rendus)."""
@@ -277,12 +293,12 @@ class Orchestrateur:
                 continue
             pr = etat["prs"].get(str(r["pr"]), {})
             issue = etat["issues"].get(num, {})
-            if pr.get("etat") == "closed":
+            if pr.get("etat") in ("closed", "introuvable"):
                 r.update(statut="annulee", ferme_le=iso(self.heure))
                 self.gh.commenter(int(num), f"La PR #{r['pr']} a été fusionnée ou fermée entre-temps : cette mission est "
                                             "annulée, sans pénalité. Demande la mission suivante (nouvelle issue `[agent] lot`).")
                 self.gh.modifier_issue(int(num), state="closed", state_reason="not_planned")
-            elif issue.get("etat") == "closed":
+            elif issue.get("etat") in ("closed", "introuvable"):
                 r.update(statut="abandonnee", ferme_le=issue.get("ferme"))
             elif self.heure > lire_date(r["expire_le"]):
                 r.update(statut="expiree", ferme_le=iso(self.heure))
@@ -507,7 +523,7 @@ class Orchestrateur:
                     self.evenement(etat, "depose", lot, p["cree"])
                 continue
             lot["statut"], lot["pr"] = "attribue", None
-            if issue and issue["etat"] == "closed":
+            if issue and issue["etat"] in ("closed", "introuvable"):
                 lot["statut"] = "abandonne"
                 lot["ferme_le"] = issue["ferme"]
             elif self.heure > lire_date(lot["expire_le"]):
@@ -781,6 +797,7 @@ class Orchestrateur:
 
     def passer(self, etat):
         self.synchroniser(etat)
+        self.reperer_disparus(etat)
         self.mettre_a_jour_lots(etat)
         self.mettre_a_jour_revues(etat)
         self.traiter_comptes_rendus(etat)
