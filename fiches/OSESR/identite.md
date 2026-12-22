@@ -17,12 +17,13 @@ perimetre_motif: L'annexe « Opérateurs de l'État » du PLF 2027 regroupe sous
 rattachement:
 sources:
   - nom_officiel, perimetre: https://www.budget.gouv.fr/documentation/file-download/34432#page=45
+  - nom_officiel, sigle: https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PJL-1285/Recherche_enseignement_superieur.pdf#page=160
   - nom_officiel, sigle, perimetre: https://www.budget.gouv.fr/documentation/file-download/32731#page=117
 ---
 
 ## Notes
 
-L'annexe « Opérateurs de l'État » du PLF 2027 (p. 45) énumère les douze organismes ci-dessous. Le rapport annuel de performances 2025 du programme 150 emploie le sigle OSESR (p. 118, commentaire du solde budgétaire).
+L'annexe « Opérateurs de l'État » du PLF 2027 (p. 45) énumère les douze organismes ci-dessous. Le rapport annuel de performances 2024 du programme 150 publié par l’Assemblée nationale (p. 160, rubrique « Équilibre financier ») donne l’intitulé complet suivi du sigle OSESR. Le rapport annuel de performances 2025 du programme 150 emploie le sigle OSESR (p. 118, commentaire du solde budgétaire).
 
 La catégorie budgétaire ne constitue pas une personne morale. Les champs siren, categorie_juridique, statut_juridique, tutelle, texte_fondateur et site_officiel valent donc « aucun » pour le regroupement. Le rattachement au programme 150 est budgétaire. Chaque organisme conserve son identité propre.
 
