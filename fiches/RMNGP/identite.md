@@ -10,7 +10,7 @@ tutelle:
   - Ministre chargé de la culture
 texte_fondateur: Décret n° 2011-52 du 13 janvier 2011 relatif à l'Etablissement public de la Réunion des musées nationaux et du Grand Palais des Champs-Elysées
 texte_fondateur_url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000023417985
-annee_creation: 2011
+annee_creation:
 siege: Paris
 site_officiel: https://rmngp.fr/
 perimetre: inclus
@@ -27,5 +27,5 @@ sources:
 
 ## Notes
 
-- La Médiathèque du patrimoine et de la photographie date de 2011 la fusion de la Réunion des musées nationaux et du Grand Palais. Le décret de 2011 rappelle la dénomination antérieure.
+- La Médiathèque du patrimoine et de la photographie date de 2011 la fusion de la Réunion des musées nationaux et du Grand Palais. L’article 1er du décret de 2011 présente la Réunion des musées nationaux comme la dénomination antérieure du même établissement. Le champ annee_creation reste vide car la date de la fusion ne correspond pas au début de l’unité légale dans Sirene.
 - Le sigle RMN-GP est celui de l'annuaire de l'administration. L'avis Sirene (page 1) conserve le sigle RMN et indique une unité légale active depuis 1991.
