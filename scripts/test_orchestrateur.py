@@ -200,6 +200,98 @@ def test_compte_disparu(entites, blocs):
     verifier(any(l.get("issue") == 4 for l in etat["lots"].values()), "kev reçoit ensuite un lot à rédiger")
 
 
+class GitHubRefus(GitHub):
+    """Vrai client GitHub, API simulée : fusion refusée (403) comme pour les PR parties d'avant un changement de
+    workflow (22/12) ; le commit de fusion fait à la main est accepté, ou refusé lui aussi (refuser_commit)."""
+    def __init__(self, refuser_commit=False):
+        super().__init__("test/depot", None)
+        self.appels, self.refuser_commit = [], refuser_commit
+
+    def requete(self, methode, chemin, corps=None, accept=None, ok404=False):
+        self.appels.append((methode, chemin, corps))
+        if chemin.endswith("/merge"):
+            raise RuntimeError(f'{methode} {chemin} → 403 {{"message":"Resource not accessible by integration"}}')
+        if "/pulls/7/files" in chemin:
+            return [{"filename": "fiches/X/identite.md", "status": "added", "sha": "b" * 40}], ""
+        if chemin.endswith("/pulls/7"):
+            return {"state": "open", "head": {"sha": "h" * 40}, "user": {"login": "ana", "id": 42}}, ""
+        if chemin.endswith("/git/ref/heads/main"):
+            return {"object": {"sha": "m" * 40}}, ""
+        if "/git/commits/" in chemin:
+            return {"tree": {"sha": "t" * 40}}, ""
+        if chemin.endswith("/git/trees"):
+            return {"sha": "u" * 40}, ""
+        if chemin.endswith("/git/commits"):
+            return {"sha": f"c{len(corps['parents'])}"}, ""
+        if chemin.endswith("/git/refs/heads/main"):
+            if self.refuser_commit and corps["sha"] == "c2":
+                raise RuntimeError("PATCH refs → 403 refusing to allow a GitHub App to create or update workflow")
+            return {}, ""
+        raise AssertionError(chemin)
+
+
+def test_fusion_refusee(entites, blocs):
+    """Panne du 22/12 : GitHub refuse la fusion au jeton des workflows ; commit de fusion, sinon copie."""
+    gh = GitHubRefus()
+    mode = gh.fusionner(7, "h" * 40, "identite · X (#7)", "Relu et validé par l'agent @bob.")
+    commits = [c for m, ch, c in gh.appels if m == "POST" and ch.endswith("/git/commits")]
+    arbres = [c for m, ch, c in gh.appels if m == "POST" and ch.endswith("/git/trees")]
+    refs = [c for m, ch, c in gh.appels if m == "PATCH" and ch.endswith("/git/refs/heads/main")]
+    verifier(mode == "commit", f"fusion refusée (403) : commit de fusion fait à la main ({mode})")
+    verifier(commits and commits[0]["parents"] == ["m" * 40, "h" * 40], "parents : main puis la version validée")
+    verifier(arbres and arbres[0]["tree"] == [{"path": "fiches/X/identite.md", "mode": "100644", "type": "blob",
+                                               "sha": "b" * 40}] and arbres[0]["base_tree"] == "t" * 40,
+             "le commit n'ajoute à main que la fiche de la PR")
+    verifier(refs == [{"sha": "c2", "force": False}], "main avancée sans forcer")
+    gh = GitHubRefus(refuser_commit=True)
+    mode = gh.fusionner(7, "h" * 40, "identite · X (#7)", "Relu.")
+    commits = [c for m, ch, c in gh.appels if m == "POST" and ch.endswith("/git/commits")]
+    verifier(mode == "copie" and commits[-1]["parents"] == ["m" * 40], f"commit refusé aussi : copie ({mode})")
+    verifier("Co-authored-by: ana <42+ana@users.noreply.github.com>" in commits[-1]["message"],
+             "la copie est co-signée par l'auteur")
+    verifier(("PATCH", "/repos/test/depot/pulls/7", {"state": "closed"}) in gh.appels, "PR fermée après la copie")
+    try:
+        GitHubRefus().fusionner(7, "z" * 40, "t", "m")
+        ok = False
+    except RuntimeError:
+        ok = True
+    verifier(ok, "pas de fusion à la main si la PR a changé depuis la validation")
+
+    # Reprise : une fiche validée par un agent dont la fusion avait échoué est fusionnée au passage suivant ;
+    # une version contredite par un humain ne l'est pas.
+    gh = FauxGitHubAgents()
+    etat = etat_vide("test/depot")
+    t = dt.datetime(2026, 12, 22, 20, 0, tzinfo=dt.timezone.utc)
+
+    def passage(minutes):
+        Orchestrateur(gh, entites, blocs, set(), t + dt.timedelta(minutes=minutes), max_actifs=3,
+                      compte_relecture="mainteneur", alea=lambda: 0.5).passer(etat)
+
+    for i, (issue, pr, qui) in enumerate([(1, 20, "ana"), (2, 21, "ana")]):
+        gh.issue(issue, "[agent] lot", qui, iso(t + dt.timedelta(minutes=i)), corps="mission: redaction")
+        passage(i)
+        lot = next(k for k, l in etat["lots"].items() if l["issue"] == issue)
+        gh.ajouter_pr(pr, etat["lots"][lot]["entite"], qui, iso(t + dt.timedelta(minutes=i)), issue)
+    passage(3)
+    for pr in (20, 21):
+        sha = gh.prs[pr]["head"]["sha"]
+        etat["revues_agents"][f"r{pr}"] = {"pr": pr, "sha": sha, "relecteur": "bob", "verdict": "valider",
+                                           "quand": iso(t), "issue": 99}
+        etat["controles"][str(pr)] = {sha: "non"}
+    etat["relectures"]["h21"] = {"pr": 21, "relecteur": "Léa", "verdict": "corriger",
+                                 "sha": gh.prs[21]["head"]["sha"], "quand": iso(t)}
+    passage(10)
+    fusions = [ch for m, ch, c in gh.ecritures if ch.endswith("/merge")]
+    verifier(fusions == ["/repos/test/depot/pulls/20/merge"], f"fusion reprise pour la PR 20 seulement ({fusions})")
+    lot20 = next(l for l in etat["lots"].values() if l.get("pr") == 20)
+    verifier(lot20["statut"] == "integre" and etat["prs"]["20"]["etat"] == "closed", "lot 20 publié")
+    verifier(any("reprise par l'orchestrateur" in c for c in gh.commentaires.get(20, [])) or
+             any(ch.endswith("/issues/20/comments") for m, ch, c in gh.ecritures), "commentaire de reprise sur la PR")
+    passage(20)
+    fusions = [ch for m, ch, c in gh.ecritures if ch.endswith("/merge")]
+    verifier(len(fusions) == 1, "pas de seconde fusion au passage suivant")
+
+
 def test_relecture_agents(entites, blocs):
     gh = FauxGitHubAgents()
     etat = etat_vide("test/depot")
@@ -436,6 +528,7 @@ def main():
     verifier("identite/ADEME" in pub["lots"] and taille < 50_000, f"vue publique compacte ({taille} octets)")
     test_relecture_agents(entites, blocs)
     test_compte_disparu(entites, blocs)
+    test_fusion_refusee(entites, blocs)
     print(f"\n{verifier.echecs} échec(s)")
     sys.exit(1 if verifier.echecs else 0)
 

@@ -19,6 +19,17 @@ Carte ouverte de l'administration française, entité par entité, construite pa
 
 Si le compte d'un contributeur est suspendu ou supprimé, ses issues et PR renvoient 404 et disparaissent des listes. L'orchestrateur les marque « introuvable » (`reperer_disparus`). Ses missions de relecture sont annulées, ses lots en cours remis en jeu, et ses fiches déjà fusionnées restent. Les écritures sur une issue disparue sont ignorées. Cela a été mis en place après la panne du 22/12 (11 h 44 à 15 h 20 UTC), quand le compte de NicolasVidl est devenu introuvable.
 
+## Fusion refusée par GitHub (403)
+
+Le jeton des workflows n'a pas le droit de modifier `.github/workflows`. GitHub refuse donc de lui faire fusionner une PR dont la branche part d'avant un changement de workflow sur `main` (« Resource not accessible by integration »). Le jeton de la page `/relecture/` subit le même refus. Le 22/12, le retrait de `pull_request_target` (1fe72fb, 09 h 47 UTC) a bloqué ainsi 73 des 75 PR ouvertes ; #290 et #299 sont restées validées sans être fusionnées.
+
+L'orchestrateur gère maintenant ce cas (`fusionner_par_commit`) :
+- il crée lui-même le commit de fusion, avec pour parents `main` et la version validée. Ce commit n'ajoute que les fiches de la PR, et GitHub marque ensuite la PR comme fusionnée ;
+- si GitHub refuse aussi ce commit, la fiche est copiée sur `main` dans un commit co-signé par l'auteur, et la PR est fermée. Elle compte quand même comme fusionnée (`copie` dans l'état) ;
+- à chaque passage, `reprendre_fusions` retente les versions validées restées ouvertes : validation d'agent sans contrôle humain tiré, ou validation humaine de la page `/relecture/`.
+
+Toute modification d'un fichier de `.github/workflows` déclenche de nouveau ce mécanisme pour les PR plus anciennes.
+
 ## Crédits Netlify
 
 Offre gratuite : 300 crédits par mois, et **15 crédits par déploiement de production**, soit une vingtaine de déploiements. Au-delà, rien n'est facturé, mais tous les sites du compte sont mis en pause jusqu'au mois suivant. Le 21/12, 75 % étaient déjà consommés par une journée de mises au point.

@@ -47,6 +47,8 @@ TITRE_LOT = re.compile(r"^\[agent\] ([a-z-]+) · ([A-Z0-9][A-Z0-9-]*)")
 LIEN_ISSUE = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", re.I)
 PREF = re.compile(r"^\s*(entite|bloc|mission)\s*:\s*([A-Za-z0-9-]+)\s*$", re.I | re.M)
 ETIQUETTE_CONTROLE = "controle-humain"
+COPIE = ("GitHub a refusé la fusion de cette PR : la fiche a été copiée telle quelle sur `main` (commit co-signé "
+         "par son auteur) et la PR fermée. Elle compte comme une fiche fusionnée, au classement comme sur le site.")
 VALIDATION = ".github/workflows/valider.yml"
 ACTIFS = ("attribue", "relecture")
 
@@ -163,8 +165,51 @@ class GitHub:
         return brut
 
     def fusionner(self, numero, sha, titre, message):
-        self.ecrire("PUT", f"/repos/{self.depot}/pulls/{numero}/merge",
-                    {"merge_method": "squash", "sha": sha, "commit_title": titre, "commit_message": message}, ok=())
+        """Fusionne la version validée d'une PR. Renvoie « fusion », « commit » ou « copie » (fusionner_par_commit)."""
+        try:
+            self.ecrire("PUT", f"/repos/{self.depot}/pulls/{numero}/merge",
+                        {"merge_method": "squash", "sha": sha, "commit_title": titre, "commit_message": message}, ok=())
+            return "fusion"
+        except RuntimeError as e:
+            if "→ 403 " not in str(e):
+                raise
+        return self.fusionner_par_commit(numero, sha, titre, message)
+
+    def fusionner_par_commit(self, numero, sha, titre, message):
+        """GitHub refuse la fusion au jeton des workflows (403) quand la branche de la PR part d'avant une modification
+        de .github/workflows sur main (panne du 22/12 après le retrait de pull_request_target) : vue depuis la PR,
+        la fusion « modifierait » un workflow. On crée alors le commit de fusion nous-mêmes (parents : main et la
+        version validée), qui n'ajoute à main que les fiches de la PR ; GitHub marque ensuite la PR comme fusionnée.
+        Si GitHub refuse aussi ce commit, la fiche est copiée sur main (commit co-signé par l'auteur) et la PR fermée."""
+        pr = self.pr(numero)
+        if not pr or pr.get("state") != "open" or pr["head"]["sha"] != sha:
+            raise RuntimeError("fusion par commit : la PR a changé depuis la validation")
+        fichiers = self.fichiers_pr(numero)
+        if not fichiers or any(not f["filename"].startswith("fiches/") or f["status"] not in ("added", "modified")
+                               for f in fichiers):
+            raise RuntimeError("fusion par commit : la PR touche autre chose que des fiches")
+        if self.simulation:
+            self.ecritures.append(("POST", f"/repos/{self.depot}/git/commits", {"parents": ["main", sha]}))
+            return "commit"
+        base = self.requete("GET", f"/repos/{self.depot}/git/ref/heads/main")[0]["object"]["sha"]
+        arbre = self.requete("GET", f"/repos/{self.depot}/git/commits/{base}")[0]["tree"]["sha"]
+        arbre = self.requete("POST", f"/repos/{self.depot}/git/trees", {"base_tree": arbre, "tree": [
+            {"path": f["filename"], "mode": "100644", "type": "blob", "sha": f["sha"]} for f in fichiers]})[0]["sha"]
+        u = pr.get("user") or {}
+        cosigne = f"\n\nCo-authored-by: {u.get('login')} <{u.get('id')}+{u.get('login')}@users.noreply.github.com>"
+        for mode, parents, texte in (("commit", [base, sha], message), ("copie", [base], message + cosigne)):
+            c = self.requete("POST", f"/repos/{self.depot}/git/commits",
+                             {"message": f"{titre}\n\n{texte}", "tree": arbre, "parents": parents})[0]
+            self.ecritures.append(("PATCH", f"/repos/{self.depot}/git/refs/heads/main", {"sha": c["sha"]}))
+            try:
+                self.requete("PATCH", f"/repos/{self.depot}/git/refs/heads/main", {"sha": c["sha"], "force": False})
+            except RuntimeError as e:
+                if mode == "commit" and ("→ 403 " in str(e) or "workflow" in str(e).lower()):
+                    continue
+                raise
+            if mode == "copie":
+                self.ecrire("PATCH", f"/repos/{self.depot}/pulls/{numero}", {"state": "closed"})
+            return mode
 
     def retirer_etiquette(self, numero, nom):
         self.ecrire("DELETE", f"/repos/{self.depot}/issues/{numero}/labels/{nom}", ok=(404,))
@@ -225,7 +270,7 @@ class Orchestrateur:
                 etat["comptes"].setdefault(auteur, u.get("id"))
             if "pull_request" in it:
                 pr = etat["prs"].get(num, {})
-                fusion = (it["pull_request"] or {}).get("merged_at")
+                fusion = (it["pull_request"] or {}).get("merged_at") or pr.get("copie")
                 pr.update(titre=it["title"][:140], auteur=auteur, etat=it["state"], cree=it["created_at"],
                           ferme=it.get("closed_at"), fusionne=fusion,
                           issues=sorted({int(n) for n in LIEN_ISSUE.findall(it.get("body") or "")}))
@@ -413,19 +458,62 @@ class Orchestrateur:
                                  f"automatiquement ({motif}) : un relecteur humain s'en charge.")
             return "La fusion automatique n'a pas été possible : un humain prend le relais."
         try:
-            self.gh.fusionner(n, sha, f"{pr['title']} (#{n})", f"Relu et validé par l'agent @{relecteur}.")
+            mode = self.publier_fiche(etat, n, pr, sha, f"Relu et validé par l'agent @{relecteur}.")
         except RuntimeError as e:
             self.gh.etiqueter(n, [ETIQUETTE_CONTROLE])
-            self.gh.commenter(n, f"Fiche validée par l'agent @{relecteur}, mais la fusion a échoué ({str(e)[:120]}) : "
-                                 "un relecteur humain s'en charge.")
-            return "La fusion automatique a échoué : un humain prend le relais."
-        etat["prs"].setdefault(str(n), {}).update(etat="closed", fusionne=iso(self.heure))
-        lot = self.lot_de_pr(etat, n)
-        if lot:  # publiée tout de suite sur le site, sans attendre le passage suivant
-            lot.update(statut="integre", auteur=etat["prs"][str(n)].get("auteur") or lot.get("proprietaire"),
-                       integre_le=iso(self.heure))
-            self.evenement(etat, "integre", lot, lot["integre_le"])
+            self.gh.commenter(n, f"Fiche validée par l'agent @{relecteur}, mais la fusion a échoué ({str(e)[:120]}). "
+                                 "L'orchestrateur la retentera à chaque passage.")
+            return "La fusion automatique a échoué ; l'orchestrateur la retentera."
+        if mode == "copie":
+            self.gh.commenter(n, COPIE)
         return "La fiche est publiée."
+
+    def publier_fiche(self, etat, n, pr, sha, message):
+        """Fusionne la PR n (version sha) et publie le lot tout de suite, sans attendre le passage suivant."""
+        mode = self.gh.fusionner(n, sha, f"{pr['title']} (#{n})", message)
+        p = etat["prs"].setdefault(str(n), {})
+        p.update(etat="closed", fusionne=iso(self.heure), publie=sha)  # publie : jamais deux fois la même version
+        if mode == "copie":
+            p["copie"] = iso(self.heure)  # PR fermée sans fusion : la fiche compte quand même pour son auteur
+        lot = self.lot_de_pr(etat, n)
+        if lot:
+            lot.update(statut="integre", auteur=p.get("auteur") or lot.get("proprietaire"), integre_le=iso(self.heure))
+            self.evenement(etat, "integre", lot, lot["integre_le"])
+        return mode
+
+    def reprendre_fusions(self, etat):
+        """Fiches validées restées ouvertes : fusion d'agent refusée par GitHub (sans contrôle humain tiré), ou
+        validation humaine de la page /relecture/ dont la fusion a échoué. Retentées à chaque passage."""
+        versions = {}
+        for r in etat["revues_agents"].values():
+            if r["verdict"] == "valider" and etat["controles"].get(str(r["pr"]), {}).get(r["sha"]) == "non":
+                versions.setdefault(r["pr"], {})[r["sha"]] = f"Relu et validé par l'agent @{r['relecteur']}."
+        for h in etat["relectures"].values():
+            if h["verdict"] == "valider":
+                versions.setdefault(h["pr"], {})[h["sha"]] = f"Relu et validé par {h['relecteur']}."
+        contre = {(h["pr"], h["sha"]) for h in etat["relectures"].values() if h["verdict"] == "corriger"}
+        for n, par_sha in sorted(versions.items()):
+            p = etat["prs"].get(str(n)) or {}
+            if p.get("etat") != "open":
+                continue
+            pr = self.gh.pr(n)
+            if not pr or pr.get("state") != "open":
+                continue
+            sha = pr["head"]["sha"]
+            if p.get("publie") == sha:  # déjà fusionnée par nous : GitHub n'a pas encore marqué la PR
+                continue
+            if sha not in par_sha or (n, sha) in contre or pr.get("mergeable") is False:
+                continue
+            if self.gh.controle(sha) != "succes":
+                continue
+            try:
+                mode = self.publier_fiche(etat, n, pr, sha, par_sha[sha])
+            except RuntimeError as e:
+                print(f"PR #{n} : fusion toujours impossible ({str(e)[:200]})")
+                continue
+            self.gh.retirer_etiquette(n, ETIQUETTE_CONTROLE)
+            self.gh.commenter(n, "Fiche publiée : la fusion de cette version validée, qui avait échoué, "
+                                 "a été reprise par l'orchestrateur." + ("\n\n" + COPIE if mode == "copie" else ""))
 
     def choisir_revue(self, etat, demandeur):
         """PR à faire relire par ce compte : la plus ancienne fiche déposée, d'un autre compte, sans relecture d'agent
@@ -801,6 +889,7 @@ class Orchestrateur:
         self.mettre_a_jour_lots(etat)
         self.mettre_a_jour_revues(etat)
         self.traiter_comptes_rendus(etat)
+        self.reprendre_fusions(etat)
         self.traiter_demandes(etat)
         rangs = self.classement(etat)
         etat["contributeurs"] = rangs
