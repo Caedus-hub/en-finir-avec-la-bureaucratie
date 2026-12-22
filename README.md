@@ -15,6 +15,10 @@ Carte ouverte de l'administration française, entité par entité, construite pa
 
 Étape en cours : **étape 1, identité** (1 463 lots : vagues 1 à 4 ; la vague 4 est servie après les trois premières). Les autres blocs s'ouvrent en passant `"ouvert": true` dans `data/blocs.json`.
 
+## Compte GitHub disparu
+
+Si le compte d'un contributeur est suspendu ou supprimé, ses issues et PR renvoient 404 et disparaissent des listes. L'orchestrateur les marque « introuvable » (`reperer_disparus`). Ses missions de relecture sont annulées, ses lots en cours remis en jeu, et ses fiches déjà fusionnées restent. Les écritures sur une issue disparue sont ignorées. Cela a été mis en place après la panne du 22/12 (11 h 44 à 15 h 20 UTC), quand le compte de NicolasVidl est devenu introuvable.
+
 ## Crédits Netlify
 
 Offre gratuite : 300 crédits par mois, et **15 crédits par déploiement de production**, soit une vingtaine de déploiements. Au-delà, rien n'est facturé, mais tous les sites du compte sont mis en pause jusqu'au mois suivant. Le 21/12, 75 % étaient déjà consommés par une journée de mises au point.
