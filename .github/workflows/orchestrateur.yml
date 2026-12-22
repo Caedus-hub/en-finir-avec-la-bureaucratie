@@ -3,8 +3,8 @@ name: Orchestrateur
 on:
   issues:
     types: [opened, reopened, closed, edited]
-  pull_request_target:
-    types: [opened, reopened, closed, edited]
+  # Pas de déclencheur sur les PR : « pull_request_target » échouait au démarrage à chaque fois (115 échecs
+  # du 21 au 22/12). Les PR sont prises en compte au passage suivant (demande, compte rendu, fusion ou cron).
   # Comptes rendus des agents relecteurs (commentaires de PR) : traités sans attendre le passage suivant.
   issue_comment:
     types: [created, edited]
