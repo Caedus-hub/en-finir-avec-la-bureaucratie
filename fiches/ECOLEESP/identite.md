@@ -17,7 +17,8 @@ perimetre: inclus
 perimetre_motif: Le décret du 14 décembre 2018 transforme l'école en établissement public sous la tutelle du ministre de la défense.
 rattachement:
 sources:
-  - nom_officiel, sigle, annee_creation, statut_juridique: https://www.ecole-air-espace.fr/wp-content/uploads/2023/08/Fiche-EAE-2023.pdf
+  - sigle, annee_creation: https://www.ecole-air-espace.fr/wp-content/uploads/2025/02/DP-90-ANS-EAE.pdf
+  - sigle, annee_creation: https://www.defense.gouv.fr/en/node/13905
   - nom_officiel, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/58f6fa7a-a128-4a5b-a3df-d449a1657c09
   - texte_fondateur, statut_juridique, tutelle, siege, perimetre: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000037816277
   - siren, categorie_juridique, siege: https://recherche-entreprises.api.gouv.fr/search?q=130024540
@@ -27,5 +28,5 @@ sources:
 
 ## Notes
 
-- La fiche de présentation de l'école (page 1) indique 1935 comme année de création et emploie le sigle EAE.
+- Le dossier de presse des 90 ans de l’école emploie EAE (p. 7) et date la création de 1935 (p. 9 et 39). La présentation du ministère des Armées confirme le sigle en introduction et la date dans « Historique de l’unité ».
 - Le décret du 14 décembre 2018 transforme l'École de l'air en grand établissement à compter du 1er janvier 2019. L'avis de situation Sirene (page 1) indique cette date de début d'activité pour l'établissement public.
