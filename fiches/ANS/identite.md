@@ -35,7 +35,7 @@ sources:
 ## Notes
 
 - L'arrêté du 20 avril 2019 approuve la convention constitutive initiale. L'arrêté du 4 octobre 2019 abroge celui d'avril et approuve une nouvelle convention. L'arrêté du 13 juin 2024 en approuve des modifications.
-- Sénat, audition du 10 avril 2025, introduction de Pierre Barros avant le témoignage de Frédéric Sanaur pour le sigle ANS.
+- Sénat, audition du 10 avril 2025, introduction de l'audition du directeur général de l'agence pour le sigle ANS.
 - Le PLF 2027 rattache l'ANS au ministère chargé des sports (programme 219 « Sport »).
 - La Cour des comptes décrit la tutelle conjointe des directions des sports et du budget (rapport de 2022, p. 37, premier paragraphe). La recommandation 2, p. 15, porte sur le rôle stratégique de la direction des sports.
 - Pour le contrôle de l'État, voir le code du sport, art. L. 112-11 et R. 112-27. Les ministres chargés du budget et des sports nomment conjointement le commissaire du Gouvernement.
