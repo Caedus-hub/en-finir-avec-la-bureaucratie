@@ -7,8 +7,8 @@ siren: 180000010
 categorie_juridique: 7490
 statut_juridique: Personne morale de droit public sui generis
 tutelle: introuvable
-texte_fondateur: Code de la Légion d'honneur, de la Médaille militaire et de l'ordre national du Mérite, article R. 118
-texte_fondateur_url: https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071007/LEGISCTA000006150779/
+texte_fondateur: introuvable
+texte_fondateur_url:
 annee_creation: introuvable
 siege: Paris
 site_officiel: https://www.legiondhonneur.fr/fr
@@ -17,7 +17,6 @@ perimetre_motif: La Grande chancellerie figure parmi les opérateurs du programm
 rattachement:
 sources:
   - nom_officiel, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/5b74cb24-3903-487d-8853-25b531f258e7
-  - texte_fondateur: https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071007/LEGISCTA000006150779/
   - nom_officiel, sigle, statut_juridique, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128222/file/PAP%202027%20-%20Direction%20de%20l%27action%20du%20Gouvernement.pdf
   - statut_juridique, siren, perimetre: https://data.economie.gouv.fr/explore/dataset/plf-2027-liste-d-operateurs-par-programme-et-ministere/table/?q=chancellerie
   - statut_juridique, siren, perimetre: https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-liste-d-operateurs-par-programme-et-ministere/records?where=search(%22chancellerie%22)&limit=5
@@ -27,6 +26,8 @@ sources:
 ---
 
 ## Notes
+
+- texte_fondateur : les recherches sur Légifrance et dans les archives en ligne de la Grande chancellerie n’ont pas permis d’identifier un acte créant spécifiquement cette administration. L’article R. 118 organise sa direction sous l’autorité du grand chancelier (https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071007/LEGISCTA000006150779/).
 
 - Le projet annuel de performances 2027 « Direction de l'action du Gouvernement » (page 92) donne le statut de l'opérateur. Sous l'intitulé de la Grande chancellerie, la personne morale est l'ordre de la Légion d'honneur. Il comprend la grande chancellerie, un musée et des maisons d'éducation. Le sigle GCLH figure page 93.
 - tutelle : l'article R. 118 place l'administration de la grande chancellerie sous la haute autorité du grand chancelier. Ni cet article ni la présentation de la gouvernance page 92 ne désignent de ministre de tutelle. La liste du PLF rattache le programme aux services du Premier ministre.
