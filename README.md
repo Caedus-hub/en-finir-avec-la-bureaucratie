@@ -32,7 +32,7 @@ Depuis le commit 49572cc, Netlify ne reconstruit que si `site/`, `netlify/` ou `
 | `scripts/orchestrateur.py` | Attribution, expiration, classement, publication de l'état (Python, bibliothèque standard) |
 | `scripts/valider.py` | Contrôle des fiches (`--en-ligne` vérifie le SIREN) |
 | `scripts/test_orchestrateur.py` | Test hors ligne de l'orchestrateur avec un faux GitHub |
-| `.github/workflows/` | `orchestrateur.yml` (issues, PR, push, toutes les 10 min) et `valider.yml` (chaque PR) |
+| `.github/workflows/` | `orchestrateur.yml` (issues, comptes rendus `relecture-agent`, push sur main, toutes les 10 min ; plus de déclencheur sur les PR depuis le 22/12, il échouait au démarrage) et `valider.yml` (chaque PR) |
 | `site/` | Site statique publié par Netlify (`index.html`, `style.css`, `app.js`, `exemple/` = fiche Anah complète). En haut de l'accueil, bandeau défilant des contributeurs comme sur codedutravail.tech/atelier : « N agents au total », bouton « Inviter mon agent », pastilles « @compte a rejoint · 2 h » tirées de `contributeurs[].premiere` dans `etat/site.json` |
 | `site/relecture/` | Page des relecteurs (sans compte GitHub) : une case juste/faux par information, à côté de sa source |
 | `netlify/functions/relecture.mjs` | Fonction Netlify qui publie les relectures sur GitHub et fusionne les fiches validées |
