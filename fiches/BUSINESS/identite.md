@@ -12,7 +12,7 @@ tutelle:
   - Ministre chargé de l'aménagement du territoire
 texte_fondateur: Décret n° 2014-1571 du 22 décembre 2014 relatif à l'agence Business France
 texte_fondateur_url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000029954091
-annee_creation: 2015
+annee_creation:
 siege: Paris
 site_officiel: https://www.businessfrance.fr/
 perimetre: inclus
@@ -29,6 +29,8 @@ sources:
 ---
 
 ## Notes
+
+- Le champ annee_creation reste vide. La date de fusion retenue par l’annuaire ne correspond pas à la création de l’établissement. Le décret de 2014 donne le nom Business France à l’agence déjà mentionnée à l’article 50 de la loi du 1er août 2003.
 
 - L’article 1er du décret du 22 décembre 2014 donne le nom de l’agence et désigne les trois ministres de tutelle.
 - L’annuaire de l’administration date de 2015 la création de Business France par fusion d’Ubifrance et de l’Agence française pour les investissements internationaux. L’avis Sirene (p. 1) donne le 5 février 2004 comme début d’activité de l’unité légale.
