@@ -18,7 +18,7 @@ rattachement:
 sources:
   - nom_officiel, statut_juridique, siege, site_officiel: https://madparis.fr/Mentions-legales-1709
   - nom_officiel, statut_juridique, siege, texte_fondateur: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048559942
-  - annee_creation: https://collections.madparis.fr/fr/document/a1-1-a6-29/628e42995aa02b1930d19182
+  - annee_creation: https://madparis.fr/29-mai-1905-l-inauguration-du-musee-des-arts-decoratifs-au-pavillon-de-marsan
   - siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/78810524500013
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=les%20arts%20decoratifs
   - siren: https://annuaire-entreprises.data.gouv.fr/entreprise/788105245
@@ -28,7 +28,9 @@ sources:
 
 ## Notes
 
+- texte_fondateur : l’arrêté statutaire du 11 décembre 2023 est le texte n° 8 du Journal officiel n° 0289 du 14 décembre 2023 (NOR IOMD2327442A). Le texte initial sur Légifrance confirme le nom de l’association, son siège à Paris et la date du décret de reconnaissance. Sommaire du numéro : https://www.legifrance.gouv.fr/jorf/jo/2023/12/14/0289
+
 - nom_officiel : le SIREN de l’opérateur au PLF correspond à l’association Les Arts Décoratifs. MAD désigne le musée dans l’intitulé du lot. Aucun sigle retenu pour l’association.
-- annee_creation : les archives de l’association datent de 1882 la fusion des deux sociétés fondées en 1864 et 1877. L’arrêté de 2023 rappelle la reconnaissance d’utilité publique du 15 mai 1882.
+- annee_creation : la page historique de l’association date de 1882 la fusion donnant naissance à l’Union centrale des arts décoratifs. L’arrêté de 2023 rappelle la reconnaissance d’utilité publique du 15 mai 1882.
 - tutelle : l’arrêté statutaire publié sur Légifrance renvoie à la préfecture pour consulter les statuts. Les mentions légales et le PLF 2027 ne permettent pas d’établir une tutelle juridique. Le ministère de la Culture est indiqué au titre du rattachement budgétaire.
 - L’avis de situation Sirene du siège (p. 1) confirme le SIREN, le code de catégorie juridique et la commune. L’Annuaire des entreprises n’a pas affiché la fiche dans la réponse automatique.
