@@ -9,7 +9,7 @@ statut_juridique: Service central d’un ministère
 tutelle:
   - Ministères chargés de la transition écologique, de la cohésion des territoires et de la mer
 texte_fondateur: Décret n° 2008-680 du 9 juillet 2008 portant organisation de l'administration centrale des ministères chargés de la transition écologique, de la cohésion des territoires et de la mer
-texte_fondateur_url: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000043298921/
+texte_fondateur_url: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053302326
 annee_creation: 2008
 siege: Puteaux
 site_officiel: https://www.ecologie.gouv.fr/
@@ -19,7 +19,8 @@ rattachement:
 sources:
   - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/a9d74a58-2f71-4781-9aad-74eb02eb71a3
   - statut_juridique, siege, sigle: https://api-avis-situation-sirene.insee.fr/identification/pdf/12006701200027
-  - texte_fondateur, tutelle, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000043298921/
+  - tutelle: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000052208805
+  - texte_fondateur, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053302326
   - annee_creation: https://www.bretagne.developpement-durable.gouv.fr/la-direction-generale-de-l-amenagement-du-logement-a3578.html
   - perimetre: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055167932
 ---
