@@ -7,8 +7,8 @@ siren: 788105245
 categorie_juridique: 9220
 statut_juridique: Association loi de 1901 reconnue d'utilité publique
 tutelle: introuvable
-texte_fondateur: Arrêté du 11 décembre 2023 approuvant des modifications apportées aux statuts de l'association reconnue d'utilité publique dite « Les Arts Décoratifs »
-texte_fondateur_url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048559942
+texte_fondateur: Décret du 15 mai 1882 reconnaissant l’Union centrale des arts décoratifs comme établissement d’utilité publique
+texte_fondateur_url:
 annee_creation: 1882
 siege: Paris
 site_officiel: https://madparis.fr/
@@ -17,7 +17,7 @@ perimetre_motif: Le PLF 2027 identifie l’association par son SIREN sous le lib
 rattachement:
 sources:
   - nom_officiel, statut_juridique, siege, site_officiel: https://madparis.fr/Mentions-legales-1709
-  - nom_officiel, statut_juridique, siege, texte_fondateur: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048559942
+  - nom_officiel, statut_juridique, texte_fondateur, perimetre: https://madparis.fr/IMG/pdf/mad_ra21_23-01-09.pdf#page=4
   - annee_creation: https://madparis.fr/29-mai-1905-l-inauguration-du-musee-des-arts-decoratifs-au-pavillon-de-marsan
   - siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/78810524500013
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=les%20arts%20decoratifs
@@ -28,9 +28,9 @@ sources:
 
 ## Notes
 
-- texte_fondateur : l’arrêté statutaire du 11 décembre 2023 est le texte n° 8 du Journal officiel n° 0289 du 14 décembre 2023 (NOR IOMD2327442A). Le texte initial sur Légifrance confirme le nom de l’association, son siège à Paris et la date du décret de reconnaissance. Sommaire du numéro : https://www.legifrance.gouv.fr/jorf/jo/2023/12/14/0289
+- Le rapport d’activité 2021 de l’association (p. 4 du PDF, avant-propos) cite le décret du ministère de l’Instruction publique, des Cultes et des Beaux-Arts du 15 mai 1882 et précise que l’Union centrale des arts décoratifs est l’ancien nom de l’association Les Arts Décoratifs.
 
 - nom_officiel : le SIREN de l’opérateur au PLF correspond à l’association Les Arts Décoratifs. MAD désigne le musée dans l’intitulé du lot. Aucun sigle retenu pour l’association.
-- annee_creation : la page historique de l’association date de 1882 la fusion donnant naissance à l’Union centrale des arts décoratifs. L’arrêté de 2023 rappelle la reconnaissance d’utilité publique du 15 mai 1882.
-- tutelle : l’arrêté statutaire publié sur Légifrance renvoie à la préfecture pour consulter les statuts. Les mentions légales et le PLF 2027 ne permettent pas d’établir une tutelle juridique. Le ministère de la Culture est indiqué au titre du rattachement budgétaire.
+- annee_creation : la page historique de l’association date de 1882 la fusion donnant naissance à l’Union centrale des arts décoratifs.
+- tutelle : le rapport d’activité, les mentions légales et le PLF 2027 ne permettent pas d’établir une tutelle juridique. Le ministère de la Culture est indiqué au titre du rattachement budgétaire.
 - L’avis de situation Sirene du siège (p. 1) confirme le SIREN, le code de catégorie juridique et la commune. L’Annuaire des entreprises n’a pas affiché la fiche dans la réponse automatique.
