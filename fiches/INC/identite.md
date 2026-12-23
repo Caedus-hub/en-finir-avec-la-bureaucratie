@@ -9,7 +9,7 @@ statut_juridique: Établissement public national à caractère industriel et com
 tutelle:
   - Ministre chargé de la consommation
 texte_fondateur: Article 22 de la loi n° 66-948 du 22 décembre 1966 de finances rectificative pour 1966
-texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/LEGISCTA000006084516
+texte_fondateur_url: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006272744
 annee_creation: 1966
 siege: Malakoff
 site_officiel: https://www.inc-conso.fr/
@@ -19,7 +19,8 @@ rattachement:
 sources:
   - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/77dc9657-9b6d-4440-9641-c6bea6e37b63
   - statut_juridique, sigle: https://api-avis-situation-sirene.insee.fr/identification/pdf/38185672300030
-  - nom_officiel, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGISCTA000006084516
+  - nom_officiel, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006272744
+  - texte_fondateur, annee_creation: https://www.ccomptes.fr/sites/default/files/2025-03/20250305-S2025-0073-INC.pdf#page=11
   - annee_creation, statut_juridique: https://www.inc-conso.fr/content/qui-sommes-nous-0
   - statut_juridique, tutelle: https://www.senat.fr/rap/a12-154-8/a12-154-8_mono.html
   - perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053511366
@@ -31,6 +32,6 @@ sources:
 
 ## Notes
 
-- La loi de 1966 crée un établissement administratif. La fiche décrit son dernier statut industriel et commercial. L’avis Sirene indique un début d’activité en 1990 pour cette unité.
+- La Cour des comptes (p. 11, note 2) confirme la création de l’établissement administratif par l’article 22 de la loi de 1966. La fiche décrit son dernier statut industriel et commercial. L’avis Sirene indique un début d’activité en 1990 pour cette unité.
 - Malgré l’état actif dans Sirene, le décret du 28 mars 2026 fixe la dissolution au 31 mars 2026. La liquidation ne signifie pas que toutes les opérations sont achevées. La loi transfère les biens, droits et obligations à l’État sous réserve des dispositions relatives à la presse. Aucun successeur unique identifié dans la liste.
 - L’avis Sirene du siège (p. 1) confirme le SIREN, la catégorie juridique et la commune. L’Annuaire des entreprises n’a pas affiché la fiche lors de la consultation automatisée.
