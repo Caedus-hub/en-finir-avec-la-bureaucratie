@@ -8,7 +8,7 @@ categorie_juridique: 7112
 statut_juridique: Autorité administrative indépendante
 tutelle: aucun
 texte_fondateur: Code de l’environnement, article L. 592-1
-texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025108623
+texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049572024
 annee_creation: 2025
 siege: Montrouge
 site_officiel: https://www.asnr.fr/
@@ -18,8 +18,8 @@ rattachement:
 sources:
   - nom_officiel, siege, site_officiel: https://lannuaire.service-public.gouv.fr/autorites-independantes/01883cad-3b59-4e61-a7af-778c6ade7748
   - sigle: https://api-avis-situation-sirene.insee.fr/identification/pdf/13000180300027
-  - texte_fondateur, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025108623
-  - perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025108623
+  - texte_fondateur, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049572024
+  - perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049572024
   - annee_creation: https://www.asnr.fr/actualites/creation-de-lautorite-de-surete-nucleaire-et-de-radioprotection-asnr
   - siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13000180300027
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=130001803
