@@ -23,7 +23,7 @@ sources:
   - statut_juridique: https://api-avis-situation-sirene.insee.fr/identification/pdf/18009256100026
   - site_officiel: https://www.cnsa.fr/
   - texte_fondateur: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000622485
-  - annee_creation, perimetre: https://www.cnsa.fr/index.php/la-cnsa/la-cnsa-branche-autonomie-de-la-securite-sociale/presentation-et-missions-de-la-cnsa
+  - annee_creation, perimetre: https://www.cnsa.fr/la-cnsa/la-cnsa-branche-autonomie-de-la-securite-sociale/presentation-et-missions-de-la-cnsa
   - tutelle: https://www.cnsa.fr/la-cnsa/la-cnsa-branche-autonomie-de-la-securite-sociale/la-gouvernance-de-la-cnsa
   - siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/18009256100026
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=180092561
