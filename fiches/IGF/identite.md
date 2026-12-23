@@ -19,11 +19,11 @@ rattachement:
 sources:
   - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/40f40458-0b0a-41ef-a4bc-975d6d0b34d1
   - statut_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/12002006000022
-  - annee_creation: https://www.economie.gouv.fr/saef/inspection-generale-des-finances
+  - annee_creation: https://www.igf.gouv.fr/nous-connaitre/lhistoire-de-ligf
   - tutelle, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000047530346
 ---
 
 ## Notes
 
 - Les champs siren et categorie_juridique valent aucun car l’IGF est un service de l’État sans personnalité morale distincte. L’avis Sirene (p. 1) indique le numéro administratif 120020060 et le code 7120.
-- Les archives ministérielles datent la réunion des inspections sous le nom d’IGF de l’arrêté du 25 mars 1816. Sirene indique un début d’activité en 1981. Le décret de 2023 organise le service actuel.
+- L’historique publié par l’IGF situe sa création en 1816. Sirene indique un début d’activité en 1981. Le décret de 2023 organise le service actuel.
