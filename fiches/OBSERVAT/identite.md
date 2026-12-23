@@ -21,7 +21,7 @@ rattachement:
 sources:
   - nom_officiel, siege, site_officiel, perimetre, annee_creation: https://lannuaire.service-public.gouv.fr/gouvernement/dd1c4811-60cf-430e-b9fe-86db2232337b
   - statut_juridique, tutelle, annee_creation: https://agriculture.gouv.fr/observatoire-de-lalimentation
-  - texte_fondateur, annee_creation: https://agriculture.gouv.fr/observatoires
+  - texte_fondateur, annee_creation: https://agriculture.gouv.fr/sites/default/files/documents/pdf/ReglementInterieurObsAlimentation_20121210_cle0691b9.pdf#page=1
   - sigle, perimetre: https://www.oqali.fr/
 ---
 
@@ -29,3 +29,4 @@ sources:
 
 - Les champs siren et categorie_juridique valent aucun pour cette instance sans personnalité morale distincte de l’État. L’article D. 230-1 du code rural et de la pêche maritime précise son placement auprès de trois ministres.
 - Le ministère employait le nom Oqali pour la section nutritionnelle. Le site de l’observatoire, référencé dans l’annuaire, emploie aujourd’hui Oqali pour l’Observatoire de l’alimentation. Sa mise en œuvre est confiée à l’INRAE et à l’Anses.
+- Le préambule du règlement intérieur (p. 1) identifie la loi de création.
