@@ -19,10 +19,10 @@ rattachement:
 sources:
   - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/f39b55b6-c9ab-4e47-8979-257bcb937920
   - nom_officiel, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048523697
-  - statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006801541
+  - statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047288897
   - tutelle: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006820800
   - annee_creation, sigle, perimetre: https://fondsdegarantie.fr/sites/default/files/documents/2025-05/charte_du_mediateur_fgao_version_actualisee_au_13_octobre_2022.pdf#page=1
-  - siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/78439456100129
+  - siren, categorie_juridique, siege, statut_juridique: https://api-avis-situation-sirene.insee.fr/identification/pdf/78439456100129
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=784394561
   - siren: https://annuaire-entreprises.data.gouv.fr/entreprise/784394561
 ---
