@@ -21,10 +21,10 @@ sources:
   - statut_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13002514100016
   - annee_creation: https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L15B3069.html
   - texte_fondateur: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000586151
-  - tutelle, statut_juridique, perimetre: https://www.legifrance.gouv.fr/codes/id/LEGIARTI000031944572
+  - tutelle, statut_juridique, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033660567
 ---
 
 ## Notes
 
 - Les champs siren et categorie_juridique valent aucun car le GIC est un service de l’État sans personnalité morale distincte. L’avis Sirene (p. 1) indique le numéro administratif 130025141 et le code 7160.
-- Le rapport de l’Assemblée nationale situe l’origine du service au 28 mars 1960. Le décret de 2002 est le texte public historique. Le code de la sécurité intérieure précise le statut actuel. La date de 2016 dans Sirene est celle de l’inscription administrative.
+- Le rapport de l’Assemblée nationale situe l’origine du service au 28 mars 1960. Le décret de 2002 est le texte public historique. L’article D. 823-3 du code de la sécurité intérieure précise le statut actuel. La date de 2016 dans Sirene est celle de l’inscription administrative.
