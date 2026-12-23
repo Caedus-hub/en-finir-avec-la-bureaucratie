@@ -18,7 +18,7 @@ perimetre_motif: L’ENSTA figure dans la liste des opérateurs de l’État du 
 rattachement:
 sources:
   - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/871bb0ed-d0f9-4581-b8e0-79c77baad1c9
-  - nom_officiel, statut_juridique, tutelle, texte_fondateur: https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071307/LEGISCTA000019838380/
+  - nom_officiel, statut_juridique, tutelle, texte_fondateur: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050698947
   - siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/19750003600029
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=ecole%20nationale%20superieure%20techniques%20avancees
   - siren: https://annuaire-entreprises.data.gouv.fr/entreprise/197500036
