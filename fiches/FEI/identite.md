@@ -19,7 +19,8 @@ rattachement:
 sources:
   - nom_officiel, statut_juridique, tutelle, texte_fondateur, siege: https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000006166821/
   - sigle: https://api-avis-situation-sirene.insee.fr/identification/pdf/18004306900012
-  - annee_creation, site_officiel: https://www.france-education-international.fr/qui-sommes-nous/80-ans?langue=en
+  - annee_creation, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/93749f83-1a76-43be-a621-1af8e8e6e64b
+  - statut_juridique: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000332326
   - siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/18004306900012
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=180043069
   - siren: https://annuaire-entreprises.data.gouv.fr/entreprise/180043069
@@ -29,5 +30,5 @@ sources:
 
 ## Notes
 
-- L’historique de FEI situe la fondation du Centre international d’études pédagogiques en 1945 et son changement de nom en 2019. Le début d’activité de l’unité légale inscrit dans Sirene est le 12 mai 1987.
+- L’année 1945 correspond à la fondation du Centre international d’études pédagogiques (CIEP) selon l’annuaire Service Public. Le décret n° 87-325 du 12 mai 1987 a érigé le CIEP en établissement public national à caractère administratif. Cette seconde date correspond au début d’activité de l’unité légale dans Sirene.
 - L’avis Sirene du siège (p. 1) confirme le SIREN, la catégorie juridique et la commune. L’Annuaire des entreprises n’a pas affiché la fiche lors de la consultation automatisée.
