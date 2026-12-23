@@ -26,4 +26,4 @@ sources:
 ## Notes
 
 - Les champs siren et categorie_juridique valent aucun en l’absence de personnalité morale propre identifiée. Le centre relève de l’État par le ministre chargé de la santé (article 1 du décret). L’avis Sirene (p. 1) rattache l’établissement parisien 78480968300443 à la Fondation Œuvre de la Croix Saint-Simon, titulaire du SIREN 784809683.
-- L’article 1 du décret modifié fixe le terme au 31 décembre 2026. La fiche décrit la situation au 22 décembre 2026.
+- L’article 6 du décret modifié fixe le terme au 31 décembre 2026. La fiche décrit la situation au 22 décembre 2026.
