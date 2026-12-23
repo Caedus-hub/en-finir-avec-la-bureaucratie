@@ -8,7 +8,7 @@ categorie_juridique: 7112
 statut_juridique: Autorité administrative indépendante
 tutelle: aucun
 texte_fondateur: Code des postes et des communications électroniques, article L. 130
-texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006466018
+texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049571430
 annee_creation: 1997
 siege: Paris
 site_officiel: https://www.arcep.fr/
@@ -18,8 +18,8 @@ rattachement:
 sources:
   - nom_officiel, siege, site_officiel: https://lannuaire.service-public.gouv.fr/autorites-independantes/dcb1b07e-82e0-4ac9-809e-eff760af96e3
   - sigle: https://api-avis-situation-sirene.insee.fr/identification/pdf/11000035300034
-  - texte_fondateur, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006466018
-  - perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006466018
+  - texte_fondateur, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049571430
+  - perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049571430
   - annee_creation: https://www.arcep.fr/fileadmin/reprise/communiques/communiques/2026/DOSSIER-PRESSE_ARCEP_30-ans-vie-numerique_011226.pdf#page=4
   - siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/11000035300034
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=110000353
