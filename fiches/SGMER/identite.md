@@ -19,8 +19,7 @@ rattachement:
 sources:
   - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/253f3753-d559-4fcc-bb88-09b84baf02bf
   - statut_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13001926800015
-  - annee_creation, tutelle, perimetre: https://www.info.gouv.fr/organisation/secretariat-general-de-la-mer-sgmer/presentation-du-sgmer
-  - tutelle, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000357112
+  - annee_creation, tutelle, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000357112
 ---
 
 ## Notes
