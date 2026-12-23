@@ -21,7 +21,7 @@ rattachement:
 sources:
   - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/f2376984-6956-4e6b-b621-4da4ede53dc8
   - statut_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/12008701000068
-  - annee_creation: https://api-avis-situation-sirene.insee.fr/identification/pdf/12008701000068
+  - annee_creation: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000019146939
   - tutelle: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052456919
   - texte_fondateur, perimetre: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000019146939
 ---
