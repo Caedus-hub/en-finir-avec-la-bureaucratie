@@ -10,7 +10,7 @@ tutelle:
   - Ministre chargé du logement
   - Ministre chargé de l’économie
 texte_fondateur: Code de la construction et de l’habitation, article L. 342-1, issu de l’article 102 de la loi n° 2014-366 du 24 mars 2014
-texte_fondateur_url: https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074096/LEGISCTA000028782119/2026-05-11/
+texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028784115
 annee_creation: 2015
 siege: Puteaux
 site_officiel: https://www.ancols.fr/
@@ -18,7 +18,7 @@ perimetre: inclus
 perimetre_motif: L’ANCOLS figure parmi les opérateurs de l’État du programme 135 « Urbanisme, territoires et amélioration de l’habitat » au PLF 2027.
 rattachement:
 sources:
-  - nom_officiel, statut_juridique, texte_fondateur: https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074096/LEGISCTA000028782119/2026-05-11/
+  - nom_officiel, statut_juridique, texte_fondateur: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028784115
   - sigle, tutelle, annee_creation, site_officiel: https://www.ancols.fr/page/presentation
   - siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13002046400090
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=130020464
