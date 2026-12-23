@@ -22,10 +22,10 @@ sources:
   - nom_officiel, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/49678c36-c663-4a25-81a7-2a80ea582f3a
   - siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13002485400015
   - statut_juridique, tutelle, texte_fondateur, annee_creation, perimetre: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000029259971
-  - sigle: https://www.budget.gouv.fr/sites/performance_publique/files/farandole/ressources/2015/rap/html/DRGPGMJPEPGM344.htm
+  - sigle: https://www.ccomptes.fr/sites/default/files/2018-02/RPA2018-synthese-Tome-1.pdf#page=16
 ---
 
 ## Notes
 
 - Les champs siren et categorie_juridique valent aucun pour ce service de l’État sans personnalité morale distincte. L’avis Sirene (p. 1) indique le numéro administratif 130024854 et le code 7160.
-- L’article 1er du décret fixe un rattachement conjoint à trois ministres. Le rapport annuel de performances 2015 du programme 344 emploie SPDSER dans le passage relatif aux frais de fonctionnement. SPDSE est la clé du lot. Le sigle est lisible dans la version indexée de la page budgétaire, dont la consultation automatisée directe est filtrée.
+- L’article 1er du décret fixe un rattachement conjoint à trois ministres. La Cour des comptes emploie le sigle SPDSER dans la synthèse de son rapport public annuel 2018 (tome I, page 16 du PDF). SPDSE est la clé du lot.
