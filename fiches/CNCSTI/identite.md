@@ -14,15 +14,14 @@ texte_fondateur: Décret n° 2012-572 du 24 avril 2012 relatif au Conseil nation
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000025747676
 annee_creation: 2012
 siege: Paris
-site_officiel: https://www.enseignementsup-recherche.gouv.fr/fr/le-conseil-national-de-la-culture-scientifique-technique-et-industrielle-46330
+site_officiel: https://www.enseignementsup-recherche.gouv.fr/fr/la-strategie-nationale-de-culture-scientifique-technique-et-industrielle-une-strategie-federant-tous-47813
 perimetre: inclus
 perimetre_motif: Le code de la recherche confie au Conseil la participation à l’élaboration de la stratégie nationale de culture scientifique, technique et industrielle et son suivi.
 rattachement: MIN-ENSEIG
 sources:
-  - nom_officiel, sigle, siege: https://lannuaire.service-public.gouv.fr/gouvernement/d82de433-1868-46f9-92d7-4e11ed2dc69a
+  - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/d82de433-1868-46f9-92d7-4e11ed2dc69a
   - siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13001933400015
-  - annee_creation, site_officiel: https://www.enseignementsup-recherche.gouv.fr/fr/le-conseil-national-de-la-culture-scientifique-technique-et-industrielle-46330
-  - texte_fondateur: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000025747676
+  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000025747676
   - statut_juridique, tutelle, rattachement, perimetre: https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071190/LEGISCTA000048769920/2026-10-06
 ---
 
