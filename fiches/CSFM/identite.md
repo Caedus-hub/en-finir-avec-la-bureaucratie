@@ -20,7 +20,7 @@ sources:
   - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/795d5204-341c-4b59-b60a-87d9892b6dca
   - annee_creation, texte_fondateur, nom_officiel: https://www.defense.gouv.fr/csfm/actualites/csfm-fete-ses-54-ans
   - statut_juridique, annee_creation, rattachement: https://www.defense.gouv.fr/histoire-du-csfm
-  - texte_fondateur: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000521277
+  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000521277
   - tutelle, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050338825/2026-10-09
   - statut_juridique, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032920776
 ---
