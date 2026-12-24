@@ -16,13 +16,13 @@ annee_creation: 2009
 siege: Paris
 site_officiel: https://www.economie.gouv.fr/cge
 perimetre: inclus
-perimetre_motif: Le CGE réalise des missions de conseil, d’audit, d’inspection et d’enquête pour les ministres.
+perimetre_motif: Le CGE réalise des missions de conseil, d’audit, d’inspection et d’enquête pour le ministre de l’Économie.
 rattachement: MIN-ECONOM
 sources:
-  - sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/94a3e882-6275-40c3-a921-e08776304c5b
+  - sigle, siege, site_officiel, annee_creation, rattachement, perimetre: https://lannuaire.service-public.gouv.fr/gouvernement/94a3e882-6275-40c3-a921-e08776304c5b
   - nom_officiel, statut_juridique, siren, categorie_juridique: https://api-avis-situation-sirene.insee.fr/identification/pdf/13002002700012
   - texte_fondateur, tutelle, nom_officiel: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020104503/
-  - annee_creation, rattachement, perimetre: https://www.economie.gouv.fr/cge/comprendre-le-cge
+  - annee_creation: https://www.economie.gouv.fr/cge/comprendre-le-cge
 ---
 
 ## Notes
