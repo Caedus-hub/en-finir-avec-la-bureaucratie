@@ -25,5 +25,5 @@ sources:
 
 ## Notes
 
-- Le décret n° 2023-1067 du 20 novembre 2023 donne son nom actuel à la commission instituée en 2002. Le rapport d’activité 2024 du contrôle général des armées (p. 63) indique le sigle AnAFe et le rattachement aux services du Premier ministre. Le portail PASS donne le lien actuel dans la présentation de l’organisme. L’annuaire renvoie encore à l’ancienne adresse de la commission.
+- Le décret n° 2023-1067 du 20 novembre 2023 donne son nom actuel à la commission instituée en 2002. Le rapport d’activité 2024 de l’Inspection générale des affaires culturelles (p. 63) indique le sigle AnAFe et le rattachement aux services du Premier ministre. Le portail PASS donne le lien actuel dans la présentation de l’organisme. L’annuaire renvoie encore à l’ancienne adresse de la commission.
 - siren et categorie_juridique valent aucun. Cet organisme relève de l’État par le Premier ministre. La loi ne lui attribue pas de personnalité morale distincte. La recherche par nom dans l’API Recherche d’entreprises n’a pas identifié d’unité propre.
