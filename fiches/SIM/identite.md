@@ -8,7 +8,7 @@ categorie_juridique: aucun
 statut_juridique: Établissements publics de coopération intercommunale (syndicats de communes) et de coopération locale (syndicats mixtes)
 tutelle: introuvable
 texte_fondateur: Code général des collectivités territoriales, art. L. 5212-1, L. 5711-1 et L. 5721-1
-texte_fondateur_url:
+texte_fondateur_url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633
 annee_creation:
 siege:
 site_officiel: aucun
@@ -18,6 +18,7 @@ rattachement:
 sources:
   - nom_officiel, statut_juridique, perimetre: https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/Les%20collectivit%C3%A9s%20locales%20en%20chiffres/Les%20collectivit%C3%A9s%20en%20chiffres/2025/Chapitre%202_Pr%C3%A9sentation_2025.pdf
   - nom_officiel, statut_juridique, texte_fondateur, perimetre: https://www.senat.fr/rap/r24-900/r24-9001.pdf
+  - statut_juridique, texte_fondateur: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633
 ---
 
 ## Notes
@@ -26,7 +27,7 @@ sources:
 - siren, categorie_juridique : la catégorie n'a pas de personne morale propre. Chaque syndicat a son SIREN.
 - statut_juridique : la publication de la direction générale des collectivités locales (page 3 du PDF) range les syndicats de communes parmi les établissements publics de coopération intercommunale. Le rapport du Sénat (page 23 du PDF) définit les syndicats mixtes comme des établissements publics de coopération locale.
 - tutelle : introuvable. Aucune tutelle ministérielle n'est désignée dans la publication de la direction générale des collectivités locales (chapitre 2) ni dans les passages du rapport du Sénat qui définissent ces syndicats (pages 22 et 23).
-- texte_fondateur : articles cités en notes de bas de page du rapport du Sénat (page 23 du PDF) pour les syndicats de communes, les syndicats mixtes fermés et les syndicats mixtes ouverts. Le code lui-même n'a pas été consulté, Légifrance refusant les agents. texte_fondateur_url laissé vide : aucun identifiant n'a été relevé.
+- texte_fondateur : code général des collectivités territoriales (LEGITEXT000006070633), lu dans les données ouvertes de la DILA (LEGI, archive Freemium_legi_global_20261108-140000.tar.gz) : art. L. 5212-1 (LEGIARTI000006392967 : « Le syndicat de communes est un établissement public de coopération intercommunale [...] »), art. L. 5711-1 (LEGIARTI000044190730, syndicats mixtes fermés) et art. L. 5721-1 (LEGIARTI000006393407 : « Le syndicat mixte est un établissement public. »). texte_fondateur_url pointe vers le code, la catégorie reposant sur plusieurs articles.
 - annee_creation : laissé vide. Le rapport du Sénat (page 22 du PDF) indique que la loi du 22 mars 1890 a créé les syndicats de communes ; la catégorie comprend aussi les syndicats mixtes, pour lesquels aucune année de création unique n'a été retenue.
 - siege : laissé vide, chaque syndicat ayant le sien.
 - site_officiel : aucun. Pas de site propre à l'ensemble des syndicats.
