@@ -18,7 +18,7 @@ perimetre: disparue
 perimetre_motif: L'article 1er, VI, de la loi du 26 mai 2026 a abrogé l'article L. 312-8 instituant le Haut Conseil à compter du 28 mai 2026.
 rattachement:
 sources:
-  - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/8016c29e-2e33-4205-9a98-852ad598af57
+  - nom_officiel, sigle, siege, site_officiel, annee_creation: https://lannuaire.service-public.gouv.fr/gouvernement/8016c29e-2e33-4205-9a98-852ad598af57
   - statut_juridique, annee_creation: https://www.education.gouv.fr/seance-pleniere-du-hceac-459729
   - statut_juridique, tutelle: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000815917
   - texte_fondateur, tutelle, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006524759/2020-10-20
