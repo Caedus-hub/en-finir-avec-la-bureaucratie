@@ -13,17 +13,17 @@ annee_creation: 1947
 siege: Paris
 site_officiel: https://www.cncdh.fr
 perimetre: inclus
-perimetre_motif: La commission conseille le Gouvernement et le Parlement sur les droits de l’homme et les libertés publiques. Ses crédits figurent au budget des services du Premier ministre.
-rattachement: MIN-PREMIE
+perimetre_motif: La commission conseille le Gouvernement et le Parlement sur les droits de l’homme et les libertés publiques. Ses crédits figurent au budget de l’État.
+rattachement:
 sources:
   - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/bc7dad41-7f7a-4527-9a7d-29c391b38f93
   - annee_creation, statut_juridique, perimetre: https://www.cncdh.fr/presentation
   - texte_fondateur, statut_juridique: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000646724
-  - rattachement, perimetre: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000791293
+  - perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000052017164
 ---
 
 ## Notes
 
-- siren et categorie_juridique valent aucun. La commission relève de l’État par les services du Premier ministre pour son budget et ne possède pas de personnalité morale distincte.
-- tutelle vaut aucun. La loi garantit l’indépendance de la commission. Le décret du 26 juillet 2007 lui confie la libre gestion de ses crédits. Le rattachement indiqué est budgétaire.
+- siren et categorie_juridique valent aucun. La commission relève de l’État et ne possède pas de personnalité morale distincte.
+- tutelle vaut aucun. La loi garantit l’indépendance de la commission. L’article 17 du décret du 26 juillet 2007, dans sa version en vigueur depuis le 1er août 2025, prévoit la libre gestion des crédits inscrits au budget de l’État sans préciser de ministère de rattachement.
 - La commission date sa fondation de 1947. La loi de 2007 constitue le fondement de son statut actuel.
