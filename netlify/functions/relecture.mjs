@@ -40,6 +40,16 @@ function lireAgent(commentaire) {
     return { relecteur: commentaire.user?.login, verdict: d.verdict, sha: String(d.sha || ""), url: commentaire.html_url, quand: commentaire.created_at };
   } catch { return null; }
 }
+// Une fiche n'est proposée aux humains que si l'orchestrateur l'a mise en contrôle humain (étiquette, posée seulement
+// après la validation d'un agent) et qu'un agent, autre que son auteur, a validé sa version actuelle. Sinon elle attend
+// d'abord un agent relecteur. Si aucun compte rendu d'agent n'est visible (compte GitHub supprimé depuis), on se fie à
+// l'étiquette.
+function valideeParAgent(pr, agents) {
+  return agents.some(a => a.verdict === "valider" && a.sha === pr.head.sha && a.relecteur !== pr.user?.login);
+}
+function enControleHumain(pr, agents) {
+  return (pr.labels || []).some(l => l.name === ETIQUETTE_CONTROLE) && (agents.length === 0 || valideeParAgent(pr, agents));
+}
 const DUREE_VERROU = 20 * 60 * 1000;
 const VERROU_MAX = 2 * 3600 * 1000;
 
@@ -244,7 +254,7 @@ function situation(pr, relectures) {
 async function liste(depot, nom) {
   const prs = (await pages(`/repos/${depot}/pulls?state=open&sort=created&direction=asc`, 5)).filter(p => !p.draft);
   const login = await compte();
-  const parPr = new Map(), verrousParPr = new Map();
+  const parPr = new Map(), verrousParPr = new Map(), agentsParPr = new Map();
   if (prs.length) {
     const depuis = prs.map(p => p.created_at).sort()[0];
     const commentaires = await pages(`/repos/${depot}/issues/comments?since=${depuis}&sort=created&direction=asc`, 30);
@@ -254,6 +264,8 @@ async function liste(depot, nom) {
       if (m && n) (parPr.get(n) || parPr.set(n, []).get(n)).push(m);
       const v = lireVerrou(c, login);
       if (v && n) (verrousParPr.get(n) || verrousParPr.set(n, []).get(n)).push(v);
+      const a = lireAgent(c);
+      if (a && n) (agentsParPr.get(n) || agentsParPr.set(n, []).get(n)).push(a);
     }
   }
   return prs.map(p => {
@@ -264,7 +276,7 @@ async function liste(depot, nom) {
       dernier_relecteur: rel.length ? rel[rel.length - 1].relecteur : null,
       verrou: vueVerrou(verrouActif(verrousParPr.get(p.number) || []), nom),
       propre: estSaFiche(nom, p.user?.login),
-      controle: (p.labels || []).some(l => l.name === ETIQUETTE_CONTROLE),
+      controle_humain: enControleHumain(p, agentsParPr.get(p.number) || []),
     };
   });
 }
@@ -307,7 +319,7 @@ async function fiche(depot, numero, nom) {
     controle: await etatControle(depot, pr.head.sha),
     relectures, situation: situation(pr, relectures),
     propre: estSaFiche(nom, pr.user?.login),
-    controle: (pr.labels || []).some(l => l.name === ETIQUETTE_CONTROLE),
+    controle_humain: enControleHumain(pr, commentaires.map(lireAgent).filter(Boolean)),
     agents: commentaires.map(lireAgent).filter(Boolean),
     ...(await (async () => {
       if (pr.state !== "open" || estSaFiche(nom, pr.user?.login)) return { verrou: null };
@@ -376,6 +388,9 @@ async function relire(depot, nom, demande) {
     throw new Erreur(409, `${autre.relecteur} relit cette fiche en ce moment : choisis-en une autre.`);
   const fichiers = await gh(`/repos/${depot}/pulls/${d.pr}/files?per_page=100`);
   if (d.verdict === "valider") {
+    const agents = (await pages(`/repos/${depot}/issues/${d.pr}/comments`, 5)).map(lireAgent).filter(Boolean);
+    if (!enControleHumain(pr, agents))
+      throw new Erreur(409, "Un agent doit d'abord relire et valider cette version de la fiche : elle n'est pas encore en contrôle humain.");
     if (!fichiersAcceptables(fichiers))
       throw new Erreur(422, "Cette PR touche d'autres fichiers que des fiches : elle doit être fusionnée par un mainteneur.");
     const controle = await etatControle(depot, d.sha);
