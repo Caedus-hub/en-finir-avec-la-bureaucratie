@@ -19,7 +19,7 @@ rattachement: MIN-PREMIE
 sources:
   - nom_officiel, siege, site_officiel, perimetre: https://lannuaire.service-public.gouv.fr/gouvernement/c2370dcf-63ee-430d-9995-039460ba1e46
   - statut_juridique, tutelle, texte_fondateur, annee_creation, rattachement: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043604820
-  - sigle: https://www.info.gouv.fr/actualite/laicite-17-engagements-pour-des-actions-au-plus-pres-des-citoyens
+  - sigle, annee_creation: https://www.fonction-publique.gouv.fr/index.php/toutes-les-actualites/la-fonction-publique-poursuit-ses-engagements-en-faveur-de-la-laicite
 ---
 
 ## Notes
