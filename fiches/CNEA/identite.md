@@ -15,11 +15,11 @@ annee_creation: 1987
 siege: Paris
 site_officiel: https://www.enseignementsup-recherche.gouv.fr/fr/commission-nationale-pour-la-protection-des-animaux-utilises-des-fins-scientifiques-dite-cnea-84416
 perimetre: inclus
-perimetre_motif: La commission conseille les autorités sur la protection et le bien-être des animaux utilisés à des fins scientifiques.
+perimetre_motif: Les cinq missions principales de la commission portent sur la protection des animaux utilisés à des fins scientifiques.
 rattachement:
 sources:
-  - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/099549af-1ea5-4779-8da8-3b834e838bf6
-  - statut_juridique, tutelle, annee_creation, perimetre: https://www.enseignementsup-recherche.gouv.fr/fr/commission-nationale-pour-la-protection-des-animaux-utilises-des-fins-scientifiques-dite-cnea-84416
+  - nom_officiel, sigle, siege, site_officiel, statut_juridique, tutelle, perimetre: https://lannuaire.service-public.gouv.fr/gouvernement/099549af-1ea5-4779-8da8-3b834e838bf6
+  - annee_creation: https://www.enseignementsup-recherche.gouv.fr/fr/commission-nationale-pour-la-protection-des-animaux-utilises-des-fins-scientifiques-dite-cnea-84416
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000522762
 ---
 
