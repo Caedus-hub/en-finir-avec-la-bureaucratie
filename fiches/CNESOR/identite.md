@@ -20,7 +20,7 @@ sources:
   - nom_officiel, sigle, siege: https://lannuaire.service-public.gouv.fr/gouvernement/12b00d14-6ad0-4640-8546-13db084f8d19
   - annee_creation, site_officiel, perimetre: https://www.cetu.developpement-durable.gouv.fr/presentation-et-activite-de-la-cnesor-a1587.html
   - texte_fondateur: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000631399
-  - statut_juridique, tutelle: https://www.legifrance.gouv.fr/loda/id/LEGISCTA000006149496
+  - statut_juridique, tutelle: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031893394
 ---
 
 ## Notes
