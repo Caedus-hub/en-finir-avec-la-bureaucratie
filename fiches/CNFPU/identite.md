@@ -13,7 +13,7 @@ annee_creation: 2014
 siege: Paris
 site_officiel: https://unesco.delegfrance.org/-Commission-Francaise-pour-l-UNESCO-
 perimetre: inclus
-perimetre_motif: La commission représente la société française auprès de l’UNESCO et peut conseiller le Gouvernement sur les programmes et le fonctionnement de cette organisation.
+perimetre_motif: La commission contribue à renforcer l’influence intellectuelle de la France à l’UNESCO et à promouvoir celle de l’UNESCO dans la société française. Elle peut donner un avis sur les programmes de l’UNESCO à la demande du Gouvernement.
 rattachement:
 sources:
   - nom_officiel, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/524fb896-9424-4e89-834e-2d60da4a4ff6
