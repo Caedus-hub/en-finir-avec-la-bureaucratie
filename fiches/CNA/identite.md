@@ -20,10 +20,10 @@ sources:
   - nom_officiel, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/9685deae-0b56-404f-8d56-1382944ea5f5
   - sigle: https://solidarites.gouv.fr/creation-du-conseil-national-de-ladoption-cna
   - texte_fondateur, annee_creation, perimetre, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045135827/2026-10-20
-  - tutelle, statut_juridique: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000046806589
+  - tutelle, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046881642
 ---
 
 ## Notes
 
 - Les champs siren et categorie_juridique valent aucun. Cette instance sans personnalité morale distincte relève de l’État par le ministère chargé de l’enfance.
-- Le champ tutelle suit le placement prévu par l’article D. 148-0-1 du code de l’action sociale et des familles, issu du décret du 23 décembre 2022. Le classement sous le Premier ministre dans l’annuaire ne précise pas cette attribution. La liste ne comporte pas de ministère distinct intitulé Enfance.
+- Le champ tutelle reprend le placement auprès du ministre chargé de l’enfance prévu au I de l’article D. 147-34 du code de l’action sociale et des familles.
