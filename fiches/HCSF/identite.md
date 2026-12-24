@@ -19,7 +19,8 @@ rattachement: MIN-ECONOM
 sources:
   - nom_officiel, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/f7292116-7474-4e24-a388-fbf7dd698a22
   - sigle, statut_juridique, perimetre: https://www.economie.gouv.fr/hcsf/comprendre-le-hcsf/missions
-  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/JORFARTI000027754583
+  - sigle, statut_juridique, perimetre: https://www.assemblee-nationale.fr/dyn/16/comptes-rendus/seance/session-ordinaire-de-2023-2024/premiere-seance-du-lundi-29-avril-2024
+  - texte_fondateur, annee_creation, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/JORFARTI000027754583
   - tutelle, rattachement, annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027782501/2026-04-27
 ---
 
