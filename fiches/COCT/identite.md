@@ -20,7 +20,7 @@ sources:
   - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/edfec247-3472-4aa3-8db7-37f07ff8f953
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000019808460
   - annee_creation, statut_juridique: https://travail-emploi.gouv.fr/ministere/instances-rattachees/article/coct-conseil-d-orientation-des-conditions-de-travail
-  - tutelle, rattachement, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031073349
+  - statut_juridique, tutelle, rattachement, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031073349
 ---
 
 ## Notes
