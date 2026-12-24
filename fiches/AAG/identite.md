@@ -10,7 +10,7 @@ tutelle:
   - Ministre chargé de l'environnement
   - Ministre chargé du budget
 texte_fondateur: Code de l'environnement, art. L. 213-8-1
-texte_fondateur_url:
+texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054715732
 annee_creation:
 siege: Toulouse
 site_officiel: https://eau-grandsudouest.fr/
@@ -24,12 +24,13 @@ sources:
   - statut_juridique, texte_fondateur: https://www.senat.fr/rap/r25-441/r25-441_mono.html
   - statut_juridique, tutelle, texte_fondateur, siege, perimetre: https://eau-grandsudouest.fr/sites/default/files/2023-05/23030515-S2023-0233-Agence-eau-Adour-Garonne.pdf
   - statut_juridique, perimetre: https://eau-grandsudouest.fr/agence-eau/role-fonctionnement-agence
+  - statut_juridique, tutelle, texte_fondateur: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054715732
 ---
 
 ## Notes
 
 - categorie_juridique : avis de situation Sirene daté du 24/12/2026, p. 1 : « 7385 - Autre établissement public national administratif à compétence territoriale limitée ».
 - tutelle : le rapport de la Cour des comptes (observations définitives S2023-0233) publié sur le site de l'agence (PDF, p. 9) indique une tutelle sectorielle du ministère chargé de l'environnement et une double tutelle financière des ministères chargés de l'environnement et du budget.
-- texte_fondateur : l'article L. 213-8-1 du code de l'environnement fixe le statut actuel des agences de l'eau, d'après le rapport du Sénat et le rapport sur l'agence. Le texte de l'article n'a pas été lu directement.
-- texte_fondateur_url : laissé vide, aucun identifiant Légifrance de cet article n'a été lu.
+- texte_fondateur : article L. 213-8-1 du code de l'environnement (LEGIARTI000054715732, en vigueur depuis le 20/08/2026), lu dans les données ouvertes de la DILA (LEGI, archive Freemium_legi_global_20261108-140000.tar.gz) : il définit l'agence de l'eau comme un « établissement public de l'Etat à caractère administratif placé sous la tutelle du ministre chargé de l'environnement ». Les ministres chargés de la santé, de l'aménagement du territoire, de l'économie et de l'agriculture y sont seulement associés sur les sujets qui les concernent. La tutelle financière du ministère chargé du budget vient du rapport de la Cour des comptes, non de cet article.
+- texte_fondateur_url : lien formé avec l'identifiant de l'article lu dans la même archive.
 - annee_creation : laissé vide, les sources divergent. Le site de l'agence et le rapport sur l'agence (p. 9) indiquent une création par la loi du 16 décembre 1964 ; un rapport de la Cour des comptes (https://www.ccomptes.fr/sites/default/files/EzPublish/AgencesDeLEau.pdf) indique que les six agences financières de bassin, devenues agences de l'eau, ont été créées par le décret du 14 septembre 1966 pris en application de cette loi.
