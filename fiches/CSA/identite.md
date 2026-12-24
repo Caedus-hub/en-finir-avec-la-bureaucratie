@@ -12,13 +12,13 @@ texte_fondateur: Arrêté du 21 janvier 1988 portant création du Conseil supér
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000844354/2025-10-09
 annee_creation: 1988
 siege: Paris
-site_officiel: https://francearchives.gouv.fr/fr/section/87098471
+site_officiel: https://francearchives.fr/fr/section/87098471
 perimetre: inclus
 perimetre_motif: Le code du patrimoine prévoit la consultation de ce conseil national sur la politique des archives publiques et privées.
 rattachement: MIN-CULTUR
 sources:
-  - nom_officiel, sigle, statut_juridique, siege, tutelle, annee_creation, rattachement: https://lannuaire.service-public.gouv.fr/gouvernement/a3fd8d54-8ba5-45d4-b4eb-c48ff0df4db1
-  - nom_officiel, sigle, site_officiel, annee_creation: https://francearchives.gouv.fr/fr/section/87098471
+  - nom_officiel, sigle, statut_juridique, siege, tutelle, annee_creation, rattachement, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/a3fd8d54-8ba5-45d4-b4eb-c48ff0df4db1
+  - nom_officiel, sigle, annee_creation: https://francearchives.gouv.fr/fr/section/87098471
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000844354/2025-10-09
   - tutelle, perimetre, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019202819/2026-10-21
 ---
