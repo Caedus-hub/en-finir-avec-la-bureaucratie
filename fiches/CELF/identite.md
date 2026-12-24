@@ -5,7 +5,7 @@ nom_officiel: Commission d'enrichissement de la langue française
 sigle: CELF
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Commission interministérielle
+statut_juridique: Commission placée auprès du Premier ministre
 tutelle:
   - Premier ministre
 texte_fondateur: Décret n° 96-602 du 3 juillet 1996 relatif à l’enrichissement de la langue française
