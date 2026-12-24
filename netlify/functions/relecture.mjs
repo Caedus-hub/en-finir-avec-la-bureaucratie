@@ -254,29 +254,24 @@ function situation(pr, relectures) {
 async function liste(depot, nom) {
   const prs = (await pages(`/repos/${depot}/pulls?state=open&sort=created&direction=asc`, 5)).filter(p => !p.draft);
   const login = await compte();
-  const parPr = new Map(), verrousParPr = new Map(), agentsParPr = new Map();
-  if (prs.length) {
-    const depuis = prs.map(p => p.created_at).sort()[0];
-    const commentaires = await pages(`/repos/${depot}/issues/comments?since=${depuis}&sort=created&direction=asc`, 30);
-    for (const c of commentaires) {
-      const m = lireMarque(c, login);
-      const n = Number((c.issue_url || "").split("/").pop());
-      if (m && n) (parPr.get(n) || parPr.set(n, []).get(n)).push(m);
-      const v = lireVerrou(c, login);
-      if (v && n) (verrousParPr.get(n) || verrousParPr.set(n, []).get(n)).push(v);
-      const a = lireAgent(c);
-      if (a && n) (agentsParPr.get(n) || agentsParPr.set(n, []).get(n)).push(a);
-    }
-  }
+  // Seules les fiches étiquetées « contrôle humain » peuvent être proposées aux humains : on ne lit que leurs
+  // commentaires (relectures, verrous, comptes rendus d'agents), PR par PR, dix à la fois. Lire tous les commentaires
+  // du dépôt depuis la plus ancienne PR ouverte dépassait la limite de pages et oubliait les plus récents.
+  const etiquetees = prs.filter(p => (p.labels || []).some(l => l.name === ETIQUETTE_CONTROLE));
+  const commentairesParPr = new Map();
+  for (let i = 0; i < etiquetees.length; i += 10)
+    await Promise.all(etiquetees.slice(i, i + 10).map(async p =>
+      commentairesParPr.set(p.number, await pages(`/repos/${depot}/issues/${p.number}/comments`, 5))));
   return prs.map(p => {
-    const rel = parPr.get(p.number) || [];
+    const com = commentairesParPr.get(p.number) || [];
+    const rel = com.map(c => lireMarque(c, login)).filter(Boolean);
     return {
       pr: p.number, titre: p.title, auteur: p.user?.login, cree: p.created_at, maj: p.updated_at,
       sha: p.head.sha, situation: situation(p, rel), relectures: rel.length,
       dernier_relecteur: rel.length ? rel[rel.length - 1].relecteur : null,
-      verrou: vueVerrou(verrouActif(verrousParPr.get(p.number) || []), nom),
+      verrou: vueVerrou(verrouActif(com.map(c => lireVerrou(c, login)).filter(Boolean)), nom),
       propre: estSaFiche(nom, p.user?.login),
-      controle_humain: enControleHumain(p, agentsParPr.get(p.number) || []),
+      controle_humain: enControleHumain(p, com.map(lireAgent).filter(Boolean)),
     };
   });
 }
