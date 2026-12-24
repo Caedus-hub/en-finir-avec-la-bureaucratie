@@ -17,9 +17,9 @@ perimetre: inclus
 perimetre_motif: Le Conseil propose au ministre les objectifs généraux de la recherche archéologique et assure une mission de prospective scientifique.
 rattachement: MIN-CULTUR
 sources:
-  - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/d773fc07-86ae-4fe9-ae50-0d7a2b7e6689
+  - nom_officiel, sigle, siege, site_officiel, annee_creation: https://lannuaire.service-public.gouv.fr/gouvernement/d773fc07-86ae-4fe9-ae50-0d7a2b7e6689
   - annee_creation: https://archeologie.culture.gouv.fr/fr/conseil-national-de-la-recherche-archeologique
-  - texte_fondateur, statut_juridique: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000183141
+  - texte_fondateur, statut_juridique, annee_creation: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000183141
   - statut_juridique, tutelle, rattachement, perimetre: https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074236/LEGISCTA000024241691/
 ---
 
