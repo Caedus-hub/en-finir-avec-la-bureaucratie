@@ -14,12 +14,11 @@ annee_creation: 1970
 siege: Paris
 site_officiel: https://www.info.gouv.fr/organisation/commission-nationale-d-orientation-et-d-integration-cnoi
 perimetre: inclus
-perimetre_motif: La commission veille au respect des règles de recrutement des militaires et anciens militaires dans la fonction publique civile par la voie de l’article L. 4139-2 du code de la défense.
+perimetre_motif: La commission facilite l’accès des militaires à des emplois civils.
 rattachement: MIN-PREMIE
 sources:
-  - nom_officiel, sigle, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/be3798b8-fa7a-4970-b6e1-ddf0e6c6dc14
-  - annee_creation, perimetre, tutelle: https://www.info.gouv.fr/organisation/commission-nationale-d-orientation-et-d-integration-cnoi/presentation-de-la-cnoi
-  - texte_fondateur, statut_juridique, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038045295
+  - nom_officiel, sigle, siege, site_officiel, annee_creation, perimetre: https://lannuaire.service-public.gouv.fr/gouvernement/be3798b8-fa7a-4970-b6e1-ddf0e6c6dc14
+  - texte_fondateur, statut_juridique, tutelle, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038045295
 ---
 
 ## Notes
