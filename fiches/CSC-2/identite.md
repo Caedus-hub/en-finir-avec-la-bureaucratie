@@ -5,7 +5,7 @@ nom_officiel: Conseil supérieur de la coopération
 sigle: CSC
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Instance consultative administrative
+statut_juridique: Conseil pouvant être saisi pour avis par le ministre chargé du secteur coopératif
 tutelle:
   - Ministre chargé de l'économie sociale et solidaire
 texte_fondateur: Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération, article 5-1
@@ -19,10 +19,10 @@ rattachement:
 sources:
   - nom_officiel, siege, site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/dce7e45f-1d35-4ccc-8b77-2ffc0a231d33
   - sigle, statut_juridique, tutelle: https://www.economie.gouv.fr/ess
-  - nom_officiel, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054139736/2026-10-05
+  - nom_officiel, statut_juridique, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054139736/2026-10-05
   - tutelle: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000030621397/
   - annee_creation: https://www.senat.fr/comptes-rendus-seances/3eme/pdf/documents_parlementaires/1920/DP1920_0512_0620.pdf#page=46
-  - annee_creation: https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2024-2025/troisieme-seance-du-jeudi-10-avril-2025
+  - sigle, annee_creation: https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2024-2025/troisieme-seance-du-jeudi-10-avril-2025
 ---
 
 ## Notes
