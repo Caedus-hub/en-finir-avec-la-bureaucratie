@@ -29,5 +29,4 @@ sources:
 - nom_officiel, statut_juridique, tutelle, texte_fondateur : décret n° 2014-1679 du 30 décembre 2014, lu dans les données ouvertes de la DILA (archive LEGI du 08/11/2026), LEGITEXT000030049819 / JORFTEXT000030001939. Art. 1 pour le statut ; art. 3, version en vigueur depuis le 01/01/2020 (LEGIARTI000041435873), pour la tutelle conjointe.
 - annee_creation : le décret de création est daté du 30 décembre 2014 et son art. 1 est en vigueur depuis le 01/01/2015, date aussi donnée par l'avis de situation Sirene ; la fiche retient 2015.
 - categorie_juridique : avis de situation Sirene du 24/12/2026, p. 1 (7383).
-- Une association portant le même nom a un autre SIREN (510344401, unité cessée) ; il n'est pas repris.
 - sigle : aucun sigle relevé ; champ laissé vide.
