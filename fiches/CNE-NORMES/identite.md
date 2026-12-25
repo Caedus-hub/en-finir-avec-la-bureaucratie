@@ -11,7 +11,7 @@ texte_fondateur: LOI n° 2013-921 du 17 octobre 2013 portant création d'un Cons
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000028081940
 annee_creation: 2013
 siege: introuvable
-site_officiel: introuvable
+site_officiel: https://www.cnen.dgcl.interieur.gouv.fr/
 perimetre: inclus
 perimetre_motif: Conseil prévu par les articles L. 1212-1 à L. 1212-4 du code général des collectivités territoriales et porté à l'annexe PLF 2027 des commissions.
 rattachement:
@@ -23,6 +23,7 @@ sources:
   - annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028081974
   - statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045214388
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - site_officiel: https://www.cnen.dgcl.interieur.gouv.fr/
 ---
 
 ## Notes
@@ -32,4 +33,4 @@ sources:
 - **sigle** : « CNEN », employé dans la colonne d'observations de la ligne de l'annexe au PLF 2027 (page 104).
 - **tutelle** : introuvable. Les art. L. 1212-1 à L. 1212-4 en vigueur ne désignent aucune tutelle et ne placent le conseil auprès d'aucune autorité. **rattachement** laissé vide pour la même raison.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale, relevant de l'État.
-- **siege, site_officiel** : non trouvés dans les articles lus ni dans l'annexe.
+- **site_officiel** : site du conseil, hébergé par la direction générale des collectivités locales. **siege : introuvable**, aucune adresse sur les pages lues de ce site, dans les articles lus ni dans l'annexe.
