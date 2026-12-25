@@ -18,8 +18,8 @@ perimetre_motif: Conseil consultatif en activité, porté à l'annexe PLF 2027 d
 rattachement: MIN-EUROPE
 sources:
   - nom_officiel, texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000028324683
-  - sigle, statut_juridique, tutelle, annee_creation, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028324684
-  - rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051600006
+  - sigle, statut_juridique, tutelle, annee_creation, rattachement: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000028324684
+  - rattachement: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051600006
   - perimetre, rattachement: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
 ---
 
