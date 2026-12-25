@@ -19,7 +19,6 @@ rattachement: MIN-SPORTS
 sources:
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006067273
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006521450
-  - annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006075425
   - annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000021041656
   - nom_officiel: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029853360
   - nom_officiel, statut_juridique, tutelle, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042666539
