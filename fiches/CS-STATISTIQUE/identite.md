@@ -16,7 +16,7 @@ perimetre: inclus
 perimetre_motif: Comité institué par l'article 6 bis de la loi n° 51-711, qui se prononce sur le secret statistique et donne son avis sur les demandes d'accès aux données individuelles.
 rattachement:
 sources:
-  - nom_officiel, statut_juridique, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038314928
+  - nom_officiel, statut_juridique, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000038314928
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000701777
   - texte_fondateur, annee_creation: https://www.autorite-statistique-publique.fr/wp-content/uploads/2023/08/Le-comite-du-secret-statistique-Jean-Gaeremynck.pdf
   - nom_officiel, site_officiel: https://www.comite-du-secret.fr/le-comite/role/
