@@ -19,7 +19,7 @@ rattachement: MIN-PREMIE
 sources:
   - nom_officiel, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000722581
   - nom_officiel, statut_juridique, tutelle, perimetre, rattachement: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000030623051
-  - perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037286243
+  - perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037286243
 ---
 
 ## Notes
