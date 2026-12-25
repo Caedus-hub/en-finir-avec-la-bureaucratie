@@ -17,7 +17,7 @@ perimetre_motif: Commission consultative en activité, renouvelée pour cinq ans
 rattachement: MIN-EUROPE
 sources:
   - nom_officiel, statut_juridique, texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005619738
-  - rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038421100
+  - rattachement: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000038421100
   - annee_creation: https://www.diplomatie.gouv.fr/fr/le-ministere-en-action/promouvoir-les-entreprises-francaises-et-l-attractivite-de-la-france/soutenir-les-chercheurs-et-la-cooperation-scientifique-au-niveau-international
   - perimetre: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000049465770
   - nom_officiel, perimetre, rattachement: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
