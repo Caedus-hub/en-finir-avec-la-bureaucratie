@@ -19,7 +19,7 @@ perimetre_motif: Commission consultative de l'Etat qui donne un avis sur l'attri
 rattachement: MIN-TRAVAI
 sources:
   - nom_officiel, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000019957099
-  - annee_creation, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019957105
+  - annee_creation, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000019957105
   - nom_officiel, statut_juridique, tutelle, rattachement: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000038361111
   - perimetre: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000049403275
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
