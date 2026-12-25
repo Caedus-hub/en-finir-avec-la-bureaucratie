@@ -1,0 +1,33 @@
+---
+entite: CPOVAC-CASSATION
+bloc: identite
+nom_officiel: Commission de proposition aux offices vacants d'avocat au Conseil d'Etat et à la Cour de cassation
+sigle: introuvable
+siren: aucun
+categorie_juridique: aucun
+statut_juridique: Commission administrative à caractère consultatif
+tutelle: introuvable
+texte_fondateur: Décret n° 91-1125 du 28 octobre 1991 relatif aux conditions d'accès à la profession d'avocat au Conseil d'Etat et à la Cour de cassation
+texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006078222
+annee_creation: 1991
+siege: introuvable
+site_officiel: introuvable
+perimetre: inclus
+perimetre_motif: Commission consultative intervenant dans les nominations aux offices d'avocat au Conseil d'Etat et à la Cour de cassation faites par le ministre de la justice.
+rattachement:
+sources:
+  - nom_officiel, statut_juridique, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000043542842
+  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006078222
+  - perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000032579790
+  - perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000032579778
+  - nom_officiel, texte_fondateur, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+---
+
+## Notes
+
+- **texte_fondateur, annee_creation** : décret n° 91-1125 du 28 octobre 1991, dont la rédaction d'origine prévoit les nominations « sur proposition de la commission dont la composition est fixée par l'article 28 » (article 25). La composition actuelle figure à l'article 28 (LEGIARTI000032579778) et la consultation pour les offices créés à l'article 27 (LEGIARTI000032579790). Textes lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026).
+- **nom_officiel, statut_juridique** : nom lu à l'article 2 du décret n° 2021-665 du 26 mai 2021, relatif à des commissions administratives à caractère consultatif.
+- **perimetre** : le décret n° 2021-665 renouvelle la commission « pour une durée de cinq ans » à compter de sa publication, soit jusqu'en mai 2026. Aucun texte de renouvellement de 2026 n'a été trouvé dans la base LEGI consultée. L'annexe au PLF 2027 (page 55) la donne toujours, sans la signaler supprimée, et l'article 28 du décret de 1991 est en vigueur : elle est laissée dans le périmètre.
+- **tutelle** : introuvable. Les articles 27 et 28 confient au ministre de la justice les nominations et la désignation des membres de la commission, sans la placer auprès de lui ni désigner de tutelle.
+- **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale mentionnée.
+- **sigle, siege, site_officiel** : non trouvés dans les articles 25 à 28 du décret de 1991 et la ligne de l'annexe au PLF 2027.
