@@ -19,7 +19,7 @@ sources:
   - nom_officiel, statut_juridique, perimetre: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000051667582
   - texte_fondateur: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038022370
   - annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005629341
-  - annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006599644
+  - annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006599644
 ---
 
 ## Notes
