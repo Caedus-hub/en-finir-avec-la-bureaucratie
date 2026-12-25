@@ -2,7 +2,7 @@
 entite: CNU-HOSPITALIERE
 bloc: identite
 nom_officiel: Conseil national de l'urgence hospitalière
-sigle: introuvable
+sigle: CNUH
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Conseil créé auprès du ministre chargé de la santé
@@ -22,6 +22,7 @@ sources:
   - statut_juridique, tutelle, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000020130554
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000026478174
   - nom_officiel, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1089992/file/8-Jaune2026_Commissions.pdf
+  - sigle, nom_officiel, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
 ---
 
 ## Notes
@@ -31,4 +32,5 @@ sources:
 - Textes lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026).
 - **statut_juridique, tutelle, rattachement** : « créé auprès du ministre chargé de la santé » (article 1er des deux décrets). Le mot « tutelle » n'y est pas : la tutelle indiquée est celle du ministre auprès duquel il est créé ; les textes lus ne le disent pas indépendant.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale mentionnée ; son secrétariat est assuré par des directions générales du ministère (article 5 du décret de 2012).
-- **sigle, siege, site_officiel** : non trouvés dans les décrets de 2009 et de 2012 ni dans l'annexe au PLF 2026 ; aucune fiche dans l'annuaire de l'administration par recherche sur « urgence hospitalière ».
+- **siege, site_officiel** : non trouvés dans les décrets de 2009 et de 2012 ni dans l'annexe au PLF 2026 ; aucune fiche dans l'annuaire de l'administration par recherche sur « urgence hospitalière ».
+- **sigle** : « CNUH », lu dans l'annexe au PLF 2027, à la ligne du conseil (page 39), qui le liste toujours et ne le donne pas comme supprimé.
