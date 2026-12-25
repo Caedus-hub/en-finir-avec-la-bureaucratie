@@ -16,9 +16,9 @@ perimetre: inclus
 perimetre_motif: Commission consultative réunie par le Gouvernement en application de l'article 7 de la loi n° 2010-2 ; elle peut adresser des recommandations au Gouvernement et au Parlement.
 rattachement:
 sources:
-  - nom_officiel, statut_juridique, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028345528
+  - nom_officiel, statut_juridique, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000028345528
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021625586
-  - annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021628040
+  - annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000021628040
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
 ---
 
