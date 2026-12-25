@@ -16,7 +16,6 @@ perimetre: inclus
 perimetre_motif: Groupement d'intérêt public classé par l'Insee parmi les organismes divers d'administration centrale.
 rattachement:
 sources:
-  - nom_officiel: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000053317376
   - perimetre: https://www.insee.fr/fr/statistiques/fichier/8574832/Liste_ODAC_SD2023.pdf
   - sigle, siren, categorie_juridique, statut_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/18450310000036
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=184503100
