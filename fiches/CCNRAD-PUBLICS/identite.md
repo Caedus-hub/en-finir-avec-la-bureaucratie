@@ -17,7 +17,7 @@ perimetre: inclus
 perimetre_motif: Instance consultative de l'Etat prévue aux articles R. 2197-1 et suivants du code de la commande publique, réunie en 2025.
 rattachement: MIN-ECONOM
 sources:
-  - nom_officiel, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051685740
+  - nom_officiel, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051685740
   - statut_juridique, tutelle, rattachement, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037729485
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006291134
   - annee_creation: https://questions.assemblee-nationale.fr/q14/14-83235QE.htm
