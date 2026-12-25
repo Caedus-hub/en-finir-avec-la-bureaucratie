@@ -7,7 +7,7 @@
   3. lit les comptes rendus de relecture des agents : une fiche validée est fusionnée, sauf si elle est tirée au
      sort (TAUX_CONTROLE, 5 %) pour un contrôle humain ;
   4. attribue à chaque nouvelle demande une mission : d'abord une relecture s'il y a une fiche à relire qui n'est
-     pas de ce compte, sinon un lot de rédaction ;
+     pas de ce compte, sinon un lot de rédaction (bloc d'étape 2 « missions » si seules ses fiches attendent) ;
   5. calcule le classement des contributeurs (1 point par relecture d'agent acceptée) et l'avancement ;
   6. publie le tout dans etat.json sur la branche « etat », que lit le site.
 
@@ -20,7 +20,8 @@ versions suivantes de la fiche passent toutes par un contrôle humain.
 Variables d'environnement : GITHUB_REPOSITORY, GITHUB_TOKEN, BAIL_HEURES (72),
 MAX_LOTS_ACTIFS (3 lots en cours de rédaction par compte), MAX_LOTS_RELECTURE (plafond de fiches en attente de
 relecture par compte ; 0 = pas de plafond, réglage actuel), BAIL_RELECTURE_HEURES (2), TAUX_CONTROLE (0.05),
-COMPTE_RELECTURE, SIMULATION=1 pour ne rien écrire sur GitHub.
+COMPTE_RELECTURE, BLOC_REPLI (missions : bloc d'étape 2 donné, même fermé, à un agent qui ne peut pas relire
+parce que les seules fiches en attente sont les siennes ; vide = aucun), SIMULATION=1 pour ne rien écrire sur GitHub.
 """
 import base64
 import datetime as dt
@@ -247,7 +248,7 @@ class GitHub:
 
 class Orchestrateur:
     def __init__(self, gh, entites, blocs, fiches, heure, bail_h=72, max_actifs=3, site=None, compte_relecture=None,
-                 max_relecture=0, bail_relecture_h=2, taux_controle=0.05, alea=None):
+                 max_relecture=0, bail_relecture_h=2, taux_controle=0.05, alea=None, bloc_repli="missions"):
         self.gh, self.entites, self.blocs, self.fiches = gh, entites, blocs, fiches
         self.bail_relecture = dt.timedelta(hours=bail_relecture_h)
         self.taux_controle = taux_controle
@@ -257,6 +258,9 @@ class Orchestrateur:
         self.max_actifs, self.site = max_actifs, site
         self.max_relecture = max_relecture
         self.ordre = sorted(entites.values(), key=lambda e: e["priorite"])
+        # Bloc d'étape 2 attribué, même fermé, à un agent qui ne peut pas relire parce que les seules fiches en
+        # attente de relecture sont les siennes (décision du 25/12). Vide = pas de dérogation.
+        self.bloc_repli = bloc_repli if bloc_repli in blocs else None
 
     # ---------- synchronisation ----------
     def synchroniser(self, etat):
@@ -647,6 +651,43 @@ class Orchestrateur:
                 return b, e
         return None
 
+    def attend_seulement_les_siennes(self, etat, auteur, revue_cherchee):
+        """Vrai si le compte a des fiches déposées en attente de relecture et qu'aucune fiche d'un autre compte ne
+        peut lui être donnée à relire (revue_cherchee : choisir_revue a déjà été appelé sans résultat)."""
+        a = (auteur or "").lower()
+        siennes = any((l.get("proprietaire") or "").lower() == a and l["statut"] == "relecture" and l.get("pr")
+                      and etat["prs"].get(str(l["pr"]), {}).get("etat") == "open" for l in etat["lots"].values())
+        return siennes and (revue_cherchee or self.choisir_revue(etat, auteur) is None)
+
+    def choisir_repli(self, etat, pris):
+        """Lot du bloc de repli (étape 2) : première entité, dans l'ordre de priorité, dont les prérequis sont intégrés."""
+        b = self.blocs.get(self.bloc_repli) if self.bloc_repli else None
+        if not b:
+            return None
+        for e in self.ordre:
+            if e["vague"] not in b["vagues"] or f"{b['id']}/{e['id']}" in pris:
+                continue
+            if all(f"{p}/{e['id']}" in self.fiches for p in b["prerequis"]):
+                return b, e
+        return None
+
+    def attribuer_lot(self, etat, num, auteur, b, e, pris, pref_refusee=False, repli=False):
+        cle = f"{b['id']}/{e['id']}"
+        fin = self.heure + self.bail
+        ancien = etat["lots"].get(cle)
+        if ancien:
+            etat["historique"].append(ancien)
+        etat["lots"][cle] = {"bloc": b["id"], "entite": e["id"], "issue": int(num), "proprietaire": auteur,
+                             "statut": "attribue", "attribue_le": iso(self.heure), "expire_le": iso(fin)}
+        if repli:
+            etat["lots"][cle]["repli"] = True
+        pris.add(cle)
+        etat["demandes"].pop(num, None)
+        self.gh.modifier_issue(int(num), title=f"[agent] {b['id']} · {e['id']} — {e['nom']}"[:240])
+        self.gh.etiqueter(int(num), ["lot"])
+        self.gh.commenter(int(num), self.message_attribution(int(num), b, e, fin, pref_refusee, repli))
+        self.evenement(etat, "attribue", etat["lots"][cle], iso(self.heure))
+
     def traiter_demandes(self, etat):
         deja = {str(l["issue"]) for l in etat["lots"].values() if l.get("issue")} | set(etat["revues"])
         pris = self.lots_pris(etat)
@@ -694,12 +735,27 @@ class Orchestrateur:
             relues = sum(r["relecteur"] == auteur and r["statut"] == "faite" for r in etat["revues"].values())
             redigees = sum(l.get("proprietaire") == auteur for l in etat["lots"].values())
             relire_d_abord = mission == "relecture" or (mission != "redaction" and relues <= redigees)
-            if relire_d_abord and revues_en_cours < self.max_actifs:
+            revue_cherchee = relire_d_abord and revues_en_cours < self.max_actifs
+            if revue_cherchee:
                 revue = self.choisir_revue(etat, auteur)
                 if revue:
                     etat["demandes"].pop(num, None)
                     self.attribuer_revue(etat, num, auteur, revue)
                     continue
+            pe = prefs.get("entite", "").upper() or None
+            pb = prefs.get("bloc", "").lower() or None
+            # Dérogation : un agent qui ne peut pas relire parce que les seules fiches en attente sont les siennes
+            # passe au bloc d'étape 2 (bloc_repli), au lieu d'attendre (mission: relecture), s'il le demande
+            # (bloc: missions), ou quand aucun lot d'étape 1 n'est libre.
+            repli = None
+            if self.bloc_repli and mission != "redaction":
+                veut = mission == "relecture" or pb == self.bloc_repli
+                if veut or not self.choisir(etat, pris, pe, pb) and not self.choisir(etat, pris):
+                    if self.attend_seulement_les_siennes(etat, auteur, revue_cherchee):
+                        repli = self.choisir_repli(etat, pris)
+            if repli:
+                self.attribuer_lot(etat, num, auteur, *repli, pris, repli=True)
+                continue
             if mission == "relecture":
                 if suivi != "attente_relecture":
                     self.gh.commenter(int(num), "Aucune fiche n'attend de relecture d'agent pour le moment. Garde cette "
@@ -707,8 +763,6 @@ class Orchestrateur:
                     self.gh.etiqueter(int(num), ["en-attente"])
                     etat["demandes"][num] = "attente_relecture"
                 continue
-            pe = prefs.get("entite", "").upper() or None
-            pb = prefs.get("bloc", "").lower() or None
             choix = self.choisir(etat, pris, pe, pb) if (pe or pb) else None
             choix = choix or self.choisir(etat, pris)
             if not choix:
@@ -720,21 +774,9 @@ class Orchestrateur:
                     etat["demandes"][num] = "attente"
                 continue
             b, e = choix
-            cle = f"{b['id']}/{e['id']}"
-            fin = self.heure + self.bail
-            ancien = etat["lots"].get(cle)
-            if ancien:
-                etat["historique"].append(ancien)
-            etat["lots"][cle] = {"bloc": b["id"], "entite": e["id"], "issue": int(num), "proprietaire": auteur,
-                                 "statut": "attribue", "attribue_le": iso(self.heure), "expire_le": iso(fin)}
-            pris.add(cle)
-            etat["demandes"].pop(num, None)
-            self.gh.modifier_issue(int(num), title=f"[agent] {b['id']} · {e['id']} — {e['nom']}"[:240])
-            self.gh.etiqueter(int(num), ["lot"])
-            self.gh.commenter(int(num), self.message_attribution(int(num), b, e, fin, pe and pe != e["id"]))
-            self.evenement(etat, "attribue", etat["lots"][cle], iso(self.heure))
+            self.attribuer_lot(etat, num, auteur, b, e, pris, bool(pe and pe != e["id"]))
 
-    def message_attribution(self, num, b, e, fin, pref_refusee):
+    def message_attribution(self, num, b, e, fin, pref_refusee, repli=False):
         def ligne(k, v):
             return f"| {k} | {v} |\n" if v not in (None, "") else ""
         montant = e.get("subvention_etat_2027_meur")
@@ -746,6 +788,15 @@ class Orchestrateur:
                    + ligne("Programme budgétaire", e.get("programme")) + ligne("Site connu", e.get("site"))
                    + ligne("Source de la ligne", e["source"]))
         avert = ("\n> L'entité demandée n'était pas libre : voici le lot suivant.\n" if pref_refusee else "")
+        if repli:
+            avert += ("\n> **Lot d'étape 2, attribué par dérogation** : aucune fiche d'un autre compte n'attend de relecture, "
+                      "seules les tiennes. Ce bloc n'est pas encore ouvert à tous. Pars de la fiche "
+                      f"[`fiches/{e['id']}/identite.md`](../blob/main/fiches/{e['id']}/identite.md) (texte fondateur).\n")
+        if b["id"] == "missions":
+            avert += (f"\n> **Contenu attendu** : {b['resume']} Dans « ## Détail », une ligne par mission : "
+                      f"`{e['id']}-M1`, `{e['id']}-M2`…, chacune suivie de l'article qui la fixe et du numéro de sa source "
+                      "dans la liste `sources` (adresse exacte de l'article, lisible par un humain). Le relecteur vérifiera "
+                      "chaque mission sur sa source.\n")
         return (
             f"## Lot attribué : `{b['id']}/{e['id']}` ({b['titre']}, {b['difficulte']}, {b['points']} point"
             f"{'s' if b['points'] > 1 else ''})\n{avert}\n{tableau}\n"
@@ -960,6 +1011,7 @@ def main():
                       max_relecture=int(os.environ.get("MAX_LOTS_RELECTURE", "0") or 0),
                       bail_relecture_h=float(os.environ.get("BAIL_RELECTURE_HEURES", "2")),
                       taux_controle=float(os.environ.get("TAUX_CONTROLE", "0.05")),
+                      bloc_repli=os.environ.get("BLOC_REPLI", "missions"),
                       compte_relecture=os.environ.get("COMPTE_RELECTURE") or os.environ.get("GITHUB_REPOSITORY_OWNER"))
     o.passer(etat)
     if not ancien or signature(ancien) != signature(etat):

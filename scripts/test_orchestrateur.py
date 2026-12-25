@@ -408,11 +408,23 @@ def test_relecture_agents(entites, blocs):
     verifier(etat["controles"]["23"][sha23] == "tiree", "tirage sous le taux : contrôle humain")
     verifier(not any(c.endswith("/pulls/23/merge") for _, c, _ in gh.ecritures), "fiche tirée au sort non fusionnée")
 
-    # alice demande une relecture alors que seules ses fiches attendent : elle patiente
+    # alice demande une relecture alors que seules ses fiches attendent : sans bloc de repli, elle patiente
     gh.issue(9, "[agent] lot", "alice", h(110), corps="mission: relecture")
-    passage(t + dt.timedelta(minutes=110))
+    Orchestrateur(gh, entites, blocs, set(fiches), t + dt.timedelta(minutes=110), max_actifs=3,
+                  compte_relecture="mainteneur", alea=lambda: tirages[0], bloc_repli="").passer(etat)
     verifier("9" not in etat["revues"] and etat["demandes"].get("9") == "attente_relecture",
              "jamais de relecture de ses propres fiches")
+    # avec le bloc de repli (réglage par défaut), la même demande reçoit un lot d'étape 2 « missions », même fermé,
+    # sur une entité dont l'identité est intégrée
+    passage(t + dt.timedelta(minutes=111))
+    lot9 = next((l for l in etat["lots"].values() if l.get("issue") == 9), {})
+    verifier(lot9.get("bloc") == "missions" and lot9.get("repli") and f"identite/{lot9.get('entite')}" in fiches,
+             f"seules ses fiches attendent : lot d'étape 2 par dérogation ({lot9})")
+    verifier("dérogation" in gh.commentaires[9][-1] and f"{lot9.get('entite')}-M1" in gh.commentaires[9][-1],
+             "le message du lot explique la dérogation et la numérotation des missions")
+    # bob, lui, a des fiches d'autres comptes à relire : pas de dérogation
+    verifier(not any(l.get("repli") and l["proprietaire"] == "bob" for l in etat["lots"].values()),
+             "pas de lot d'étape 2 pour qui peut relire")
 
     # une mission sans compte rendu expire après 2 h
     gh.prs[21]["head"]["sha"] = "f" * 40  # alice a corrigé la PR 21 : nouvelle version à relire
@@ -423,6 +435,32 @@ def test_relecture_agents(entites, blocs):
     verifier(etat["revues"]["11"]["statut"] == "expiree" and gh.items[11]["state"] == "closed", "mission expirée après 2 h")
     verifier(etat["compteurs"]["relectures_agents"] == 3 and etat["compteurs"]["relectures_contredites"] == 1,
              f"compteurs de relecture ({etat['compteurs']})")
+
+
+def test_relecture_bloc():
+    """Compte rendu d'agent sur une fiche de bloc d'étape 2 : une ligne par mission numérotée."""
+    from relecture_agents import controler
+    fiche = ("---\nentite: ANAH\nbloc: missions\nannee_des_donnees: 2026\nsources:\n"
+             "  - https://exemple.gouv.fr/art-1\n  - https://exemple.gouv.fr/art-2\n---\n\n## Synthèse\n\nDeux missions.\n\n"
+             "## Détail\n\n- ANAH-M1 : aider à rénover (source 1)\n- ANAH-M2 : lutter contre l'habitat indigne (source 2)\n")
+    sha = "b" * 40
+
+    def cr(lignes, verdict="valider"):
+        t = f'<!-- relecture-agent {{"verdict": "{verdict}", "sha": "{sha}"}} -->\n## Relecture\n\n'
+        t += "| Champ | Valeur dans la fiche | Lu sur | Verdict | Remarque |\n|---|---|---|---|---|\n"
+        return t + "".join(f"| {c} | … | {u} | {v} | {r} |\n" for c, u, v, r in lignes)
+
+    ok = cr([("ANAH-M1", "https://exemple.gouv.fr/art-1", "juste", ""), ("ANAH-M2", "https://exemple.gouv.fr/art-2", "juste", "")])
+    v, err = controler(ok, fiche, sha)
+    verifier(v == "valider" and not err, f"bloc missions : compte rendu complet accepté ({err})")
+    v, err = controler(cr([("ANAH-M1", "https://exemple.gouv.fr/art-1", "juste", "")]), fiche, sha)
+    verifier(v is None and any("ANAH-M2" in e for e in err), "bloc missions : une mission sans ligne → refus")
+    v, err = controler(cr([("ANAH-M1", "https://ailleurs.fr/", "juste", ""),
+                           ("ANAH-M2", "https://exemple.gouv.fr/art-2", "juste", "")]), fiche, sha)
+    verifier(v is None and any("Lu sur" in e for e in err), "bloc missions : « Lu sur » hors des sources → refus")
+    vide = fiche.split("## Détail")[0]
+    v, err = controler(cr([]), vide, sha)
+    verifier(v is None, "bloc missions sans mission numérotée : pas de validation")
 
 
 def main():
@@ -527,6 +565,7 @@ def main():
     verifier(pub["relecteurs"] and pub["relecteurs"][0]["points"] == 3, "relecteurs publiés dans la vue publique")
     verifier("identite/ADEME" in pub["lots"] and taille < 50_000, f"vue publique compacte ({taille} octets)")
     test_relecture_agents(entites, blocs)
+    test_relecture_bloc()
     test_compte_disparu(entites, blocs)
     test_fusion_refusee(entites, blocs)
     print(f"\n{verifier.echecs} échec(s)")

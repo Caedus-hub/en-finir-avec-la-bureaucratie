@@ -14,6 +14,9 @@ suivie d'un tableau, une ligne par information de la fiche :
 « notes » pour un « aucun » expliqué dans les notes. Pour valider, chaque champ rempli doit avoir sa ligne,
 avec « juste ». Pour demander une correction, au moins une ligne « faux » avec une remarque, ou une remarque
 générale (ligne « **Remarque générale :** … »).
+
+Fiche d'un bloc d'étape 2 (ex. fiches/ANAH/missions.md) : une ligne par élément numéroté de la fiche
+(ANAH-M1, ANAH-M2…), « Lu sur » étant l'une des adresses de sa liste « sources ».
 """
 import json
 import re
@@ -49,9 +52,13 @@ def lignes_tableau(corps):
         cellules = [c.strip() for c in m.group(1).split("|")]
         if len(cellules) < 4:
             continue
-        champ = cellules[0].strip("`* ").lower()
-        if not re.fullmatch(r"[a-z_]+", champ) or champ == "champ":
-            continue
+        champ = cellules[0].strip("`* ")
+        if re.fullmatch(r"[A-Za-z0-9-]+-[A-Z]+\d+", champ):  # élément numéroté d'une fiche de bloc (ANAH-M1)
+            champ = champ.upper()
+        else:
+            champ = champ.lower()
+            if not re.fullmatch(r"[a-z_]+", champ) or champ == "champ":
+                continue
         lu_sur = re.sub(r"^<|>$", "", cellules[2].strip("` "))
         m_lien = re.search(r"\((https?://[^)\s]+)\)", lu_sur)  # [texte](adresse)
         if m_lien:
@@ -71,6 +78,23 @@ def champs_a_verifier(entete):
             continue
         res.append(c)
     return res
+
+
+def elements_du_bloc(entete, corps_fiche):
+    """Éléments numérotés d'une fiche de bloc (ANAH-M1, ANAH-M2…), dans l'ordre."""
+    ident = re.escape(str(entete.get("entite") or ""))
+    vus = []
+    for x in re.findall(rf"\b{ident}-[A-Z]+\d+\b", corps_fiche or ""):
+        if x not in vus:
+            vus.append(x)
+    return vus
+
+
+def adresses_du_bloc(entete):
+    adresses = set()
+    for s in entete.get("sources") or []:
+        adresses.update(u.rstrip(").,;") for u in re.findall(r"https?://\S+", str(s)))
+    return adresses
 
 
 def adresses_par_champ(entete):
@@ -104,13 +128,21 @@ def controler(corps, texte_fiche, sha_attendu):
         erreurs.append(f"la fiche a changé depuis ta relecture (version relue {sha[:7]}, version actuelle "
                        f"{sha_attendu[:7]}) : relis la version actuelle")
     try:
-        entete, _ = lire_entete(texte_fiche)
+        entete, corps_fiche = lire_entete(texte_fiche)
     except ValueError as e:
         return None, erreurs + [f"fiche illisible : {e}"]
     tableau = lignes_tableau(corps)
-    adresses = adresses_par_champ(entete)
+    if entete.get("bloc", "identite") != "identite":
+        champs = elements_du_bloc(entete, corps_fiche)
+        toutes = adresses_du_bloc(entete)
+        adresses = {c: toutes for c in champs}
+        if not champs and verdict == "valider":
+            erreurs.append("fiche sans élément numéroté (ex. « ID-M1 ») : elle ne peut pas être validée")
+    else:
+        champs = champs_a_verifier(entete)
+        adresses = adresses_par_champ(entete)
     faux = []
-    for c in champs_a_verifier(entete):
+    for c in champs:
         ligne = tableau.get(c)
         if not ligne:
             if verdict != "corriger":  # pour valider, chaque champ doit avoir été vérifié

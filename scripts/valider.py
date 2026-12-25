@@ -278,6 +278,8 @@ def valider_fiche(chemin_rel, racine, entites, blocs, r, en_ligne=False):
             r.erreur(f, "« annee_des_donnees » : année sur 4 chiffres")
         if "## Synthèse" not in corps:
             r.erreur(f, "section « ## Synthèse » manquante")
+        if bloc == "missions" and not re.search(rf"\b{re.escape(ident)}-M\d+\b", corps):
+            r.erreur(f, f"bloc missions : numéroter chaque mission « {ident}-M1 », « {ident}-M2 »… (voir le message du lot)")
 
 
 def fichiers_de_la_pr(racine, base):
