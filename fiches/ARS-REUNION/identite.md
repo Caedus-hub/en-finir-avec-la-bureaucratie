@@ -13,7 +13,7 @@ tutelle:
   - Ministre chargé des personnes handicapées
 texte_fondateur: Loi n° 2019-774 du 24 juillet 2019 relative à l'organisation et à la transformation du système de santé, art. 64, III
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000038824761/
-annee_creation: 2019
+annee_creation: 2020
 siege: Saint-Denis
 site_officiel: https://www.lareunion.ars.sante.fr/
 perimetre: inclus
@@ -22,6 +22,7 @@ rattachement:
 sources:
   - statut_juridique, tutelle: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049391741
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000038824761/
+  - annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000038824928
   - nom_officiel, perimetre: https://www.insee.fr/fr/statistiques/fichier/8574832/Liste_ODAC_SD2023.pdf
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=130026057
   - nom_officiel, sigle, siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13002605700013
@@ -32,7 +33,7 @@ sources:
 
 - **statut_juridique, tutelle** : code de la santé publique, art. L. 1432-1 (LEGIARTI000049391741), lu dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026) : les agences régionales de santé « sont placées sous la tutelle des ministres chargés de la santé, de l'assurance maladie, des personnes âgées et des personnes handicapées ».
 - **texte_fondateur** : loi n° 2019-774, art. 64, III (LEGIARTI000038824928), lue dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026, texte LEGITEXT000038824761) : « Au 1er janvier 2020 » il est créé une agence régionale de santé de La Réunion et une agence régionale de santé de Mayotte.
-- **annee_creation** : 2019, année du texte créateur ; création effective au 1er janvier 2020, date que Sirene donne aussi pour le début d'activité. L'agence reprend une partie de l'agence de santé de l'océan Indien (même article).
+- **annee_creation** : 2020. La loi n° 2019-774 est datée du 24 juillet 2019, mais son article 64, III (LEGIARTI000038824928) crée l'agence « Au 1er janvier 2020 » : c'est l'année de prise d'effet qui est retenue. Sirene donne la même date pour le début d'activité. L'agence reprend une partie de l'agence de santé de l'océan Indien (même article).
 - **siege** : Saint-Denis, selon l'avis de situation Sirene (p. 1).
 - **siren, categorie_juridique** : unité active, catégorie 7385, lue dans l'avis de situation Sirene (p. 1) et dans l'API Recherche d'entreprises.
 - **nom_officiel, perimetre** : la liste des organismes divers d'administration centrale de l'Insee (2023) cite l'agence (p. 6). La fiche ARS de cette base décrit la catégorie des agences ; la présente fiche décrit cette agence seule.
