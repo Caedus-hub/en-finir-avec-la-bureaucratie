@@ -8,7 +8,7 @@ categorie_juridique: aucun
 statut_juridique: Commission administrative à caractère consultatif
 tutelle:
   - Ministre chargé des sports
-texte_fondateur: Décret n° 83-144 du 24 février 1983 portant création d'un Conseil supérieur des sports de montagne
+texte_fondateur: Décret n° 83-144 du 24 février 1983 portant création d'un Conseil supérieur des sports de montagne auprès du ministre chargé des sports
 texte_fondateur_url:
 annee_creation: 1983
 siege: introuvable
