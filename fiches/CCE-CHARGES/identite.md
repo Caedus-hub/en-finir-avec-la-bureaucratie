@@ -14,9 +14,9 @@ siege: introuvable
 site_officiel: introuvable
 perimetre: inclus
 perimetre_motif: Formation du Comité des finances locales consultée sur la compensation des transferts de compétences entre l'Etat et les collectivités territoriales (art. L. 1211-4-1).
-rattachement:
+rattachement: CF-LOCALES
 sources:
-  - nom_officiel, statut_juridique, texte_fondateur, annee_creation, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006389116
+  - nom_officiel, statut_juridique, texte_fondateur, annee_creation, perimetre, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006389116
   - perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044166858
 ---
 
