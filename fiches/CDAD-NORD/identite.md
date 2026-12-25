@@ -9,7 +9,7 @@ statut_juridique: Groupement d'intérêt public (GIP)
 tutelle: introuvable
 texte_fondateur: Loi n° 91-647 du 10 juillet 1991 relative à l'aide juridique, art. 54 et 55
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000039280543
-annee_creation: introuvable
+annee_creation: 1993
 siege: Lille
 site_officiel: https://www.cdad-nord.justice.fr
 perimetre: inclus
@@ -19,6 +19,7 @@ sources:
   - texte_fondateur, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033458636
   - statut_juridique, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000039280543
   - nom_officiel, perimetre: https://www.insee.fr/fr/statistiques/fichier/8574832/Liste_ODAC_SD2023.pdf
+  - annee_creation: https://lenord.fr/upload/lenorddocuments/2.1%20DirAS-2023-287.pdf
   - statut_juridique, site_officiel: https://www.cdad-nord.justice.fr/6/le-cdad.html
   - site_officiel: https://lannuaire.service-public.gouv.fr/hauts-de-france/nord/9be56345-d601-445d-a218-68e4f0f3db09
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=180010076
@@ -27,8 +28,8 @@ sources:
 
 ## Notes
 
-- **texte_fondateur** : loi n° 91-647, articles 54 (LEGIARTI000033458636) et 55 (LEGIARTI000039280543), lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026), Légifrance refusant l'accès automatique. La loi ne nomme pas ce groupement ; sa convention constitutive n'a pas été lue.
-- **annee_creation : introuvable.** Les pages lues du site du groupement, la fiche de l'annuaire de l'administration et la délibération du Département du Nord DirAS/2023/287 sur le renouvellement de la convention (https://lenord.fr/espace-documentaire/deliberation-diras-2023-287-commission-permanente-du-26-juin-2023) ne donnent pas, dans le texte lu, l'année de création ; les pages scannées de la convention annexée n'ont pas toutes été lues. Sirene donne une activité depuis le 21 décembre 1993 ; cette date d'immatriculation n'est pas reprise.
+- **texte_fondateur** : loi n° 91-647, articles 54 (LEGIARTI000033458636) et 55 (LEGIARTI000039280543), lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026), Légifrance refusant l'accès automatique. La loi ne nomme pas ce groupement. Sa convention constitutive de 1993 n'a pas été lue ; la convention de renouvellement jointe à la délibération de 2023 a été lue en partie.
+- **annee_creation** : la convention de renouvellement jointe à la délibération DirAS/2023/287 du Département du Nord (PDF p. 3, page numérisée) écrit que le groupement a été créé par convention du 3 mai 1993, modifiée par avenant et publiée le 21 décembre 1993. Sirene donne une activité depuis le 21 décembre 1993, même année.
 - **tutelle : introuvable.** La loi désigne un commissaire du Gouvernement sans désigner de tutelle. Les pages consultées pour ce groupement n'en désignent pas.
 - **site_officiel** : site propre du groupement, cité par la fiche de l'annuaire de l'administration.
 - **siege** : Lille, selon l'avis de situation Sirene (p. 1).
