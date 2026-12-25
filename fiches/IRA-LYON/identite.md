@@ -21,7 +21,7 @@ sources:
   - annee_creation, perimetre: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000053408239
   - nom_officiel, perimetre: https://www.insee.fr/fr/statistiques/fichier/8574832/Liste_ODAC_SD2023.pdf
   - annee_creation, site_officiel: https://www.ira-lyon.gouv.fr/linstitut/le-mot-du-directeur/
-  - sigle, siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/19691861900015
+  - sigle, siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/19691861900012
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=196918619
   - site_officiel: https://lannuaire.service-public.gouv.fr/gouvernement/167afe78-d58c-47c8-a6c4-a4a1cdcf3693
 ---
