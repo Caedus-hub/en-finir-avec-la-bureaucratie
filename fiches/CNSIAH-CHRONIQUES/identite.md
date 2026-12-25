@@ -18,7 +18,7 @@ rattachement:
 sources:
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037289959
   - texte_fondateur, annee_creation: https://cns.sante.fr/a-propos-du-cns/mission-et-organisation
-  - texte_fondateur: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006219332
+  - texte_fondateur: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006219332
   - sigle, annee_creation: https://cns.sante.fr/a-propos-du-cns/mission-et-organisation
   - statut_juridique, tutelle: https://cns.sante.fr/a-propos-du-cns/questions-reponses
   - siege: https://cns.sante.fr/contacter-le-cns
