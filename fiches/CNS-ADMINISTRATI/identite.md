@@ -1,0 +1,33 @@
+---
+entite: CNS-ADMINISTRATI
+bloc: identite
+nom_officiel: Commission nationale des sanctions administratives
+sigle: introuvable
+siren: aucun
+categorie_juridique: aucun
+statut_juridique: Commission nationale
+tutelle:
+  - Ministre chargé des transports
+texte_fondateur: Code des transports, art. L. 3452-3
+texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023152083
+annee_creation: 2011
+siege: introuvable
+site_officiel: introuvable
+perimetre: inclus
+perimetre_motif: Commission prévue par l'article L. 3452-3 du code des transports, en vigueur, et portée à l'annexe PLF 2027 des commissions, avec des réunions en 2025.
+rattachement: MIN-TRANSP
+sources:
+  - nom_officiel, statut_juridique, tutelle, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033450717
+  - tutelle, texte_fondateur, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038314810
+  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023152083
+  - annee_creation: https://questions.assemblee-nationale.fr/q14/14-83465QE.htm
+  - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+---
+
+## Notes
+
+- **texte_fondateur, annee_creation** : la mention d'une « commission nationale des sanctions administratives placée auprès du ministre chargé des transports » apparaît à l'article L. 3452-3 dans sa version en vigueur depuis le 13 janvier 2011 (la version précédente n'en parle pas), d'où l'année 2011 ; le texte qui a modifié l'article à cette date n'a pas été identifié. Textes lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026).
+- **annee_creation, autres années possibles** : une commission des sanctions administratives existait au sein du Conseil national des transports (décret n° 84-139, art. 15) ; le décret n° 2013-448 du 30 mai 2013 a ensuite organisé la commission nationale, que la réponse à la question écrite n° 83465 (Assemblée nationale) dit auparavant rattachée à ce conseil et placée depuis sous l'autorité directe du ministre. L'année de la formation de 1984 n'est pas reprise : autre nom et simple formation d'un conseil. Choix à vérifier.
+- **tutelle** : « La commission nationale des sanctions administratives est placée auprès du ministre chargé des transports » (art. R. 3452-26) ; le mot « tutelle » n'y figure pas. **rattachement** : MIN-TRANSP pour la même raison.
+- **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale, relevant de l'État.
+- **sigle, siege, site_officiel** : non trouvés dans les articles lus, l'annexe au PLF 2027 (page 117), l'annuaire de l'administration (aucun résultat) ni par une recherche web.
