@@ -17,7 +17,7 @@ perimetre: inclus
 perimetre_motif: Comité prévu par le code de l'environnement (art. L. 213-1), listé comme instance en activité par l'annexe au PLF 2027.
 rattachement: MIN-TRANSI
 sources:
-  - nom_officiel, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006846627
+  - nom_officiel, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006846627
   - texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068236
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037290142
   - nom_officiel, statut_juridique, tutelle, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000052219716
