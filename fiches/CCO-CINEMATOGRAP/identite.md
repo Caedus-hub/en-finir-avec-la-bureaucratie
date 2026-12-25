@@ -21,7 +21,6 @@ sources:
   - nom_officiel, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029231794
   - nom_officiel, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029231746
   - tutelle: https://www.vie-publique.fr/files/rapport/pdf/084000149.pdf
-  - annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006070759
 ---
 
 ## Notes
