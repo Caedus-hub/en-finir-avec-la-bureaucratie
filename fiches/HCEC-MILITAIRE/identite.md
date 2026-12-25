@@ -17,7 +17,7 @@ perimetre_motif: Instance d'évaluation prévue à l'article L. 4111-1 du code d
 rattachement:
 sources:
   - nom_officiel, sigle, texte_fondateur, annee_creation: https://www.vie-publique.fr/files/rapport/pdf/301864.pdf
-  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006404990
+  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006404990
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037200631
   - perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018717681
   - nom_officiel, sigle, statut_juridique, tutelle, site_officiel: https://www.defense.gouv.fr/haut-comite-devaluation-condition-militaire
