@@ -17,7 +17,7 @@ perimetre_motif: Instance consultative de l'Etat qui formule des avis et des rec
 rattachement:
 sources:
   - nom_officiel, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005631392
-  - statut_juridique, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033365374
+  - statut_juridique, perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033365374
 ---
 
 ## Notes
