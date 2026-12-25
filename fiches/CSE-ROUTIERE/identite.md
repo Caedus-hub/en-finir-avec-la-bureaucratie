@@ -19,7 +19,7 @@ rattachement:
 sources:
   - nom_officiel, sigle, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000021119213
   - statut_juridique, tutelle: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032726929
-  - annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049600250
+  - annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049600250
   - perimetre: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000051485217
 ---
 
