@@ -22,7 +22,7 @@ sources:
   - statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031251090
   - tutelle: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046602268
   - site_officiel: https://www.creps-rhonealpes.sports.gouv.fr/
-  - sigle, siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13001891400011
+  - sigle, siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13001891400015
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=130018914
   - site_officiel: https://lannuaire.service-public.gouv.fr/auvergne-rhone-alpes/ardeche/84031b95-46cf-4879-9022-1ed5ef0a030f
   - perimetre: https://www.insee.fr/fr/statistiques/fichier/8574832/Liste_ODAC_SD2023.pdf
