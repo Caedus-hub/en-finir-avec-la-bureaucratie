@@ -2,7 +2,7 @@
 entite: CACT-CONSTRUCTION
 bloc: identite
 nom_officiel: Commission d'agrément des contrôleurs techniques de la construction
-sigle: introuvable
+sigle: CACT
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission d'agrément
@@ -22,6 +22,7 @@ sources:
   - perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051788540
   - perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046079968
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - sigle: https://www.ecologie.gouv.fr/politiques-publiques/commission-dagrement-controleurs-techniques-construction-cact
 ---
 
 ## Notes
@@ -31,4 +32,5 @@ sources:
 - **tutelle** : introuvable ; le ministre chargé de la construction délivre l'agrément sur avis de la commission (art. R. 125-1) et y est représenté, mais aucun article lu ne la place auprès de lui. **rattachement** : vide pour la même raison.
 - **perimetre** : décret n° 2025-569, art. 1er (renouvellement jusqu'au 8 juin 2030) et annexe 1.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale, relevant de l'État.
-- **sigle, siege, site_officiel** : non trouvés dans les articles lus, l'annexe, l'annuaire de l'administration (aucun résultat) ni par une recherche web.
+- **siege, site_officiel** : non trouvés dans les articles lus, l'annexe, l'annuaire de l'administration (aucun résultat) ni par une recherche web ; la page du ministère n'est pas un site propre.
+- **sigle** : « CACT », employé par la page du ministère consacrée à la commission (ecologie.gouv.fr).
