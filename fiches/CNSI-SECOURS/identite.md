@@ -9,7 +9,7 @@ statut_juridique: Instance consultative instituée auprès du ministre chargé d
 tutelle:
   - Ministre chargé de la sécurité civile
 texte_fondateur: Loi n° 2004-811 du 13 août 2004 de modernisation de la sécurité civile, art. 44
-texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006529466
+texte_fondateur_url: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006529466
 annee_creation: 2004
 siege: introuvable
 site_officiel: introuvable
@@ -18,7 +18,7 @@ perimetre_motif: Instance consultative de l'Etat prévue aujourd'hui à l'articl
 rattachement:
 sources:
   - nom_officiel, statut_juridique, tutelle, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044370377
-  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006529466
+  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006529466
 ---
 
 ## Notes
