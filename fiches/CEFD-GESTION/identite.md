@@ -33,4 +33,4 @@ sources:
 - **perimetre** : le décret n° 2026-551, art. 5, abroge les articles du décret de 2001 ; l'art. 6 fixe l'effet au 1er septembre 2026. L'annexe au PLF 2027 (page 110) l'indique aussi. **rattachement** : le site de la commission écrit que ses activités d'évaluation sont désormais conduites par le département de l'enseignement supérieur privé du Hcéres.
 - **tutelle** : la commission était placée « auprès des ministres » cités (art. 1er) ; le mot « tutelle » n'y figure pas. Valeurs décrivant la situation avant suppression.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale, relevant de l'État.
-- **siege** : non trouvé dans les articles lus, l'annexe, l'annuaire de l'administration (aucun résultat) ni les pages d'accueil, de contact et de mentions légales du site lues le 25 décembre 2026.
+- **siege** : non trouvé dans les articles lus, l'annexe, l'annuaire de l'administration (aucun résultat) ni la page d'accueil du site lue le 25 décembre 2026 (l'adresse de la page de contact y renvoie ; la page de mentions légales essayée répond 404).
