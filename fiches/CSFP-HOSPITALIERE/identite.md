@@ -16,7 +16,7 @@ perimetre: inclus
 perimetre_motif: Conseil prévu par le code général de la fonction publique (art. L. 245-1) et listé comme instance en activité par l'annexe au PLF 2027.
 rattachement:
 sources:
-  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006695807
+  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006695807
   - texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068965
   - nom_officiel, statut_juridique, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044427340
   - nom_officiel, sigle, statut_juridique, annee_creation, siege: https://lannuaire.service-public.gouv.fr/gouvernement/ab5b5c5c-156e-4183-8293-b79b715dff3b
