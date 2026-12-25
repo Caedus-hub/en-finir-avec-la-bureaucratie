@@ -21,6 +21,7 @@ sources:
   - statut_juridique, tutelle, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029656828
   - statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037287356
   - rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029656840
+  - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1089992/file/8-Jaune2026_Commissions.pdf
 ---
 
 ## Notes
@@ -30,4 +31,5 @@ sources:
 - **statut_juridique, tutelle** : l'article D. 723-64 du code de la sécurité intérieure (LEGIARTI000029656828) place le conseil « auprès du ministre chargé de la sécurité civile » ; aucun des textes lus ne le dit indépendant.
 - **rattachement** : l'article D. 723-70 (LEGIARTI000029656840) confie le secrétariat à la direction des sapeurs-pompiers de la direction générale de la sécurité civile et de la gestion des crises.
 - **siren, categorie_juridique** : aucun. Le conseil est une instance collégiale sans personnalité morale.
-- **sigle, siege, site_officiel** : non trouvés dans les articles cités, ni dans l'annexe au projet de loi de finances pour 2026 sur les commissions consultatives, où la recherche du nom n'a donné aucun résultat.
+- **sigle, siege, site_officiel** : non trouvés dans les articles cités ni dans l'annexe au projet de loi de finances pour 2026.
+- **perimetre** : le conseil figure dans l'annexe au projet de loi de finances pour 2026 sur les commissions et instances consultatives.
