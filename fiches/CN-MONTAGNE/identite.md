@@ -9,7 +9,7 @@ statut_juridique: Instance consultative présidée par le Premier ministre
 tutelle:
   - Premier ministre
 texte_fondateur: Loi n° 85-30 du 9 janvier 1985 relative au développement et à la protection de la montagne, art. 6
-texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033745629
+texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000317293
 annee_creation: 1985
 siege: Paris
 site_officiel: introuvable
