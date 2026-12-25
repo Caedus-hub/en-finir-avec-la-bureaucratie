@@ -1,0 +1,34 @@
+---
+entite: CPPE-I
+bloc: identite
+nom_officiel: Comité de protection des personnes Est I
+sigle: CPP
+siren: 130016199
+categorie_juridique: 7490
+statut_juridique: Personne morale de droit public (comité de protection des personnes agréé)
+tutelle: introuvable
+texte_fondateur: Code de la santé publique, art. L. 1123-1
+texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032722990
+annee_creation: 2006
+siege: Dijon
+site_officiel: introuvable
+perimetre: inclus
+perimetre_motif: Comité doté de la personnalité juridique de droit public, classé parmi les organismes divers d'administration centrale par l'Insee.
+rattachement:
+sources:
+  - statut_juridique, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032722990
+  - annee_creation: https://www.cpp-sudmed2.fr/IMG/article_PDF/Les-CPP-francais,321.pdf
+  - nom_officiel, perimetre: https://www.insee.fr/fr/statistiques/fichier/8574832/Liste_ODAC_SD2023.pdf
+  - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=130016199
+  - nom_officiel, sigle, siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13001619900015
+---
+
+## Notes
+
+- **texte_fondateur, statut_juridique** : code de la santé publique, art. L. 1123-1 (LEGIARTI000032722990), lu dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026) : le ministre chargé de la santé agrée les comités, qui « sont dotés de la personnalité juridique de droit public ». L'article ne nomme pas ce comité.
+- **annee_creation** : 2006, année du premier agrément trouvé : la liste des comités publiée par le CPP Sud-Méditerranée II (p. 10) cite l'arrêté du 19 juin 2006 portant agrément des comités « Est-I » à « Est-IV ». L'arrêté lui-même n'a pas été lu. L'avis Sirene donne une activité depuis le même jour.
+- **tutelle : introuvable.** L'art. L. 1123-1 prévoit un agrément ministériel, une nomination des membres par l'agence régionale de santé et écrit que les comités « exercent leur mission en toute indépendance » ; il ne désigne pas de tutelle. Un agrément n'est pas une tutelle.
+- **site_officiel : introuvable.** Aucun site propre au comité n'a été trouvé (annuaire de l'administration, recherche en ligne) ; la page de l'agence régionale de santé de Bourgogne-Franche-Comté qui le présente n'est pas son site.
+- **siege** : Dijon, selon l'avis de situation Sirene (p. 1).
+- **siren, categorie_juridique** : unité active, catégorie 7490, lue dans l'avis de situation Sirene (p. 1) et dans l'API Recherche d'entreprises.
+- **nom_officiel, perimetre** : la liste des organismes divers d'administration centrale de l'Insee (2023) cite ce comité sous ce nom (p. 6).
