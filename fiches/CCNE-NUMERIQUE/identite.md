@@ -6,8 +6,7 @@ sigle: CCNEN
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Comité consultatif institué auprès du Premier ministre
-tutelle:
-  - Premier ministre
+tutelle: aucun
 texte_fondateur: Décret n° 2024-463 du 23 mai 2024 portant création du Comité consultatif national d'éthique du numérique
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000049594221
 annee_creation: 2024
@@ -26,7 +25,7 @@ sources:
 ## Notes
 
 - **texte_fondateur** : décret n° 2024-463 du 23 mai 2024, lu dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026, LEGITEXT000049594221), articles 1 à 8 en vigueur à cette date.
-- **tutelle** : l'article 1er institue le comité « auprès du Premier ministre » ; la fiche reprend ce placement, comme pour les autres instances consultatives. Le mot « tutelle » ne figure dans aucun des articles 1 à 8, et l'article 1er dit que le comité exerce ses missions en toute indépendance.
+- **tutelle** : aucun. L'article 1er institue le comité « auprès du Premier ministre » et dit qu'il exerce ses missions en toute indépendance ; le mot « tutelle » ne figure dans aucun des articles 1 à 8. Le placement auprès du Premier ministre est repris dans `rattachement`, pas comme tutelle, comme pour le Comité consultatif national d'éthique pour les sciences de la vie et de la santé (fiche CCNE).
 - **siren, categorie_juridique** : aucun. Le décret n'attribue pas de personnalité morale au comité ; l'article 6 le rattache pour sa gestion au Comité consultatif national d'éthique pour les sciences de la vie et de la santé, et ses crédits sont inscrits au budget du Premier ministre. Aucune unité à ce nom n'a été trouvée dans l'API Recherche d'entreprises.
 - **annee_creation** : 2024, année du décret. Le site du comité indique qu'il succède au Comité national pilote d'éthique du numérique, mis en place en décembre 2019.
 - **siege** : Paris, selon les mentions légales du site (version anglaise).
