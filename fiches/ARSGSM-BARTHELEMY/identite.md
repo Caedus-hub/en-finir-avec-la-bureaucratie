@@ -20,6 +20,7 @@ perimetre: inclus
 perimetre_motif: Établissement public de l'État classé parmi les organismes divers d'administration centrale par l'Insee.
 rattachement:
 sources:
+  - statut_juridique, tutelle: https://lannuaire.service-public.gouv.fr/guadeloupe/guadeloupe/59e8a3ee-965a-48b9-ba5a-b3b0650e3137
   - statut_juridique, tutelle: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049391741
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000022043280/
   - annee_creation: https://www.guadeloupe.ars.sante.fr/presentation-de-lagence-de-sante-de-guadeloupe-saint-martin-saint-barthelemy
@@ -38,4 +39,5 @@ sources:
 - **siege** : Gourbeyre, selon l'avis de situation Sirene (p. 1).
 - **siren, categorie_juridique** : unité active, catégorie 7385, lue dans l'avis de situation Sirene (p. 1) et dans l'API Recherche d'entreprises.
 - **nom_officiel, perimetre** : la liste des organismes divers d'administration centrale de l'Insee (2023) cite l'agence (p. 6). La fiche ARS de cette base décrit la catégorie des agences ; la présente fiche décrit cette agence seule.
-- **nom_officiel, statut_juridique, tutelle** : le code de la santé publique nomme cet organisme « agence de santé de la Guadeloupe, de Saint-Barthélemy et de Saint-Martin » ; son art. L. 1442-2 (LEGIARTI000045212610, même base) lui fait exercer les compétences dévolues aux agences régionales de santé. L'art. L. 1442-2 ne redit ni le statut ni la tutelle ; ils sont repris de l'art. L. 1432-1, l'agence figurant comme agence régionale de santé dans la liste de l'Insee et dans Sirene.
+- **tutelle, ce que disent les sources** : la page de l'annuaire de l'administration consacrée à cette agence (« Agence régionale de santé (ARS) - Guadeloupe, Saint-Martin, Saint-Barthélemy », avec son SIREN) écrit : « Les ARS sont des établissements publics autonomes placés sous la tutelle des ministres chargés de la santé, de l'Assurance maladie, des personnes âgées et des personnes handicapées. »
+- **tutelle, statut_juridique, ce qui est déduit** : le code de la santé publique nomme cet organisme « agence de santé de la Guadeloupe, de Saint-Barthélemy et de Saint-Martin » ; son art. L. 1442-2 (LEGIARTI000045212610) lui fait exercer les compétences dévolues aux agences régionales de santé, et son art. D. 1442-1-1 (LEGIARTI000054599370) lui applique le dernier alinéa de l'art. L. 1432-1. Aucun de ces articles, ni le décret n° 2010-336, ne dit expressément que la tutelle et le statut fixés au début de l'art. L. 1432-1 valent pour elle : c'est une déduction, appuyée sur la page de l'annuaire citée ci-dessus. Textes lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026).
