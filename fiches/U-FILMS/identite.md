@@ -22,7 +22,7 @@ sources:
   - statut_juridique, annee_creation: https://www.assemblee-nationale.fr/rap-oepp/r1107.asp
   - annee_creation: https://www.journal-officiel.gouv.fr/pages/associations-detail-annonce/?q.id=id:194902370034
   - annee_creation: https://www.journal-officiel.gouv.fr/api/explore/v2.1/catalog/datasets/jo_associations/records?where=id%3D%22194902370034%22
-  - site_officiel, nom_officiel: https://www.diplomatie.gouv.fr/fr/politique-etrangere-de-la-france/diplomatie-culturelle/promouvoir-le-cinema-l-audiovisuel-et-les-contenus-francais/
+  - site_officiel, nom_officiel: https://www.diplomatie.gouv.fr/fr/le-ministere-en-action/assurer-la-presence-de-la-culture-francaise/diplomatie-culturelle
   - perimetre: https://www.insee.fr/fr/statistiques/fichier/8988934/Liste_ODAC_SD2024.pdf
 ---
 
