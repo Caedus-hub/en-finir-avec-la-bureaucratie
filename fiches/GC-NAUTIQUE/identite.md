@@ -18,9 +18,9 @@ perimetre_motif: Commission inscrite à l'annexe I du décret n° 2025-569 et li
 rattachement: MIN-TRANSI
 sources:
   - nom_officiel, texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006065613
-  - nom_officiel, annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006882725
-  - nom_officiel, tutelle, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042382358
-  - nom_officiel, statut_juridique, perimetre, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054295137
+  - nom_officiel, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006882725
+  - nom_officiel, tutelle, rattachement: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000042382358
+  - nom_officiel, statut_juridique, perimetre, rattachement: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054295137
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
 ---
 
