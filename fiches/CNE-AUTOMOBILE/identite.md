@@ -2,7 +2,7 @@
 entite: CNE-AUTOMOBILE
 bloc: identite
 nom_officiel: Commission nationale des experts en automobile
-sigle: introuvable
+sigle: CNEA
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission nationale consultée pour avis sur les décisions disciplinaires des experts en automobile
@@ -20,6 +20,7 @@ sources:
   - statut_juridique, texte_fondateur, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023385241
   - rattachement: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000041511483
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1089992/file/8-Jaune2026_Commissions.pdf
+  - sigle: https://www.securite-routiere.gouv.fr/infolettres/002w71-infolettre-de-la-securite-routiere-253
 ---
 
 ## Notes
@@ -29,5 +30,6 @@ sources:
 - **tutelle : introuvable.** Les membres sont désignés par le ministre chargé des transports et le ministre chargé des assurances (article D. 326-15) ; les textes lus ne désignent pas de tutelle.
 - **rattachement** : l'arrêté du 27 avril 2017 organisant la délégation à la sécurité routière (article 2, LEGIARTI000041511483) lui confie le secrétariat de la commission.
 - **siren, categorie_juridique** : aucun. La commission est une instance collégiale sans personnalité morale.
-- **sigle, siege, site_officiel** : non trouvés dans les articles L. 326-5 et D. 326-15 ni dans l'annexe au projet de loi de finances pour 2026.
+- **siege, site_officiel** : non trouvés dans les articles L. 326-5 et D. 326-15 ni dans l'annexe au projet de loi de finances pour 2026.
+- **sigle** : CNEA, lu à côté du nom dans une lettre d'information de la Sécurité routière.
 - **perimetre** : la commission figure dans l'annexe au projet de loi de finances pour 2026 sur les commissions et instances consultatives.
