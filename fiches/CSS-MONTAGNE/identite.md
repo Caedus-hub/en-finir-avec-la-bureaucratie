@@ -2,7 +2,7 @@
 entite: CSS-MONTAGNE
 bloc: identite
 nom_officiel: Conseil supérieur des sports de montagne
-sigle:
+sigle: CSSM
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission administrative à caractère consultatif
@@ -17,6 +17,7 @@ perimetre: inclus
 perimetre_motif: Conseil consultatif prévu par le code du sport, réuni 9 fois en 2025 d'après l'annexe au PLF 2027.
 rattachement: MIN-SPORTS
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83683QE.htm
   - nom_officiel, statut_juridique, tutelle, perimetre, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006547279
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000020705426
   - nom_officiel, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
