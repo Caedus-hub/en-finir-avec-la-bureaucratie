@@ -2,7 +2,7 @@
 entite: CNGR-AGRICULTURE
 bloc: identite
 nom_officiel: Comité national de gestion des risques en agriculture
-sigle:
+sigle: CNGRA
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Comité consultatif
@@ -16,6 +16,7 @@ perimetre: inclus
 perimetre_motif: Comité consultatif de l'Etat institué par la loi ; six réunions portées à l'annexe au PLF 2027.
 rattachement:
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83617QE.htm
   - nom_officiel, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
   - nom_officiel, siege: https://lannuaire.service-public.gouv.fr/gouvernement/39b34fc5-4a5f-4db2-b5e2-39588801505c
   - nom_officiel, statut_juridique, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045711041
