@@ -2,7 +2,7 @@
 entite: GC-NAUTIQUE
 bloc: identite
 nom_officiel: Grande commission nautique
-sigle:
+sigle: GCN
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission administrative à caractère consultatif
@@ -17,6 +17,7 @@ perimetre: inclus
 perimetre_motif: Commission inscrite à l'annexe I du décret n° 2025-569 et listée sans suppression par l'annexe au PLF 2027.
 rattachement: MIN-TRANSI
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83484QE.htm
   - nom_officiel, texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006065613
   - nom_officiel, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006882725
   - nom_officiel, tutelle, rattachement: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000042382358
