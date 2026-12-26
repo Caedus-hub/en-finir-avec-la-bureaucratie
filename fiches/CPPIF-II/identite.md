@@ -7,7 +7,7 @@ siren: 130015878
 categorie_juridique: 7490
 statut_juridique: Personne morale de droit public
 tutelle: introuvable
-texte_fondateur: Code de la santé publique, art. L. 1123-1
+texte_fondateur: Code de la santé publique, art. L. 1123-1 ; arrêté du 12 juin 2006 portant agrément des comités de protection des personnes de l'interrégion (Journal officiel du 27 juin 2006)
 texte_fondateur_url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032722990
 annee_creation: 2006
 siege: Paris
@@ -21,12 +21,13 @@ sources:
   - annee_creation: https://www.cpp-sudmed2.fr/IMG/article_PDF/Les-CPP-francais,321.pdf
   - siren, categorie_juridique: https://recherche-entreprises.api.gouv.fr/search?q=130015878
   - sigle, siren, categorie_juridique, siege: https://api-avis-situation-sirene.insee.fr/identification/pdf/13001587800023
+  - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000455649
 ---
 
 ## Notes
 
 - **texte_fondateur, statut_juridique** : code de la santé publique, art. L. 1123-1 (LEGIARTI000032722990), lu dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026) : les comités « sont dotés de la personnalité juridique de droit public » et « exercent leur mission en toute indépendance ». L'article ne nomme pas ce comité.
-- **annee_creation** : 2006, année du premier agrément trouvé. La liste « Les CPP français », publiée par le CPP Sud-Méditerranée II (p. 2), cite l'arrêté du 12 juin 2006 portant agrément des comités « Ile-de-France I » à « Ile-de-France XI ». L'arrêté lui-même n'a pas été lu. Sirene donne une activité depuis le même jour.
+- **annee_creation** : 2006, année du premier agrément trouvé. La liste « Les CPP français », publiée par le CPP Sud-Méditerranée II (p. 2), cite l'arrêté du 12 juin 2006 portant agrément des comités « Ile-de-France I » à « Ile-de-France XI ». L'arrêté a été lu dans les données ouvertes de la DILA (base JORF, archive du 8 novembre 2026, JORFTEXT000000455649, Journal officiel du 27 juin 2006) : son article 1er agrée « pour une durée de six années » le comité « Ile-de-France II ». Sirene donne une activité depuis le même jour.
 - **tutelle : introuvable.** L'art. L. 1123-1 prévoit un agrément par le ministre chargé de la santé, une dotation de l'Etat et l'indépendance des comités, sans désigner de tutelle ; un agrément n'est pas une tutelle.
 - **site_officiel : introuvable.** Aucun site propre au comité n'a été trouvé par une recherche en ligne ; la Conférence nationale des comités de protection des personnes lui consacre une fiche sur son site, qui n'est pas un site du comité.
 - **siege** : Paris, selon l'avis de situation Sirene (p. 1).
