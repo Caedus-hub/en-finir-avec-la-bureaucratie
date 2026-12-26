@@ -10,7 +10,7 @@ tutelle:
   - Ministre chargé de la mer
 texte_fondateur: Décret n° 2011-2109 du 30 décembre 2011 portant création du Conseil supérieur des gens de mer
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000025090436
-annee_creation: 2011
+annee_creation: 2012
 siege: Puteaux
 site_officiel: introuvable
 perimetre: inclus
@@ -26,7 +26,7 @@ sources:
 
 ## Notes
 
-- **texte_fondateur, annee_creation** : décret n° 2011-2109 du 30 décembre 2011 portant création du Conseil supérieur des gens de mer, en vigueur au 1er janvier 2012. La disposition « Il est créé auprès du ministre chargé de la mer un Conseil supérieur des gens de mer » figure à l'article 1er du décret n° 2007-1227 (LEGIARTI000025103866, rédaction en vigueur au 1er janvier 2012). La fiche annuaire indique une création par fusion du Conseil supérieur de la prévention des risques professionnels et du bien-être des gens de mer et du Conseil supérieur de l'Établissement national des invalides de la marine. Textes lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026).
+- **texte_fondateur, annee_creation** : décret n° 2011-2109 du 30 décembre 2011 portant création du Conseil supérieur des gens de mer, en vigueur au 1er janvier 2012. La disposition « Il est créé auprès du ministre chargé de la mer un Conseil supérieur des gens de mer » figure à l'article 1er du décret n° 2007-1227 (LEGIARTI000025103866, rédaction en vigueur au 1er janvier 2012). La fiche annuaire indique une création par fusion du Conseil supérieur de la prévention des risques professionnels et du bien-être des gens de mer et du Conseil supérieur de l'Établissement national des invalides de la marine. Textes lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026). L'année retenue est 2012, celle de l'entrée en vigueur.
 - **statut_juridique, tutelle** : l'article dit « créé auprès du ministre chargé de la mer » ; le mot « tutelle » n'y est pas, la tutelle indiquée est celle du ministre auprès duquel il est créé.
 - **rattachement** : laissé vide, les textes désignant le « ministre chargé de la mer » sans nommer un ministère de la liste.
 - **siege** : commune de l'adresse donnée par la fiche annuaire du secrétariat du conseil.
