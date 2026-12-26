@@ -2,7 +2,7 @@
 entite: CTSI-MESURE
 bloc: identite
 nom_officiel: Commissions techniques spécialisées des instruments de mesure
-sigle: introuvable
+sigle: CTS
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commissions instituées par décret auprès du ministre chargé de l'industrie
@@ -22,6 +22,7 @@ sources:
   - nom_officiel: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000019552075
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051685105
   - nom_officiel, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-13280QE.htm
 ---
 
 ## Notes
@@ -31,4 +32,5 @@ sources:
 - **tutelle** : l'article 48 place les commissions auprès du ministre chargé de l'industrie ; **rattachement** : ministère de l'Économie, sous lequel le décret n° 2025-490 et l'annexe au PLF 2027 rangent ces commissions.
 - **siren, categorie_juridique** : aucun. Instances collégiales sans personnalité morale mentionnée.
 - **perimetre** : le décret n° 2025-490 du 2 juin 2025 renouvelle les commissions de son annexe jusqu'au 8 juin 2030 ; l'annexe au PLF 2027 (page 68) donne leur ligne sans la signaler supprimée.
-- **sigle, siege, site_officiel** : non trouvés comme éléments officiels dans le décret n° 2001-387, l'arrêté de 2002, la ligne de l'annexe (qui écrit « CTS » dans ses observations, forme abrégée non retenue) et l'annuaire de l'administration (recherche sur « instruments de mesure »).
+- **siege, site_officiel** : non trouvés dans le décret n° 2001-387, l'arrêté de 2002, la ligne de l'annexe et l'annuaire de l'administration (recherche sur « instruments de mesure »).
+- **sigle** : CTS, lu à côté du nom dans la réponse ministérielle à une question écrite (Assemblée nationale). L'annexe au projet de loi de finances pour 2027 écrit aussi « CTS » dans ses observations.
