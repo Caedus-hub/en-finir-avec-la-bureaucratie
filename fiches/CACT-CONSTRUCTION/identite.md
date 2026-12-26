@@ -27,7 +27,7 @@ sources:
 
 ## Notes
 
-- **texte_fondateur, annee_creation** : la « commission d'agrément » des contrôleurs techniques figure à l'art. R*111-29 du code de la construction et de l'habitation dans sa version en vigueur à compter du 9 décembre 1978 ; la commission est ensuite reprise aux art. R. 125-1 et suivants (2021). Le décret qui a inséré l'article de 1978 n'a pas été lu. Textes lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026).
+- **texte_fondateur, annee_creation** : la « commission d'agrément » des contrôleurs techniques figure à l'art. R*111-29 du code de la construction et de l'habitation dans sa version en vigueur à compter du 9 décembre 1978 ; la commission est ensuite reprise aux art. R. 125-1 et suivants (2021). Le décret qui a inséré l'article de 1978 n'a pas été lu ; il s'agit probablement du décret n° 78-1146 du 7 décembre 1978 concernant l'agrément des contrôleurs techniques et le contrôle technique obligatoire, dont l'intitulé est cité dans les visas du décret n° 97-855 du 12 septembre 1997 (LEGITEXT000005624268). Textes lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026).
 - **nom_officiel** : repris de l'annexe 1 du décret n° 2025-569, identique à celui de l'annexe au PLF 2027 (page 119).
 - **tutelle** : introuvable ; le ministre chargé de la construction délivre l'agrément sur avis de la commission (art. R. 125-1) et y est représenté, mais aucun article lu ne la place auprès de lui. **rattachement** : vide pour la même raison.
 - **perimetre** : décret n° 2025-569, art. 1er (renouvellement jusqu'au 8 juin 2030) et annexe 1.
