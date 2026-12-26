@@ -2,7 +2,7 @@
 entite: CNO-FUNERAIRES
 bloc: identite
 nom_officiel: Conseil national des opérations funéraires
-sigle: introuvable
+sigle: CNOF
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Conseil consultatif
@@ -21,6 +21,7 @@ sources:
   - texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006080807
   - annee_creation: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006346526
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83397QE.htm
 ---
 
 ## Notes
@@ -29,4 +30,5 @@ sources:
 - **annee_creation** : 1993, début de la version de l'art. L. 362-2-4 du code des communes (« Il est créé auprès du ministre de l'intérieur un Conseil national des opérations funéraires »).
 - **tutelle** : l'art. L. 1241-1 dit le conseil « créé auprès du ministre de l'intérieur » ; le mot « tutelle » n'y figure pas. **rattachement** : MIN-INTERI pour la même raison. L'annexe au PLF 2027 (page 104) porte la ligne sous la mission de l'aménagement du territoire et de la décentralisation.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale, relevant de l'État.
-- **sigle, siege, site_officiel** : non trouvés dans les articles lus ni dans l'annexe.
+- **siege, site_officiel** : non trouvés dans les articles lus ni dans l'annexe.
+- **sigle** : CNOF, lu à côté du nom dans la réponse ministérielle à une question écrite (Assemblée nationale).
