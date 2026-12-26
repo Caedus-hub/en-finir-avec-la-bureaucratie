@@ -2,7 +2,7 @@
 entite: CNA-JURIDIQUE
 bloc: identite
 nom_officiel: Conseil national de l'aide juridique
-sigle:
+sigle: CNAJ
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Conseil créé par la loi
@@ -16,6 +16,7 @@ perimetre: inclus
 perimetre_motif: Conseil créé par la loi, listé sans suppression par l'annexe au PLF 2027.
 rattachement:
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83222QE.htm
   - texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006077779
   - nom_officiel, statut_juridique: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006491311
   - nom_officiel, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006491309
