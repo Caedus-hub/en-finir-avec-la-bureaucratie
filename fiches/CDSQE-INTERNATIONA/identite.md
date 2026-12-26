@@ -2,7 +2,7 @@
 entite: CDSQE-INTERNATIONA
 bloc: identite
 nom_officiel: Comité du dialogue social pour les questions européennes et internationales
-sigle:
+sigle: CDSEI
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Comité consultatif institué auprès du ministre chargé du travail et de l'emploi
@@ -17,6 +17,7 @@ perimetre: inclus
 perimetre_motif: Comité consultatif de l'Etat institué par décret pour informer et consulter les partenaires sociaux.
 rattachement: MIN-TRAVAI
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83493QE.htm
   - nom_officiel, texte_fondateur, annee_creation, perimetre, rattachement: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005627014
   - nom_officiel, statut_juridique, tutelle: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006778809
 ---
