@@ -1,0 +1,28 @@
+---
+entite: INSERTION
+bloc: identite
+nom_officiel: Groupement d'intérêt public Insertion
+sigle: introuvable
+siren: introuvable
+categorie_juridique: introuvable
+statut_juridique: Groupement d'intérêt public
+tutelle: introuvable
+texte_fondateur: introuvable
+texte_fondateur_url:
+annee_creation: introuvable
+siege: introuvable
+site_officiel: introuvable
+perimetre: inclus
+perimetre_motif: Groupement d'intérêt public figurant dans la liste 2023 des organismes divers d'administration centrale de l'Insee.
+rattachement:
+sources:
+  - nom_officiel, statut_juridique, perimetre: https://www.insee.fr/fr/statistiques/fichier/8574832/Liste_ODAC_SD2023.pdf
+  - nom_officiel, perimetre: https://www.insee.fr/fr/statistiques/fichier/8988934/Liste_ODAC_SD2024.pdf
+---
+
+## Notes
+
+- **nom_officiel** : la liste Insee des organismes divers d'administration centrale donne seulement « Groupement d'intérêt public Insertion » (listes 2023 et 2024), sans lieu ni SIREN, sous le code FCIP. Aucune des sources consultées ne permet de dire quel groupement vise cette ligne.
+- **siren, categorie_juridique, sigle, siege : introuvable.** L'API Recherche d'entreprises (groupements d'intérêt public) donne une unité dénommée « Groupement intérêt public insertion » (SIREN 189509029, Taverny, activité d'action sociale) ; rien de lu n'établit que la ligne la vise, alors que le code FCIP désigne les groupements de formation continue des académies. Le rapprochement n'est pas fait.
+- **texte_fondateur, annee_creation, tutelle, site_officiel : introuvable.** Faute d'organisme identifié, ces champs n'ont pas pu être établis pour un groupement précis.
+- **perimetre** : inclus parce que la ligne figure dans la liste Insee.
