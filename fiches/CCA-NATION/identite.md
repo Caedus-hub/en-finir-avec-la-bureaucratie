@@ -2,7 +2,7 @@
 entite: CCA-NATION
 bloc: identite
 nom_officiel: Commission des comptes de l'agriculture de la nation
-sigle: introuvable
+sigle: CCAN
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission créée par décret auprès de la commission économique de la nation
@@ -21,6 +21,7 @@ sources:
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005631475
   - nom_officiel, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000301793
+  - sigle: https://agreste.agriculture.gouv.fr/agreste-web/disaron/Dos2402/detail/
 ---
 
 ## Notes
@@ -29,4 +30,5 @@ sources:
 - **tutelle** : introuvable. L'article 1er du décret de 2001 place la commission « auprès de la commission économique de la nation », et non auprès d'un ministre ; les ministres chargés de l'économie et de l'agriculture nomment son président (article 2), ce qui ne désigne pas de tutelle.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale mentionnée.
 - **perimetre** : l'annexe au PLF 2027 (page 76) donne la ligne de la commission sans la signaler supprimée.
-- **sigle, siege, site_officiel** : non trouvés dans le décret n° 2001-863, la ligne de l'annexe au PLF 2027 et l'annuaire de l'administration (recherche sur « comptes de l'agriculture »).
+- **siege, site_officiel** : non trouvés dans le décret n° 2001-863, la ligne de l'annexe au PLF 2027 et l'annuaire de l'administration (recherche sur « comptes de l'agriculture »).
+- **sigle** : CCAN, lu à côté du nom sur une page du site agreste.agriculture.gouv.fr.
