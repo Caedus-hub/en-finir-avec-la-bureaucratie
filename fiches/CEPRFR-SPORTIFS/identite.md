@@ -2,7 +2,7 @@
 entite: CEPRFR-SPORTIFS
 bloc: identite
 nom_officiel: Commission d'examen des projets de règlements fédéraux relatifs aux équipements sportifs
-sigle: introuvable
+sigle: CERFRES
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission consultative instituée auprès du ministre chargé des sports
@@ -23,6 +23,7 @@ sources:
   - nom_officiel, statut_juridique, tutelle, perimetre, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053561452
   - perimetre: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000052106028
   - nom_officiel, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - sigle: https://www.sports.gouv.fr/reglementation-federale-des-equipements-sportifs-845
 ---
 
 ## Notes
@@ -33,4 +34,5 @@ sources:
 - **statut_juridique, tutelle** : l'article R. 142-7 du code du sport (LEGIARTI000053561452) institue la commission « auprès du ministre chargé des sports ». Le mot « tutelle » n'est pas dans cet article : la tutelle indiquée est celle du ministre auprès duquel elle est placée ; l'article ne dit pas la commission indépendante.
 - **perimetre** : la commission est renouvelée pour cinq ans à compter du 1er septembre 2025 (décret n° 2025-824, LEGIARTI000052106028) ; l'annexe au PLF 2027 (page 82) ne la signale pas supprimée.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale mentionnée.
-- **sigle, siege, site_officiel** : non trouvés dans les articles lus, l'annexe au PLF 2027 et l'annuaire de l'administration.
+- **siege, site_officiel** : non trouvés dans les articles lus, l'annexe au PLF 2027 et l'annuaire de l'administration.
+- **sigle** : CERFRES, lu à côté du nom sur une page du site sports.gouv.fr.
