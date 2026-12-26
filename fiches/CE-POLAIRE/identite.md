@@ -2,7 +2,7 @@
 entite: CE-POLAIRE
 bloc: identite
 nom_officiel: Comité de l'environnement polaire
-sigle:
+sigle: CEP
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission consultative instituée auprès du ministre de l'environnement
@@ -17,6 +17,7 @@ perimetre: inclus
 perimetre_motif: Comité prévu par le code de l'environnement (art. D. 133-31), listé comme instance en activité par l'annexe au PLF 2027.
 rattachement: MIN-TRANSI
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83425QE.htm
   - nom_officiel, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006081984
   - nom_officiel, statut_juridique, tutelle, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006835176
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
