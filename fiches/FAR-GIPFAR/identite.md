@@ -7,9 +7,9 @@ siren: 183509108
 categorie_juridique: 7410
 statut_juridique: Groupement d'intérêt public
 tutelle: introuvable
-texte_fondateur: introuvable
-texte_fondateur_url:
-annee_creation: introuvable
+texte_fondateur: Convention constitutive du groupement, approuvée par arrêté de la préfète d'Ille-et-Vilaine du 6 septembre 2002 (avis publié au Journal officiel du 23 octobre 2002)
+texte_fondateur_url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000599113
+annee_creation: 2002
 siege: Rennes
 site_officiel: https://gipfar.ac-rennes.fr/
 perimetre: inclus
@@ -21,13 +21,14 @@ sources:
   - siren, categorie_juridique, siege: https://recherche-entreprises.api.gouv.fr/search?q=183509108
   - sigle, site_officiel: https://gipfar.ac-rennes.fr/portail/web/le-gip-far
   - perimetre: https://www.insee.fr/fr/statistiques/fichier/8988934/Liste_ODAC_SD2024.pdf
+  - texte_fondateur, annee_creation, statut_juridique: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000599113
 ---
 
 ## Notes
 
 - **nom_officiel, sigle** : forme de l'annexe I de l'arrêté du 15 juillet 2021 (version en vigueur depuis le 1er janvier 2026), lue dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026, LEGIARTI000053323060) ; la convention constitutive n'a pas été lue. Sirene écrit « GIP FORMATION DE L'ACADEMIE DE RENNES (GIPFAR) ».
-- **annee_creation** : aucune convention, aucun arrêté, rapport officiel ni page du groupement consultés ne donne l'année de constitution. Sirene indique une activité depuis le 6 septembre 2002, date qui n'est pas reprise seule. La page du groupement le présente comme la continuité des CAFOC, sans date de constitution du GIP.
-- **texte_fondateur** : convention constitutive et arrêté d'approbation non trouvés (recherche web, site du groupement).
+- **texte_fondateur** : avis publié au Journal officiel du 23 octobre 2002, lu dans les données ouvertes de la DILA (base JORF, archive du 8 novembre 2026). Il annonce l'approbation, par arrêté de la préfète d'Ille-et-Vilaine du 6 septembre 2002, de la convention constitutive du groupement dénommé « groupement d'intérêt public formation de l'académie de Rennes », et en donne des extraits. La convention d'origine complète n'a pas été lue.
+- **annee_creation** : 2002, année de cette publication. Selon l'article 3 du décret n° 2001-757 du 28 août 2001 (JORFTEXT000000406027, en vigueur jusqu'en mars 2008), un tel groupement jouit de la personnalité morale à compter de la publication de la convention constitutive au Journal officiel, sous la forme d'un avis. Sirene indique une activité depuis le 6 septembre 2002, date de l'arrêté.
 - **tutelle** : aucune source consultée ne désigne de tutelle. L'arrêté du 15 juillet 2021 soumet le groupement au contrôle économique et financier de l'Etat, qui n'est pas une tutelle.
 - **siege** : commune du siège selon l'avis de situation Sirene (unité active).
 - **perimetre** : liste des organismes divers d'administration centrale de l'Insee.
