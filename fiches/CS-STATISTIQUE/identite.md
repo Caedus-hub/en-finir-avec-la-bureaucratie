@@ -2,7 +2,7 @@
 entite: CS-STATISTIQUE
 bloc: identite
 nom_officiel: Comité du secret statistique
-sigle: introuvable
+sigle: CSS
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Comité institué par la loi n° 51-711 du 7 juin 1951
@@ -21,6 +21,7 @@ sources:
   - texte_fondateur, annee_creation: https://www.autorite-statistique-publique.fr/wp-content/uploads/2023/08/Le-comite-du-secret-statistique-Jean-Gaeremynck.pdf
   - nom_officiel, site_officiel: https://www.comite-du-secret.fr/le-comite/role/
   - nom_officiel, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - sigle: https://www.comite-du-secret.fr/
 ---
 
 ## Notes
@@ -31,4 +32,5 @@ sources:
 - **tutelle** : introuvable. L'article 6 bis de la loi ne place le comité auprès d'aucun ministre et ne désigne pas de tutelle ; le décret n° 2009-318 confie son secrétariat à l'Institut national de la statistique et des études économiques, ce qui n'est pas une tutelle. Le rattachement de 1984 auprès du Conseil national de l'information statistique n'est pas repris à l'article 6 bis.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale mentionnée.
 - **perimetre** : l'annexe au PLF 2027 (page 63) donne la ligne du comité sans la signaler supprimée.
-- **sigle, siege** : non trouvés dans l'article 6 bis, la ligne de l'annexe au PLF 2027 et les pages lues du site du comité (rôle, fonctionnement, contacts) ; aucune fiche relevée dans l'annuaire de l'administration par recherche sur le nom.
+- **siege** : non trouvé dans l'article 6 bis, la ligne de l'annexe au PLF 2027 et les pages lues du site du comité (rôle, fonctionnement, contacts) ; aucune fiche relevée dans l'annuaire de l'administration par recherche sur le nom.
+- **sigle** : CSS, lu à côté du nom sur la page d'accueil du site du comité.
