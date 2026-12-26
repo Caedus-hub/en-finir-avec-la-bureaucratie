@@ -30,7 +30,7 @@ sources:
 ## Notes
 
 - **texte_fondateur** : loi n° 91-647, articles 54 (LEGIARTI000033458636) et 55 (LEGIARTI000039280543), lus dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026), Légifrance refusant l'accès automatique. Les conventions constitutives n'ont pas été lues ; le site du groupement indique la signature d'une nouvelle convention le 27 juin 2024.
-- **annee_creation** : 2004. La page de présentation du site écrit « créé en 2004 » ; la page sur le renouvellement annonce ses 20 ans le 17 septembre 2024. Sirene donne une activité depuis le 30 novembre 2004.
+- **annee_creation** : 2004. La page de présentation du site écrit « créé en 2004 » ; la page sur le renouvellement annonce ses 20 ans le 17 septembre 2024. Sirene donne une activité depuis le 30 novembre 2004. Un conseil antérieur a existé : un arrêté du 24 septembre 1996 (Journal officiel du 31 octobre 1996, JORFTEXT000000562303) approuve la convention modifiée du conseil départemental de l'aide juridique de l'Isère. La loi n° 98-1163 du 18 décembre 1998 (art. 17) ne laissait ces conseils poursuivre leur activité que cinq ans au plus ; l'année 2004, donnée par le groupement et confirmée par Sirene, est gardée.
 - **tutelle : introuvable.** La loi désigne un commissaire du Gouvernement sans désigner de tutelle. La page de présentation écrit que le conseil « dépend du bureau d'accès au droit du ministère de la Justice », sans employer le terme de tutelle.
 - **site_officiel** : les mentions légales désignent le CDAD 38 comme propriétaire du site.
 - **siege** : Grenoble, selon l'avis de situation Sirene (p. 1).
