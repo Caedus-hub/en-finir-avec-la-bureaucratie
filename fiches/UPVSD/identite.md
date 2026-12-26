@@ -9,7 +9,7 @@ statut_juridique: Établissement public à caractère scientifique, culturel et 
 tutelle: introuvable
 texte_fondateur: Décret n° 70-1174 du 17 décembre 1970 portant érection en établissements publics à caractère scientifique et culturel d'universités et centres universitaires, art. 1
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051247210
-annee_creation: 1970
+annee_creation: 1971
 siege: Saint-Denis
 site_officiel: https://www.univ-paris8.fr/
 perimetre: inclus
@@ -28,7 +28,7 @@ sources:
 ## Notes
 
 - texte_fondateur : lu dans les données ouvertes de la DILA (archive LEGI du 08/11/2026), LEGIARTI000051247210, décret n° 70-1174 du 17 décembre 1970 (JORFTEXT000000511402), art. 1, version en vigueur depuis le 01/03/2025 : « Sont érigés, à compter du 1er janvier 1971, en établissements publics à caractère scientifique et culturel […] Paris-VIII […] ».
-- annee_creation : 1970, année du décret ; l'érection en établissement public prend effet au 1er janvier 1971. Certaines fiches sœurs relevant du même décret retiennent 1971, date d'effet. La date du 01/09/1982 donnée par Sirene est une date d'immatriculation ou de début d'activité, non reprise.
+- annee_creation : 1971, année d'effet : l'article 1er érige l'université en établissement public « à compter du 1er janvier 1971 ». Le décret est de décembre 1970. La date du 01/09/1982 donnée par Sirene est une date d'immatriculation ou de début d'activité, non reprise.
 - statut_juridique : code de l'éducation, art. D. 711-1 (LEGIARTI000051247194, même archive), qui cite « Paris-VIII » (54°).
 - tutelle : introuvable. Le décret de 1970, l'article D. 711-1 et la page de l'annuaire de l'administration ne désignent pas d'autorité de tutelle. Le PLF 2027 donne un rattachement budgétaire au ministère chargé de l'enseignement supérieur, qui n'est pas repris ici comme une tutelle.
 - nom_officiel : forme de l'annuaire de l'administration ; Sirene et le PLF 2027 emploient « UNIVERSITE DE PARIS VIII.PARIS VINCENNES ».
