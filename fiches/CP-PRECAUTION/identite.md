@@ -2,7 +2,7 @@
 entite: CP-PRECAUTION
 bloc: identite
 nom_officiel: Comité de la prévention et de la précaution
-sigle: introuvable
+sigle: CPP
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Comité spécialisé de la Commission nationale de la déontologie et des alertes en matière de santé publique et d'environnement
@@ -20,6 +20,7 @@ sources:
   - statut_juridique: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000030066259
   - perimetre: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000054131304
   - nom_officiel, texte_fondateur, statut_juridique, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - sigle: https://www.ecologie.gouv.fr/politiques-publiques/comite-prevention-precaution
 ---
 
 ## Notes
@@ -29,4 +30,5 @@ sources:
 - **tutelle** : introuvable. Les articles 1 à 4 de l'arrêté de 1996 confient au ministre de l'environnement la composition du comité et la possibilité de le saisir, sans le placer auprès de lui ni désigner de tutelle.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale mentionnée.
 - **rattachement** : laissé vide, aucun successeur désigné.
-- **sigle, siege, site_officiel** : non trouvés dans l'arrêté de 1996, le décret de 2014 (article 15) et la ligne de l'annexe au PLF 2027 ; aucune fiche dans l'annuaire de l'administration par recherche sur le nom.
+- **siege, site_officiel** : non trouvés dans l'arrêté de 1996, le décret de 2014 (article 15) et la ligne de l'annexe au PLF 2027 ; aucune fiche dans l'annuaire de l'administration par recherche sur le nom.
+- **sigle** : CPP, lu à côté du nom sur une page du site ecologie.gouv.fr.
