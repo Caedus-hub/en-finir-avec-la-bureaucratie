@@ -2,7 +2,7 @@
 entite: CCFPE-COMPTABLES
 bloc: identite
 nom_officiel: Commission consultative pour la formation professionnelle des experts-comptables
-sigle: introuvable
+sigle: CCFPEC
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission consultative instituée par décret
@@ -21,6 +21,7 @@ sources:
   - texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000025599313
   - nom_officiel: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006912854
   - nom_officiel, texte_fondateur, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-11244QE.htm
 ---
 
 ## Notes
@@ -29,4 +30,5 @@ sources:
 - **annee_creation** : introuvable. La commission est bien plus ancienne : la version d'origine de l'article 26 de l'ordonnance n° 45-2138 du 19 septembre 1945 (LEGIARTI000006912854) la cite déjà comme « instituée auprès du ministre de l'éducation nationale », sans dire qu'elle la crée. Aucun article créateur antérieur n'a été trouvé dans la base LEGI. Ni 1945 ni 2012 n'est donc retenu comme année de création.
 - **tutelle, rattachement** : article 78 du décret n° 2012-432, « instituée auprès du ministre chargé de l'enseignement supérieur ». Le mot « tutelle » n'y figure pas.
 - **Recoupement** : le même décret (article 98) prévoit une formation restreinte de cette commission ; elle n'est pas une instance séparée.
-- **siren, categorie_juridique** : aucun. Commission sans personnalité morale propre, qui relève de l'État. **siege, site_officiel, sigle** : introuvable dans les textes lus et l'annexe au PLF 2027 (page 110 du PDF).
+- **siren, categorie_juridique** : aucun. Commission sans personnalité morale propre, qui relève de l'État. **siege, site_officiel** : introuvable dans les textes lus et l'annexe au PLF 2027 (page 110 du PDF).
+- **sigle** : CCFPEC, lu à côté du nom dans la réponse ministérielle à une question écrite (Assemblée nationale).
