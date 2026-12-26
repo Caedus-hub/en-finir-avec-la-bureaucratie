@@ -2,7 +2,7 @@
 entite: CCE-CHARGES
 bloc: identite
 nom_officiel: Commission consultative sur l'évaluation des charges
-sigle:
+sigle: CCEC
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Formation restreinte du Comité des finances locales, à caractère consultatif
@@ -16,6 +16,7 @@ perimetre: inclus
 perimetre_motif: Formation du Comité des finances locales consultée sur la compensation des transferts de compétences entre l'Etat et les collectivités territoriales (art. L. 1211-4-1).
 rattachement: CF-LOCALES
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83645QE.htm
   - nom_officiel, statut_juridique, texte_fondateur, annee_creation, perimetre, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006389116
   - perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044166858
 ---
