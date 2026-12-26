@@ -2,7 +2,7 @@
 entite: CNSE-SPORTIVES
 bloc: identite
 nom_officiel: Commission nationale de sécurité des enceintes sportives
-sigle:
+sigle: CNSES
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission administrative à caractère consultatif
@@ -17,6 +17,7 @@ perimetre_motif: Commission renouvelée pour cinq ans à compter du 8 juin 2025 
 rattachement:
 sources:
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044297593
+  - sigle: https://www.sports.gouv.fr/homologation-des-enceintes-destinees-recevoir-des-manifestations-ouvertes-au-public-839
   - statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044297593
   - texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006079468
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006435238
