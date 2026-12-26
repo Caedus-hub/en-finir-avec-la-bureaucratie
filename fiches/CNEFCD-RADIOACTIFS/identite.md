@@ -2,7 +2,7 @@
 entite: CNEFCD-RADIOACTIFS
 bloc: identite
 nom_officiel: Commission nationale d'évaluation du financement des charges de démantèlement des installations nucléaires de base et de gestion des combustibles usés et des déchets radioactifs
-sigle: introuvable
+sigle: CNEF
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission créée par la loi
@@ -20,6 +20,7 @@ sources:
   - annee_creation, statut_juridique: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006849178
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025110361
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - sigle: https://www.ecologie.gouv.fr/politiques-publiques/demantelement-gestion-dechets-radioactifs
 ---
 
 ## Notes
@@ -28,4 +29,5 @@ sources:
 - **tutelle** : introuvable. Les articles L. 594-11 à L. 594-13 ne placent la commission auprès d'aucun ministre ; elle adresse ses avis au Parlement et au Gouvernement, et ses membres sont en partie désignés par le Parlement, en partie par le Gouvernement (article L. 594-12).
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale mentionnée.
 - **perimetre** : l'annexe au PLF 2027 (page 67) donne la ligne de la commission sans la signaler supprimée ; les colonnes chiffrées de coût et de réunions de cette ligne sont à zéro.
-- **sigle, siege, site_officiel** : non trouvés dans les articles L. 594-11 à L. 594-13, la ligne de l'annexe au PLF 2027 et l'annuaire de l'administration (recherche sur une partie du nom).
+- **siege, site_officiel** : non trouvés dans les articles L. 594-11 à L. 594-13, la ligne de l'annexe au PLF 2027 et l'annuaire de l'administration (recherche sur une partie du nom).
+- **sigle** : CNEF, lu à côté du nom sur une page du site ecologie.gouv.fr.
