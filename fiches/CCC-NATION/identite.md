@@ -2,7 +2,7 @@
 entite: CCC-NATION
 bloc: identite
 nom_officiel: Commission des comptes commerciaux de la nation
-sigle: introuvable
+sigle: CCCN
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission créée par décret
@@ -19,6 +19,7 @@ sources:
   - nom_officiel, statut_juridique, texte_fondateur, annee_creation, perimetre: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042671953
   - texte_fondateur, annee_creation, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000338054
+  - sigle: https://www.insee.fr/fr/statistiques/fichier/1381109/E1303.pdf
 ---
 
 ## Notes
@@ -27,4 +28,5 @@ sources:
 - **tutelle** : introuvable. Le décret de 2020 confie la présidence au ministre chargé de l'économie et des finances (article 2) et le secrétariat à l'Institut national de la statistique et des études économiques (article 4), ce qui ne désigne pas de tutelle.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale mentionnée.
 - **perimetre** : l'annexe au PLF 2027 (pages 64 et 65) donne la ligne de la commission, avec un renouvellement de sa composition en 2026, sans la signaler supprimée.
-- **sigle, siege, site_officiel** : non trouvés dans le décret n° 2020-1587, la ligne de l'annexe au PLF 2027 et l'annuaire de l'administration (recherche sur « comptes commerciaux »).
+- **siege, site_officiel** : non trouvés dans le décret n° 2020-1587, la ligne de l'annexe au PLF 2027 et l'annuaire de l'administration (recherche sur « comptes commerciaux »).
+- **sigle** : CCCN, lu à côté du nom dans une publication de l'Insee sur les comptes du commerce (PDF, p. 7).
