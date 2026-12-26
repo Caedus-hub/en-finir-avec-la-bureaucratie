@@ -2,7 +2,7 @@
 entite: CSFP-ETAT
 bloc: identite
 nom_officiel: Conseil supérieur de la fonction publique de l'Etat
-sigle:
+sigle: CSFPE
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Organisme consultatif
@@ -16,6 +16,7 @@ perimetre: inclus
 perimetre_motif: Conseil prévu aux articles L. 243-1 et R. 243-1 du code général de la fonction publique ; 6 réunions en 2025 d'après l'annexe au PLF 2027.
 rattachement:
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83637QE.htm
   - nom_officiel, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006450519
   - statut_juridique, texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006450517
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044427364
