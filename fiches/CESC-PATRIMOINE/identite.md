@@ -2,7 +2,7 @@
 entite: CESC-PATRIMOINE
 bloc: identite
 nom_officiel: Commission d'évaluation scientifique des conservateurs du patrimoine
-sigle: introuvable
+sigle: CES
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Commission consultative
@@ -21,6 +21,7 @@ sources:
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006458488
   - statut_juridique: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044636810
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-11181QE.htm
 ---
 
 ## Notes
@@ -30,4 +31,5 @@ sources:
 - **statut_juridique** : « Commission consultative » : l'art. 7 du décret n° 2013-788 dit qu'elle « est consultée » dans les cas qu'il énumère.
 - **tutelle** : introuvable. Le décret ne désigne pas de tutelle et ne place la commission auprès de personne ; un arrêté du ministre chargé de la culture fixe sa composition. **rattachement** laissé vide pour la même raison.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale, relevant de l'État.
-- **sigle, siege, site_officiel** : non trouvés dans les articles lus ; aucun site propre connu.
+- **siege, site_officiel** : non trouvés dans les articles lus ; aucun site propre connu.
+- **sigle** : CES, lu à côté du nom dans la réponse ministérielle à une question écrite (Assemblée nationale). Le nom y est abrégé : « la commission d'évaluation scientifique (CES) ».
