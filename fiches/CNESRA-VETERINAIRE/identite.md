@@ -2,7 +2,7 @@
 entite: CNESRA-VETERINAIRE
 bloc: identite
 nom_officiel: Conseil national de l'enseignement supérieur et de la recherche agricole, agro-alimentaire et vétérinaire
-sigle: introuvable
+sigle: CNESERAAV
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Conseil placé auprès du ministre de l'agriculture, prévu par le code rural et de la pêche maritime
@@ -20,6 +20,7 @@ sources:
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006600198
   - nom_officiel, statut_juridique, tutelle, perimetre, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051373777
   - perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83607QE.htm
 ---
 
 ## Notes
@@ -29,4 +30,5 @@ sources:
 - **tutelle** : l'article L. 814-3 (LEGIARTI000051373777) place le conseil « auprès du ministre de l'agriculture ». Le mot « tutelle » n'est pas dans cet article : la tutelle indiquée est celle du ministre auprès duquel il est placé ; l'article ne dit pas le conseil indépendant.
 - **siren, categorie_juridique** : aucun. Instance collégiale sans personnalité morale mentionnée par les textes lus.
 - **perimetre** : l'annexe au PLF 2027 (page 79) donne la ligne du conseil sans la signaler supprimée (5 réunions en 2025). Le décret n° 2025-1200 du 10 décembre 2025 en a modifié les attributions et la composition à compter du 1er janvier 2026.
-- **sigle, siege, site_officiel** : non trouvés dans l'article L. 814-3, la ligne de l'annexe au PLF 2027 et l'annuaire de l'administration (recherche sur « enseignement supérieur et de la recherche agricole », aucun résultat).
+- **siege, site_officiel** : non trouvés dans l'article L. 814-3, la ligne de l'annexe au PLF 2027 et l'annuaire de l'administration (recherche sur « enseignement supérieur et de la recherche agricole », aucun résultat).
+- **sigle** : CNESERAAV, lu à côté du nom dans la réponse ministérielle à une question écrite (Assemblée nationale).
