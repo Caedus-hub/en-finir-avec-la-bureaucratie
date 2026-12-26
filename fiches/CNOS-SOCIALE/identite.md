@@ -14,12 +14,12 @@ siege: introuvable
 site_officiel: introuvable
 perimetre: inclus
 perimetre_motif: Comité consultatif national de l'Etat prévu par le code de la santé publique.
-rattachement: MIN-SANTE
+rattachement:
 sources:
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000720668
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021941775
   - nom_officiel, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006916711
-  - nom_officiel, sigle, statut_juridique, rattachement: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052211767
+  - nom_officiel, sigle, statut_juridique: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052211767
 ---
 
 ## Notes
@@ -30,4 +30,4 @@ sources:
 - **tutelle : introuvable.** Les ministres chargés de l'action sociale, de la santé et de la sécurité sociale fixent l'ordre du jour (art. R. 6122-16) et le secrétariat de la section sanitaire est assuré par la direction générale de l'offre de soins (règlement intérieur). Aucun des articles lus (L. 6121-7, R. 6122-1, R. 6122-15 à R. 6122-21) ne place le comité auprès d'un ministre ni ne désigne de tutelle.
 - **siren, categorie_juridique** : aucun. Les articles lus n'attribuent pas de personnalité morale au comité.
 - **siege, site_officiel : introuvable.** Aucun siège ni site propre dans les textes lus, et aucune fiche à ce nom dans l'annuaire de l'administration (recherche par nom).
-- **rattachement** : ministère de la Santé (MIN-SANTE), dont un service assure le secrétariat de la section sanitaire.
+- **rattachement** : laissé vide. Le secrétariat de la section sanitaire est assuré par un service du ministère de la Santé, mais plusieurs ministres fixent l'ordre du jour et aucun article lu ne place le comité auprès de l'un d'eux.
