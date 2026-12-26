@@ -2,7 +2,7 @@
 entite: CSPS-AGRICOLES
 bloc: identite
 nom_officiel: Conseil supérieur des prestations sociales agricoles
-sigle:
+sigle: CSPSA
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Conseil supérieur placé auprès du ministre chargé de l'agriculture
@@ -17,6 +17,7 @@ perimetre: inclus
 perimetre_motif: Conseil prévu par le code rural et de la pêche maritime en vigueur, listé sans suppression par l'annexe au PLF 2027.
 rattachement: MIN-AGRICU
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83152QE.htm
   - texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006061227
   - annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006271440
   - annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006602661
