@@ -12,7 +12,7 @@ tutelle:
   - Ministre chargé de l'emploi
 texte_fondateur: Décret n° 2023-1385 du 29 décembre 2023 portant création d'une mission interministérielle chargée du pilotage du système de collecte et d'utilisation des données sociales et d'un comité chargé de la simplification et de la qualité des déclarations des données sociales
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000048850297
-annee_creation: 2023
+annee_creation: 2024
 siege: introuvable
 site_officiel: introuvable
 perimetre: inclus
@@ -27,7 +27,7 @@ sources:
 ## Notes
 
 - **texte_fondateur** : décret n° 2023-1385 du 29 décembre 2023, en vigueur au 1er janvier 2024, lu dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026, LEGITEXT000048850297). Le comité est codifié à l'article D. 133-8 du code de la sécurité sociale ; un arrêté du 29 janvier 2024 (LEGITEXT000049102608) fixe la liste des entités qui y sont représentées.
-- **annee_creation** : année du décret ; prise d'effet au 1er janvier 2024.
+- **annee_creation** : 2024, année d'entrée en vigueur du décret du 29 décembre 2023, le 1er janvier 2024 (base LEGI).
 - **statut_juridique, tutelle** : l'article D. 133-8 (LEGIARTI000048864598) place le comité « auprès des ministres chargés du budget, de la sécurité sociale et de l'emploi ». Le mot « tutelle » n'est pas dans cet article : la tutelle indiquée est celle des ministres auprès desquels il est placé ; cet article ne dit pas le comité indépendant.
 - **perimetre** : le comité figure dans l'annexe au projet de loi de finances pour 2026 sur les commissions et instances consultatives. La même annexe indique qu'il remplace le comité de normalisation des données sociales déclaratives et de leurs échanges.
 - **rattachement** : laissé vide, le texte place le comité auprès de trois ministres et non d'un seul.
