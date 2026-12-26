@@ -2,7 +2,7 @@
 entite: HCM-FRANCE
 bloc: identite
 nom_officiel: Haut Conseil des musées de France
-sigle:
+sigle: HCMF
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Conseil consultatif
@@ -17,6 +17,7 @@ perimetre: inclus
 perimetre_motif: Conseil prévu à l'article L. 430-1 du code du patrimoine ; réunions en 2025 d'après l'annexe au PLF 2027.
 rattachement: MIN-CULTUR
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83571QE.htm
   - nom_officiel, tutelle, texte_fondateur, annee_creation, rattachement: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006207072
   - nom_officiel, statut_juridique, tutelle, perimetre, rattachement: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054053265
   - statut_juridique, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043855491
