@@ -2,7 +2,7 @@
 entite: CSOCEA-TECHNIQUES
 bloc: identite
 nom_officiel: Conseil supérieur d'orientation et de coordination de l'économie agricole et alimentaire
-sigle:
+sigle: CSO
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Conseil supérieur prévu par le code rural et de la pêche maritime
@@ -16,6 +16,7 @@ perimetre: inclus
 perimetre_motif: Conseil prévu par le code rural et de la pêche maritime en vigueur, listé sans suppression par l'annexe au PLF 2027.
 rattachement:
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-83622QE.htm
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068690
   - texte_fondateur, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006603843
   - nom_officiel, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029593368
