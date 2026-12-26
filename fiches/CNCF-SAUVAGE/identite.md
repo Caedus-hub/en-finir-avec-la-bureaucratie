@@ -2,7 +2,7 @@
 entite: CNCF-SAUVAGE
 bloc: identite
 nom_officiel: Conseil national de la chasse et de la faune sauvage
-sigle:
+sigle: CNCFS
 siren: aucun
 categorie_juridique: aucun
 statut_juridique: Organisme consultatif prévu par le code de l'environnement
@@ -16,6 +16,7 @@ perimetre: inclus
 perimetre_motif: Conseil prévu par le code de l'environnement (art. L. 421-1 A), listé comme instance en activité par l'annexe au PLF 2027.
 rattachement:
 sources:
+  - sigle: https://questions.assemblee-nationale.fr/q14/14-11050QE.htm
   - nom_officiel, texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006061928
   - nom_officiel, statut_juridique, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006853299
   - nom_officiel, perimetre: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033019344
@@ -24,6 +25,7 @@ sources:
 
 ## Notes
 
+- **sigle** : CNCFS, lu à côté du nom dans la réponse ministérielle à une question écrite (Assemblée nationale).
 - **texte_fondateur** : décret n° 72-334 du 27 avril 1972, article 2 (« Il est institué auprès du ministre chargé de la chasse un organisme consultatif, dénommé conseil national de la chasse et de la faune sauvage »), lu dans les données ouvertes de la DILA (base LEGI, archive du 8 novembre 2026, LEGITEXT000006061928, article LEGIARTI000006853299). Le conseil est aujourd'hui prévu par les articles L. 421-1 A et R. 421-1 et suivants du code de l'environnement.
 - **annee_creation** : 1972, année du décret qui l'institue. La base contient aussi une version de l'article 373 de l'ancien code rural datée « du 28 septembre 1955 au 10 janvier 1985 » où le nom apparaît ; le décret de 1972 dit reprendre les avis prévus à cet article, et aucun texte de 1955 instituant le conseil sous ce nom n'a été lu.
 - **tutelle : introuvable.** L'article L. 421-1 A en vigueur dit que le conseil « exerce une fonction consultative auprès des ministres chargés respectivement de la chasse et de l'agriculture », ce qui décrit un rôle de conseil et non un placement. Le décret de 1972, puis l'ancien article R. 421-1 (version de 2005 à 2018), le plaçaient auprès du ministre chargé de la chasse.
