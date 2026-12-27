@@ -5,7 +5,7 @@ nom_officiel: Conseil national des professions des arts visuels
 sigle: introuvable
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Commission consultative instituée par décret
+statut_juridique: Conseil national institué auprès du ministre chargé de la culture
 tutelle:
   - Ministre chargé de la culture
 texte_fondateur: Décret n° 2018-1079 du 3 décembre 2018 relatif au conseil national des professions des arts visuels
