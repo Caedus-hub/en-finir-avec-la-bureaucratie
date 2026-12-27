@@ -5,7 +5,7 @@ nom_officiel: Conseil national de la sûreté de l'aviation civile
 sigle: CNS
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Instance nationale consultative
+statut_juridique: Instance nationale de consultation, de coordination, d'étude et d'expertise
 tutelle: introuvable
 texte_fondateur: Décret n° 2007-433 du 25 mars 2007 relatif à la sûreté de l'aviation civile et modifiant le code de l'aviation civile (troisième partie : Décrets)
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006055743
