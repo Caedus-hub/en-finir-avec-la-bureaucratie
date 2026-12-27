@@ -5,7 +5,7 @@ nom_officiel: Conseil national de la transaction et de la gestion immobilières
 sigle: CNTGI
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Conseil consultatif
+statut_juridique: Conseil national consulté pour avis sur des projets de textes législatifs ou réglementaires
 tutelle: introuvable
 texte_fondateur: Loi n° 2014-366 du 24 mars 2014 pour l'accès au logement et un urbanisme rénové, art. 24
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000028775968
