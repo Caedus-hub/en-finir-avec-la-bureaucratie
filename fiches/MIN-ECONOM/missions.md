@@ -26,14 +26,14 @@ Abréviations : « décret attributions » = décret n° 2025-1009 du 29 octobre
 | MIN-ECONOM-M3 | Représenter le Premier ministre dans les négociations européennes et internationales sur l'énergie, en concertation avec le ministre de l'Europe et des affaires étrangères, et veiller à l'application des accords | Décret attributions, art. 1 | source 1 |
 | MIN-ECONOM-M4 | Être compétent pour les investissements directs étrangers et le financement des exportations et, en lien avec le ministre des affaires étrangères, pour les chaînes de valeurs et les approvisionnements critiques | Décret attributions, art. 2, 1° | source 2 |
 | MIN-ECONOM-M5 | Être compétent pour le financement, les affaires monétaires, économiques et financières nationales et, en concertation avec les ministres concernés, européennes et internationales | Décret attributions, art. 2, 2° | source 2 |
-| MIN-ECONOM-M6 | Conduire la politique des participations publiques | Décret attributions, art. 2, 3° | source 2 |
-| MIN-ECONOM-M7 | Assurer la prévision économique et financière, la statistique et les études économiques | Décret attributions, art. 2, 4° | source 2 |
+| MIN-ECONOM-M6 | Être compétent pour la politique des participations publiques | Décret attributions, art. 2, 3° | source 2 |
+| MIN-ECONOM-M7 | Être compétent pour la prévision économique et financière, la statistique et les études économiques | Décret attributions, art. 2, 4° | source 2 |
 | MIN-ECONOM-M8 | Être compétent pour l'information stratégique et la sécurité économiques | Décret attributions, art. 2, 5° | source 2 |
-| MIN-ECONOM-M9 | Conduire la politique industrielle et d'innovation, le suivi des secteurs industriels et des services et la décarbonation de l'industrie | Décret attributions, art. 2, 6° | source 2 |
-| MIN-ECONOM-M10 | Conduire la politique de l'énergie, notamment tarifaire, de l'efficacité énergétique (dont les certificats d'économie d'énergie) et des énergies renouvelables | Décret attributions, art. 2, 7° | source 2 |
-| MIN-ECONOM-M11 | Conduire la politique des matières premières et des mines, à l'exception des mines en mer | Décret attributions, art. 2, 8° | source 2 |
-| MIN-ECONOM-M12 | Être compétent pour la sûreté et la sécurité nucléaires et, conjointement avec le ministre de la santé, pour la radioprotection | Décret attributions, art. 2, 9° | source 2 |
-| MIN-ECONOM-M13 | Conduire la politique des postes et communications électroniques et du déploiement des infrastructures numériques | Décret attributions, art. 2, 10° | source 2 |
+| MIN-ECONOM-M9 | Être compétent pour la politique industrielle et d'innovation, les orientations stratégiques industrielles, le suivi des secteurs industriels et des services et la politique de décarbonation de l'industrie | Décret attributions, art. 2, 6° | source 2 |
+| MIN-ECONOM-M10 | Être compétent pour la politique de l'énergie, notamment tarifaire, de promotion de l'efficacité énergétique (dont les certificats d'économie d'énergie) et des énergies renouvelables | Décret attributions, art. 2, 7° | source 2 |
+| MIN-ECONOM-M11 | Être compétent pour la politique des matières premières et des mines, à l'exception des mines en mer | Décret attributions, art. 2, 8° | source 2 |
+| MIN-ECONOM-M12 | Être compétent pour la politique en matière de sûreté et de sécurité nucléaires et, conjointement avec le ministre de la santé, en matière de radioprotection | Décret attributions, art. 2, 9° | source 2 |
+| MIN-ECONOM-M13 | Être compétent pour la politique des postes et communications électroniques et du déploiement des infrastructures numériques | Décret attributions, art. 2, 10° | source 2 |
 | MIN-ECONOM-M14 | Être compétent pour la propriété industrielle et la lutte contre la contrefaçon | Décret attributions, art. 2, 11° | source 2 |
 | MIN-ECONOM-M15 | Être compétent pour la souveraineté numérique, l'économie numérique, l'intelligence artificielle et les technologies numériques, sous réserve des compétences d'autres ministres sur les plateformes de mise en relation | Décret attributions, art. 2, 13° | source 2 |
 | MIN-ECONOM-M16 | Être compétent pour les restructurations d'entreprises | Décret attributions, art. 2, 14° | source 2 |
