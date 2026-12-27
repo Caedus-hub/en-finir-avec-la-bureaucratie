@@ -5,7 +5,7 @@ nom_officiel: Conseil artistique des musées nationaux
 sigle: introuvable
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Conseil consultatif
+statut_juridique: Conseil consulté par le ministre chargé de la culture
 tutelle: introuvable
 texte_fondateur: Décret n°90-1027 du 14 novembre 1990 relatif au conseil artistique des musées nationaux et au comité consultatif des musées nationaux
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006076776
