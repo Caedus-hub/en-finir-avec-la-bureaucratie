@@ -17,8 +17,8 @@ perimetre_motif: Commission prévue par le code de l'énergie, listée sans supp
 rattachement:
 sources:
   - texte_fondateur: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006060444
-  - annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006632428
-  - nom_officiel, statut_juridique: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045386018
+  - statut_juridique, annee_creation: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006632428
+  - nom_officiel: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045386018
   - nom_officiel, perimetre: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129739/file/8-Jaune%202027%20-%20Commissions%20et%20instances%20plac%C3%A9es%20aupr%C3%A8s%20du%20Premier%20ministre.pdf
 ---
 
