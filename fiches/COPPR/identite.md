@@ -5,7 +5,7 @@ nom_officiel: Conseil d'orientation pour la prévention des risques naturels maj
 sigle: COPRNM
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Conseil consultatif placé auprès du ministre chargé de l’environnement
+statut_juridique: Conseil placé auprès du ministre chargé de l’environnement
 tutelle:
   - Ministre chargé de l’environnement
 texte_fondateur: Décret n° 2003-728 du 1er août 2003 portant création du conseil d'orientation pour la prévention des risques naturels majeurs
