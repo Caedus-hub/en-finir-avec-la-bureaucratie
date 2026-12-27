@@ -5,7 +5,7 @@ nom_officiel: Conseil national des professions du spectacle
 sigle: CNPS
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Conseil consultatif
+statut_juridique: Conseil national placé auprès du ministre chargé de la culture
 tutelle:
   - Ministre chargé de la culture
 texte_fondateur: Décret n° 93-724 du 29 mars 1993 relatif au Conseil national des professions du spectacle
