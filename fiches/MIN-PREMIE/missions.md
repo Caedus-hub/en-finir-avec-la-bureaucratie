@@ -40,7 +40,7 @@ Abréviations : « Const. » = Constitution du 4 octobre 1958 ; « C. défense �
 | MIN-PREMIE-M13 | Pouvoir demander la réunion du Parlement en session extraordinaire, sur un ordre du jour déterminé | Const., art. 29 | source 5 |
 | MIN-PREMIE-M14 | En cas de désaccord entre les deux Assemblées sur un projet ou une proposition de loi, avoir la faculté de provoquer la réunion d'une commission mixte paritaire (conjointement, les présidents des assemblées ont cette faculté pour les propositions de loi) | Const., art. 45 | source 6 |
 | MIN-PREMIE-M15 | Pouvoir déférer les lois au Conseil constitutionnel avant leur promulgation | Const., art. 61 | source 7 |
-| MIN-PREMIE-M16 | Pouvoir saisir le Conseil constitutionnel sur la conformité d'un engagement international à la Constitution | Const., art. 54 | source 8 |
+| MIN-PREMIE-M16 | Pouvoir saisir le Conseil constitutionnel, pour qu'il dise si un engagement international comporte une clause contraire à la Constitution | Const., art. 54 | source 8 |
 | MIN-PREMIE-M17 | Proposer au Président de la République la révision de la Constitution | Const., art. 89 | source 9 |
 
 ## Points à vérifier
