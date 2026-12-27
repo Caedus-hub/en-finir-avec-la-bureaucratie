@@ -5,7 +5,7 @@ nom_officiel: Conseil national d'évaluation des normes
 sigle: CNEN
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Conseil consultatif
+statut_juridique: Conseil national consulté par le Gouvernement
 tutelle: introuvable
 texte_fondateur: LOI n° 2013-921 du 17 octobre 2013 portant création d'un Conseil national d'évaluation des normes applicables aux collectivités territoriales et à leurs établissements publics
 texte_fondateur_url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000028081940
