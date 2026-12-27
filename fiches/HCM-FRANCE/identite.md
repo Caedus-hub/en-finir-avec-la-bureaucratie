@@ -5,7 +5,7 @@ nom_officiel: Haut Conseil des musées de France
 sigle: HCMF
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Conseil consultatif
+statut_juridique: Haut Conseil placé auprès du ministre chargé de la culture
 tutelle:
   - Ministre chargé de la culture
 texte_fondateur: Loi n° 2002-5 du 4 janvier 2002 relative aux musées de France, art. 3
