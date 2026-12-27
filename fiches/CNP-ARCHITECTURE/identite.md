@@ -5,7 +5,7 @@ nom_officiel: Commission nationale du patrimoine et de l'architecture
 sigle: CNPA
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Commission consultative prévue par le code du patrimoine
+statut_juridique: Commission nationale prévue par le code du patrimoine
 tutelle:
   - Ministre chargé de la culture
 texte_fondateur: LOI n° 2016-925 du 7 juillet 2016 relative à la liberté de la création, à l'architecture et au patrimoine
