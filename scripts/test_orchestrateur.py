@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Test hors ligne de l'orchestrateur avec un faux GitHub : python scripts/test_orchestrateur.py"""
+import copy
 import datetime as dt
 import json
 import pathlib
@@ -463,8 +464,60 @@ def test_relecture_bloc():
     verifier(v is None, "bloc missions sans mission numérotée : pas de validation")
 
 
+def blocs_etape1(blocs):
+    """Réglage d'avant le 27/12 (identite ouvert, missions fermé) : les tests historiques en dépendent."""
+    b = copy.deepcopy(blocs)
+    b["identite"]["ouvert"], b["missions"]["ouvert"], b["missions"]["vagues"] = True, False, [1, 2]
+    return b
+
+
+def test_etape2(entites, blocs):
+    """27/12 : étape 2 ouverte (missions), identite fermé ; les fiches d'identité encore en relecture sont relues à la
+    main (étiquette relecture-humaine, plus de mission de relecture d'agent) ; pas de lot d'étape 2 hors périmètre."""
+    gh = FauxGitHubAgents()
+    etat = etat_vide("test/depot")
+    t = dt.datetime(2026, 12, 27, 8, 0, tzinfo=dt.timezone.utc)
+
+    def h(minutes):
+        return iso(t + dt.timedelta(minutes=minutes))
+
+    # avant le passage : alice a une fiche d'identité en relecture (PR 20)
+    gh.issue(1, "[agent] lot", "alice", h(0))
+    Orchestrateur(gh, entites, blocs_etape1(blocs), set(), t, compte_relecture="mainteneur").passer(etat)
+    ent = etat["lots"][next(k for k, l in etat["lots"].items() if l["issue"] == 1)]["entite"]
+    gh.ajouter_pr(20, ent, "alice", h(5), 1)
+
+    fiches = {"identite/MIN-EUROPE", "identite/MIN-INTERI"}
+
+    def passage(minutes):
+        Orchestrateur(gh, entites, blocs, set(fiches), t + dt.timedelta(minutes=minutes), compte_relecture="mainteneur",
+                      blocs_humains=("identite",), hors_perimetre={"MIN-EUROPE"}, alea=lambda: 0.5).passer(etat)
+
+    passage(10)
+    verifier(etat["lots"][f"identite/{ent}"]["statut"] == "relecture", "étape 2 : la fiche d'identité reste en relecture")
+    poses = [c for m, ch, c in gh.ecritures if ch.endswith("/issues/20/labels")]
+    verifier(any("relecture-humaine" in c["labels"] for c in poses), "étape 2 : étiquette relecture-humaine posée")
+    verifier(any("relue à la main" in c for c in gh.commentaires.get(20, [])), "étape 2 : message sur la PR")
+    passage(15)
+    poses2 = [c for m, ch, c in gh.ecritures if ch.endswith("/issues/20/labels")]
+    verifier(len(poses2) == len(poses), "étape 2 : étiquette posée une seule fois")
+
+    # bob demande un lot : pas de relecture d'agent de la fiche d'identité, un lot missions dans le périmètre
+    gh.issue(2, "[agent] lot", "bob", h(20))
+    passage(20)
+    verifier("2" not in etat["revues"], "étape 2 : pas de mission de relecture d'agent sur une fiche d'identité")
+    lot = next((k for k, l in etat["lots"].items() if l["issue"] == 2), None)
+    verifier(lot == "missions/MIN-INTERI", f"étape 2 : lot missions, entité hors périmètre sautée ({lot})")
+    gh.issue(3, "[agent] lot", "carol", h(25))
+    passage(25)
+    lot3 = next((k for k, l in etat["lots"].items() if l["issue"] == 3), None)
+    verifier(lot3 is None, f"étape 2 : rien à attribuer sans fiche d'identité publiée ({lot3})")
+
+
 def main():
     entites, blocs = charger_entites(), charger_blocs()
+    test_etape2(entites, blocs)
+    blocs = blocs_etape1(blocs)
     gh = FauxGitHub()
     t0 = dt.datetime(2026, 12, 21, 8, 0, tzinfo=dt.timezone.utc)
     etat = etat_vide("test/depot")

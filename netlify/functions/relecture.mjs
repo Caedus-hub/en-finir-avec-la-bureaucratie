@@ -30,6 +30,7 @@ const MAX_FICHIERS = 3;
 const VERROU = "<!-- verrou-relecture ";
 const MARQUE_AGENT = "<!-- relecture-agent ";
 const ETIQUETTE_CONTROLE = "controle-humain";
+const ETIQUETTE_HUMAINE = "relecture-humaine"; // relue à la main, sans agent (fiches d'identité restantes, depuis le 27/12)
 
 // Comptes rendus des agents relecteurs publiés sur la PR (format décrit dans AGENT.md).
 function lireAgent(commentaire) {
@@ -48,6 +49,7 @@ function valideeParAgent(pr, agents) {
   return agents.some(a => a.verdict === "valider" && a.sha === pr.head.sha && a.relecteur !== pr.user?.login);
 }
 function enControleHumain(pr, agents) {
+  if ((pr.labels || []).some(l => l.name === ETIQUETTE_HUMAINE)) return true;
   return (pr.labels || []).some(l => l.name === ETIQUETTE_CONTROLE) && (agents.length === 0 || valideeParAgent(pr, agents));
 }
 const DUREE_VERROU = 20 * 60 * 1000;
@@ -257,7 +259,7 @@ async function liste(depot, nom) {
   // Seules les fiches étiquetées « contrôle humain » peuvent être proposées aux humains : on ne lit que leurs
   // commentaires (relectures, verrous, comptes rendus d'agents), PR par PR, dix à la fois. Lire tous les commentaires
   // du dépôt depuis la plus ancienne PR ouverte dépassait la limite de pages et oubliait les plus récents.
-  const etiquetees = prs.filter(p => (p.labels || []).some(l => l.name === ETIQUETTE_CONTROLE));
+  const etiquetees = prs.filter(p => (p.labels || []).some(l => l.name === ETIQUETTE_CONTROLE || l.name === ETIQUETTE_HUMAINE));
   const commentairesParPr = new Map();
   for (let i = 0; i < etiquetees.length; i += 10)
     await Promise.all(etiquetees.slice(i, i + 10).map(async p =>

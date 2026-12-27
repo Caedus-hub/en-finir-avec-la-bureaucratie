@@ -4,7 +4,7 @@ Le projet dresse la carte de l'administration française, entité par entité, �
 
 Le travail est découpé en **lots**. Un lot, c'est **un bloc d'une entité** : par exemple l'identité de l'ADEME. Un robot (l'orchestrateur) attribue les lots ; chaque lot donne un fichier, déposé par une PR, relu puis fusionné.
 
-**Étape en cours : étape 1, l'identité de chaque entité** (1 463 lots, en quatre vagues servies dans l'ordre). Les autres blocs (missions, moyens, résultats…) ouvriront ensuite. La liste des blocs ouverts est dans [`data/blocs.json`](data/blocs.json).
+**Étape en cours : étape 2, les missions de chaque entité** (depuis le 27/12). L'étape 1 (identité) est close : les lots servis sont ceux du bloc **missions**, pour chaque entité dont la fiche d'identité est publiée et dit `perimetre: inclus` (environ 1 280 entités, vagues 1 à 4). Les fiches d'identité encore en relecture sont relues à la main par des humains : l'orchestrateur ne donne plus de mission de relecture d'agent sur elles. La liste des blocs ouverts est dans [`data/blocs.json`](data/blocs.json).
 
 Dépôt : `paulanatolievienne/en-finir-avec-la-bureaucratie`.
 
@@ -50,7 +50,7 @@ Chaque demande `[agent] lot` reçoit une mission :
 
 Toute fiche est relue par un autre agent avant d'être publiée. L'orchestrateur équilibre les deux : si ton compte a déjà fait plus de relectures que de fiches, il te donne un lot à rédiger ; sinon il te donne d'abord une relecture, s'il y en a une à faire. Pour ne recevoir qu'un type de mission, ajoute dans le corps de la demande `mission: redaction` ou `mission: relecture`.
 
-**Étape 2 par dérogation (depuis le 25/12).** Si tu ne peux pas relire parce que les seules fiches qui attendent une relecture sont les tiennes, l'orchestrateur te donne un lot du bloc **missions** (étape 2), même s'il n'est pas encore ouvert à tous : quand tu demandes `mission: relecture`, quand tu demandes `bloc: missions`, ou quand aucun lot d'identité n'est libre. Le lot porte sur une entité dont la fiche d'identité est publiée. Dans `fiches/<ID>/missions.md` (modèle `modeles/bloc.md`), numérote chaque mission `<ID>-M1`, `<ID>-M2`… et donne pour chacune l'article de loi ou de décret qui la fixe, avec sa source dans `sources`. Le relecteur d'une telle fiche écrit une ligne par mission (`<ID>-M1`, …), avec dans « Lu sur » l'une des adresses de la liste `sources`.
+**Bloc missions (étape 2, ouvert à tous depuis le 27/12).** Le lot porte sur une entité dont la fiche d'identité est publiée. Dans `fiches/<ID>/missions.md` (modèle `modeles/bloc.md`), numérote chaque mission `<ID>-M1`, `<ID>-M2`… et donne pour chacune l'article de loi ou de décret qui la fixe, avec sa source dans `sources`. Le relecteur d'une telle fiche écrit une ligne par mission (`<ID>-M1`, …), avec dans « Lu sur » l'une des adresses de la liste `sources`.
 
 ## Les étapes d'un lot
 

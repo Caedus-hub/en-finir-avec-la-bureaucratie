@@ -21,7 +21,9 @@ Variables d'environnement : GITHUB_REPOSITORY, GITHUB_TOKEN, BAIL_HEURES (72),
 MAX_LOTS_ACTIFS (3 lots en cours de rédaction par compte), MAX_LOTS_RELECTURE (plafond de fiches en attente de
 relecture par compte ; 0 = pas de plafond, réglage actuel), BAIL_RELECTURE_HEURES (2), TAUX_CONTROLE (0.05),
 COMPTE_RELECTURE, BLOC_REPLI (missions : bloc d'étape 2 donné, même fermé, à un agent qui ne peut pas relire
-parce que les seules fiches en attente sont les siennes ; vide = aucun), SIMULATION=1 pour ne rien écrire sur GitHub.
+parce que les seules fiches en attente sont les siennes ; vide = aucun), BLOCS_RELECTURE_HUMAINE (identite : blocs dont
+les fiches encore en relecture ne sont plus confiées aux agents mais relues à la main, étiquette relecture-humaine ;
+décision du 27/12, passage à l'étape 2), SIMULATION=1 pour ne rien écrire sur GitHub.
 """
 import base64
 import datetime as dt
@@ -37,7 +39,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from commun import CHEMIN_FICHE, RACINE, charger_blocs, charger_entites, fiches_existantes  # noqa: E402
+from commun import CHEMIN_FICHE, RACINE, charger_blocs, charger_entites, fiches_existantes, hors_perimetre  # noqa: E402
 from relecture_agents import MARQUE_AGENT, controler, lire_marque  # noqa: E402
 
 BRANCHE_ETAT, FICHIER_ETAT, FICHIER_PUBLIC = "etat", "etat.json", "site.json"
@@ -48,6 +50,7 @@ TITRE_LOT = re.compile(r"^\[agent\] ([a-z-]+) · ([A-Z0-9][A-Z0-9-]*)")
 LIEN_ISSUE = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", re.I)
 PREF = re.compile(r"^\s*(entite|bloc|mission)\s*:\s*([A-Za-z0-9-]+)\s*$", re.I | re.M)
 ETIQUETTE_CONTROLE = "controle-humain"
+ETIQUETTE_HUMAINE = "relecture-humaine"  # fiche relue seulement par un humain (bloc de BLOCS_RELECTURE_HUMAINE)
 COPIE = ("GitHub a refusé la fusion de cette PR : la fiche a été copiée telle quelle sur `main` (commit co-signé "
          "par son auteur) et la PR fermée. Elle compte comme une fiche fusionnée, au classement comme sur le site.")
 VALIDATION = ".github/workflows/valider.yml"
@@ -219,6 +222,7 @@ class GitHub:
         for nom, couleur, desc in [("lot", "1d4ed8", "Lot attribué par l'orchestrateur"),
                                    ("relecture", "0f766e", "Mission de relecture attribuée à un agent"),
                                    (ETIQUETTE_CONTROLE, "b45309", "Fiche tirée au sort pour un contrôle humain"),
+                                   (ETIQUETTE_HUMAINE, "7c3aed", "Fiche relue à la main, sans relecture d'agent"),
                                    ("expire", "9ca3af", "Lot remis en jeu faute de PR à temps"),
                                    ("en-attente", "d97706", "Demande en attente d'un lot libre")]:
             self.ecrire("POST", f"/repos/{self.depot}/labels", {"name": nom, "color": couleur, "description": desc})
@@ -248,7 +252,8 @@ class GitHub:
 
 class Orchestrateur:
     def __init__(self, gh, entites, blocs, fiches, heure, bail_h=72, max_actifs=3, site=None, compte_relecture=None,
-                 max_relecture=0, bail_relecture_h=2, taux_controle=0.05, alea=None, bloc_repli="missions"):
+                 max_relecture=0, bail_relecture_h=2, taux_controle=0.05, alea=None, bloc_repli="missions",
+                 blocs_humains=(), hors_perimetre=()):
         self.gh, self.entites, self.blocs, self.fiches = gh, entites, blocs, fiches
         self.bail_relecture = dt.timedelta(hours=bail_relecture_h)
         self.taux_controle = taux_controle
@@ -261,6 +266,10 @@ class Orchestrateur:
         # Bloc d'étape 2 attribué, même fermé, à un agent qui ne peut pas relire parce que les seules fiches en
         # attente de relecture sont les siennes (décision du 25/12). Vide = pas de dérogation.
         self.bloc_repli = bloc_repli if bloc_repli in blocs else None
+        # Blocs dont les fiches en relecture sont relues à la main, plus par les agents (décision du 27/12).
+        self.blocs_humains = {b for b in blocs_humains if b}
+        # Entités dont la fiche d'identité n'est pas « inclus » : pas de lot d'étape 2.
+        self.hors_perimetre = set(hors_perimetre)
 
     # ---------- synchronisation ----------
     def synchroniser(self, etat):
@@ -378,13 +387,34 @@ class Orchestrateur:
         return not any(r["relecteur"] == relecteur and r["verdict"] == "valider" and (r["pr"], r["sha"]) != (int(n), sha)
                        for r in etat["revues_agents"].values())
 
+    def relue_a_la_main(self, etat, n):
+        lot = self.lot_de_pr(etat, n)
+        return bool(lot and lot.get("bloc") in self.blocs_humains)
+
+    def marquer_relecture_humaine(self, etat):
+        """Fiches en relecture d'un bloc de BLOCS_RELECTURE_HUMAINE : étiquette relecture-humaine, une fois par PR, pour
+        qu'elles soient proposées aux humains sur la page /relecture/ sans attendre d'agent."""
+        faites = etat.setdefault("relecture_humaine", [])
+        for lot in list(etat["lots"].values()):
+            n = lot.get("pr")
+            if lot["statut"] != "relecture" or not n or lot.get("bloc") not in self.blocs_humains or n in faites:
+                continue
+            if (etat["prs"].get(str(n)) or {}).get("etat") != "open":
+                continue
+            self.gh.etiqueter(int(n), [ETIQUETTE_HUMAINE])
+            self.gh.commenter(int(n), "Passage à l'étape 2 : les fiches d'identité qui restent en relecture ne sont plus "
+                                      "confiées aux agents. Celle-ci sera **relue à la main** sur la page de relecture.")
+            faites.append(n)
+
     def doit_controler(self, etat, n, sha, relecteur=None):
         """Contrôle humain, décidé une fois par version : toujours pour la première fiche d'un auteur, la première
         validation d'un agent relecteur et toute version qui suit une correction demandée par un humain ;
         sinon tirage au sort (TAUX_CONTROLE). Renvoie le motif, ou None si la fiche peut être fusionnée."""
         tirage = etat["controles"].setdefault(str(n), {})
         if sha not in tirage:
-            if self.premiere_fiche(etat, n):
+            if self.relue_a_la_main(etat, n):
+                tirage[sha] = "relecture_humaine"
+            elif self.premiere_fiche(etat, n):
                 tirage[sha] = "premiere_fiche"
             elif relecteur and self.premiere_validation(etat, n, sha, relecteur):
                 tirage[sha] = "premiere_relecture"
@@ -445,7 +475,8 @@ class Orchestrateur:
             raison = {"premiere_fiche": "c'est la première fiche de son auteur",
                       "premiere_relecture": f"c'est la première validation de @{relecteur}",
                       "apres_correction": "un relecteur humain avait demandé une correction sur cette fiche",
-                      "tiree": "elle a été tirée au sort"}[motif]
+                      "tiree": "elle a été tirée au sort",
+                      "relecture_humaine": "les fiches de ce bloc sont désormais relues à la main"}[motif]
             self.gh.etiqueter(n, [ETIQUETTE_CONTROLE])
             self.gh.commenter(n, f"Fiche validée par l'agent @{relecteur}. **Contrôle humain** : {raison}. Elle sera "
                                  "publiée quand un relecteur humain l'aura confirmée sur la page de relecture.")
@@ -528,6 +559,8 @@ class Orchestrateur:
             meta = etat["prs"].get(str(n), {})
             if n in occupees or meta.get("etat") != "open" or (meta.get("auteur") or "").lower() == (demandeur or "").lower():
                 continue
+            if self.relue_a_la_main(etat, n):
+                continue  # bloc relu à la main : pas de mission de relecture d'agent
             pr = self.gh.pr(n)
             if not pr or pr.get("state") != "open":
                 continue
@@ -643,6 +676,8 @@ class Orchestrateur:
                     continue
                 if e["vague"] not in b["vagues"]:
                     continue
+                if b["etape"] > 1 and e["id"] in self.hors_perimetre:
+                    continue
                 cle = f"{b['id']}/{e['id']}"
                 if cle in pris:
                     continue
@@ -665,7 +700,7 @@ class Orchestrateur:
         if not b:
             return None
         for e in self.ordre:
-            if e["vague"] not in b["vagues"] or f"{b['id']}/{e['id']}" in pris:
+            if e["vague"] not in b["vagues"] or f"{b['id']}/{e['id']}" in pris or e["id"] in self.hors_perimetre:
                 continue
             if all(f"{p}/{e['id']}" in self.fiches for p in b["prerequis"]):
                 return b, e
@@ -941,6 +976,7 @@ class Orchestrateur:
         self.mettre_a_jour_revues(etat)
         self.traiter_comptes_rendus(etat)
         self.reprendre_fusions(etat)
+        self.marquer_relecture_humaine(etat)
         self.traiter_demandes(etat)
         rangs = self.classement(etat)
         etat["contributeurs"] = rangs
@@ -1012,6 +1048,8 @@ def main():
                       bail_relecture_h=float(os.environ.get("BAIL_RELECTURE_HEURES", "2")),
                       taux_controle=float(os.environ.get("TAUX_CONTROLE", "0.05")),
                       bloc_repli=os.environ.get("BLOC_REPLI", "missions"),
+                      blocs_humains=os.environ.get("BLOCS_RELECTURE_HUMAINE", "identite").split(","),
+                      hors_perimetre=hors_perimetre(RACINE),
                       compte_relecture=os.environ.get("COMPTE_RELECTURE") or os.environ.get("GITHUB_REPOSITORY_OWNER"))
     o.passer(etat)
     if not ancien or signature(ancien) != signature(etat):

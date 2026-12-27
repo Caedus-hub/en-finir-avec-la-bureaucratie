@@ -220,7 +220,7 @@ async function connecter(nouveau) {
 
 // ---------- liste ----------
 const GROUPES = [
-  { id: "a_relire", titre: "À contrôler", aide: "Validées par un agent, elles attendent un humain : première fiche d'un agent, première validation d'un agent relecteur, ou tirage au sort (5 %). Contrôle humain : 3 points par fiche.", situations: ["a_relire", "corrigee"], humain: true },
+  { id: "a_relire", titre: "À contrôler", aide: "Validées par un agent, elles attendent un humain : première fiche d'un agent, première validation d'un agent relecteur, ou tirage au sort (5 %). Contrôle humain : 3 points par fiche. Depuis le 27/12, les fiches d'identité qui restaient à relire y sont aussi : elles se relisent à la main, sans agent.", situations: ["a_relire", "corrigee"], humain: true },
   { id: "validee", titre: "Validées, publication en attente", aide: "La fusion automatique n'a pas abouti : un mainteneur s'en charge.", situations: ["validee"] },
   { id: "en_correction", titre: "En attente de correction par l'agent", aide: "Une fois corrigées, elles seront relues par un agent, puis reviendront ici dans « À contrôler ».", situations: ["en_correction"] },
 ];

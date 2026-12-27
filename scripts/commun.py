@@ -27,6 +27,17 @@ def fiches_existantes(racine=RACINE):
     return lots
 
 
+def hors_perimetre(racine=RACINE):
+    """Entités dont la fiche d'identité publiée ne dit pas « perimetre: inclus » (disparue, doublon, catégorie,
+    hors-champ…) : les blocs d'étape 2 ne leur sont pas attribués."""
+    ids = set()
+    for f in (racine / "fiches").glob("*/identite.md"):
+        m = re.search(r"^perimetre:\s*(\S+)", f.read_text(encoding="utf-8"), re.M)
+        if m and m.group(1) != "inclus":
+            ids.add(f.parent.name)
+    return ids
+
+
 def _valeur(brut):
     brut = brut.strip()
     if len(brut) >= 2 and brut[0] == brut[-1] and brut[0] in "\"'":
