@@ -5,7 +5,7 @@ nom_officiel: Commission nationale de concertation
 sigle: CNC
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Commission consultative instituée auprès du ministre
+statut_juridique: Commission nationale instituée auprès du ministre chargé de la construction et de l'habitation
 tutelle:
   - Ministre chargé de la construction et de l'habitation
 texte_fondateur: Loi n° 86-1290 du 23 décembre 1986 tendant à favoriser l'investissement locatif, l'accession à la propriété de logements sociaux et le développement de l'offre foncière, art. 41
