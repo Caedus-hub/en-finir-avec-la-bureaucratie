@@ -5,7 +5,7 @@ nom_officiel: Comité national de la biodiversité
 sigle: CNB
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Instance consultative nationale
+statut_juridique: Instance d'information, d'échanges et de consultation
 tutelle:
   - Ministre chargé de la protection de l’environnement et de la biodiversité
 texte_fondateur: Loi n° 2016-1087 du 8 août 2016 pour la reconquête de la biodiversité, de la nature et des paysages, article 14
