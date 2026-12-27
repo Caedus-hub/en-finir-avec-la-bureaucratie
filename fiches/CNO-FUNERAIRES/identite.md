@@ -5,7 +5,7 @@ nom_officiel: Conseil national des opérations funéraires
 sigle: CNOF
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Conseil consultatif
+statut_juridique: Conseil national créé auprès du ministre de l'intérieur
 tutelle:
   - Ministre de l'Intérieur
 texte_fondateur: Loi n° 93-23 du 8 janvier 1993 modifiant le titre VI du livre III du code des communes et relative à la législation dans le domaine funéraire
