@@ -5,7 +5,7 @@ nom_officiel: Commission chargée de l'examen du respect des obligations de réa
 sigle: CNSRU
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Commission nationale consultative
+statut_juridique: Commission nationale placée auprès du ministre chargé du logement
 tutelle:
   - Ministre chargé du logement
 texte_fondateur: Loi n° 2006-872 du 13 juillet 2006 portant engagement national pour le logement
