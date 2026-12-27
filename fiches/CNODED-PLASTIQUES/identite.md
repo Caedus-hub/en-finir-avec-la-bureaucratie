@@ -5,7 +5,7 @@ nom_officiel: Conseil national des œuvres dans l'espace public dans le domaine 
 sigle:
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Conseil consultatif
+statut_juridique: Conseil national pouvant être consulté par le ministre chargé de la culture
 tutelle:
   - Ministre chargé de la culture
 texte_fondateur: Décret n° 2016-1154 du 24 août 2016 portant création du conseil national des œuvres dans l'espace public dans le domaine des arts plastiques
