@@ -9,7 +9,7 @@ statut_juridique: Autorité administrative indépendante
 tutelle: aucun
 texte_fondateur: Loi organique n° 2011-333 du 29 mars 2011 relative au Défenseur des droits, article 2
 texte_fondateur_url: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000023781174
-annee_creation: 
+annee_creation: 2011
 siege: Paris
 site_officiel: https://www.defenseurdesdroits.fr
 perimetre: inclus
@@ -30,5 +30,5 @@ sources:
 ## Notes
 
 - L’article 2 de la loi organique, dans sa version en vigueur (LEGIARTI000033908914, base LEGI de la DILA, archive du 8 novembre 2026), le qualifie d’« autorité administrative indépendante » qui « ne reçoit et ne sollicite […] aucune instruction », ce qui explique l’absence de tutelle ministérielle. La version publiée en 2011 disait « autorité constitutionnelle indépendante ».
-- Le champ annee_creation reste vide. La page de présentation date la création de la révision constitutionnelle de 2008. La page d’accueil retient 2011, année de la loi organique et du début d’activité enregistré par Sirene.
+- annee_creation : 2011, année de la loi organique n° 2011-333 du 29 mars 2011, en vigueur le 31 mars 2011 (base LEGI), et du début d’activité enregistré par Sirene. La page citée du Défenseur des droits dit l’institution « créée en 2011 », et rattache aussi sa création à la révision constitutionnelle du 23 juillet 2008 : cette révision l’a prévue, la loi organique l’a organisée.
 - L’avis Sirene du siège (p. 1) confirme le SIREN, la catégorie juridique et la commune. L’Annuaire des entreprises n’a pas affiché la fiche lors de la consultation automatisée.
