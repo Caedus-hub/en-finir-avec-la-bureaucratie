@@ -5,7 +5,7 @@ nom_officiel: Commission des titres d'ingénieur
 sigle: CTI
 siren: aucun
 categorie_juridique: aucun
-statut_juridique: Commission consultative prévue par le code de l'éducation
+statut_juridique: Commission prévue par le code de l'éducation
 tutelle: aucun
 texte_fondateur: Loi du 10 juillet 1934 relative aux conditions de délivrance et à l'usage du titre d'ingénieur diplômé
 texte_fondateur_url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000309777
