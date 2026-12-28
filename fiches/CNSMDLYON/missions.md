@@ -1,0 +1,55 @@
+---
+entite: CNSMDLYON
+bloc: missions
+annee_des_donnees: 2026
+sources:
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000020284988
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000020284990
+  - https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000043877065
+  - https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000052407550
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054653922
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032859919
+  - https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128219/file/PAP%202027%20-%20Culture.pdf
+  - https://cnsmd-lyon.fr/qui-sommes-nous/
+  - https://cnsmd-lyon.fr/notre-approche-recherche/
+---
+
+## Synthèse
+
+Les missions du Conservatoire national supérieur de musique et de danse de Lyon sont fixées par le décret n° 2009-201 du 18 février 2009, commun aux conservatoires de Paris et de Lyon. L'établissement dispense un enseignement de haut niveau en musique, en danse et dans les nouvelles technologies du son. Il organise aussi des spectacles liés à l'apprentissage de la scène, mène des activités de recherche et délivre des diplômes, dont des diplômes nationaux pour lesquels il est accrédité jusqu'à l'année 2026-2027. Comme établissement d'enseignement supérieur de la création artistique, il exerce en outre les missions que l'article L. 759-1 du code de l'éducation donne à toutes les écoles de cette catégorie.
+
+## Détail
+
+| Mission | Contenu | Article qui la fixe | Source |
+|---|---|---|---|
+| CNSMDLYON-M1 | Dispenser un enseignement de haut niveau spécialisé dans les domaines de la musique, de la danse et des nouvelles technologies du son, au titre de la formation initiale ou de la formation continue ; cet enseignement a pour objet l'acquisition des connaissances théoriques et la maîtrise pratique nécessaires à l'exercice de ces arts ou professions ainsi qu'à leur enseignement | Décret n° 2009-201 du 18 février 2009, art. 2, I | source 1 |
+| CNSMDLYON-M2 | Organiser, dans le cadre de l'apprentissage de la scène, des spectacles musicaux et chorégraphiques | Décret n° 2009-201, art. 2, I, 1° | source 1 |
+| CNSMDLYON-M3 | Mener des activités de recherche, notamment pédagogiques, et en assurer la diffusion | Décret n° 2009-201, art. 2, I, 3° | source 1 |
+| CNSMDLYON-M4 | Assurer des prestations de service à titre onéreux, réaliser des productions éditoriales et audiovisuelles ou y participer, et assurer la valorisation de ses productions et activités | Décret n° 2009-201, art. 2, I, 4° | source 1 |
+| CNSMDLYON-M5 | Délivrer des diplômes d'établissement, définis par arrêté du ministre chargé de la culture ou par son règlement des études | Décret n° 2009-201, art. 4 | source 2 |
+| CNSMDLYON-M6 | Délivrer les diplômes nationaux pour lesquels il est accrédité de 2021-2022 à 2026-2027 : diplôme d'Etat de professeur de musique, diplôme national supérieur professionnel de danseur, certificats d'aptitude aux fonctions de professeur de musique et de professeur de danse | Arrêté du 22 juillet 2021 accréditant le Conservatoire national supérieur de musique et de danse de Lyon, annexe | source 3 |
+| CNSMDLYON-M7 | Délivrer le diplôme national supérieur professionnel de musicien, pour lequel il est accrédité de 2025-2026 à 2026-2027, dans trois disciplines : instrumentiste chanteur (musiques classiques à contemporaines, musique ancienne), chef d'ensembles instrumentaux ou vocaux, création musicale contemporaine | Arrêté du 25 septembre 2025 accréditant certains établissements en vue de la délivrance du diplôme national supérieur professionnel de musicien, annexe | source 4 |
+| CNSMDLYON-M8 | Délivrer ses diplômes de deuxième cycle supérieur, qui confèrent le grade de master : musicien-interprète (jusqu'en 2027-2028), métiers de la création musicale, métiers de la culture musicale, musicien-performeur, et pédagogie, enseignement musique (jusqu'en 2026-2027) | Arrêté du 6 août 2026 fixant la liste de diplômes d'établissement public conférant le grade de licence ou le grade de master, annexe, II | source 5 |
+| CNSMDLYON-M9 | Assurer la validation des acquis de l'expérience dans les métiers du spectacle, notamment ceux d'artiste-interprète, d'auteur, d'enseignant et de technicien | Code de l'éducation, art. L. 759-1, I | source 6 |
+| CNSMDLYON-M10 | Concourir à la réalisation des objectifs et des missions du service public de l'enseignement supérieur, pour ce qui concerne la création dans le domaine du spectacle vivant, et aux stratégies nationales de l'enseignement supérieur et de la recherche | Code de l'éducation, art. L. 759-1, I | source 6 |
+| CNSMDLYON-M11 | Conduire des activités de recherche en art, en assurer la valorisation et participer à la politique nationale de recherche | Code de l'éducation, art. L. 759-1, II, 2° | source 6 |
+| CNSMDLYON-M12 | Participer à la veille artistique, scientifique et technique et à l'innovation dans ses différentes dimensions, notamment pédagogique | Code de l'éducation, art. L. 759-1, II, 3° | source 6 |
+| CNSMDLYON-M13 | Contribuer à la vie culturelle, économique, sociale et environnementale du territoire en développant des partenariats, notamment avec les institutions culturelles, les collectivités territoriales, les associations, les entreprises et les établissements d'enseignement | Code de l'éducation, art. L. 759-1, II, 4° | source 6 |
+| CNSMDLYON-M14 | Concourir au développement de la coopération artistique, culturelle, scientifique, technique et pédagogique internationale | Code de l'éducation, art. L. 759-1, II, 5° | source 6 |
+| CNSMDLYON-M15 | Veiller au respect de la diversité artistique, professionnelle et culturelle | Code de l'éducation, art. L. 759-1, II, 6° | source 6 |
+| CNSMDLYON-M16 | Former à la transmission, notamment en matière d'éducation artistique et culturelle (faculté : l'établissement « peut » le faire) | Code de l'éducation, art. L. 759-1, II, 1° | source 6 |
+
+## Points à vérifier
+
+- **Lecture des textes** : Légifrance refuse l'accès automatique. Les articles ont été lus dans les données ouvertes de la DILA : archive Freemium_legi_global_20261108-140000 (décret n° 2009-201 : JORFTEXT000020284141, lu en entier ; arrêté du 6 août 2026 : JORFTEXT000054643176 ; code de l'éducation : LEGITEXT000006071191) et archive Freemium_jorf_global_20261108-140000 (arrêté du 22 juillet 2021 : JORFTEXT000043877062 ; arrêté du 25 septembre 2025 : JORFTEXT000052407533). Les adresses Légifrance de la liste `sources` sont formées avec les identifiants lus dans ces archives. Les livraisons du Journal officiel publiées par la DILA du 10 novembre au 27 décembre 2026 ont été parcourues avec le nom et le sigle des conservatoires, le numéro 2009-201, l'intitulé des établissements d'enseignement supérieur de la création artistique et les numéros d'articles L. 759 et D. 759 du code de l'éducation : aucun texte modifiant les articles cités au tableau n'a été trouvé.
+- **Copies lisibles** : le projet annuel de performances 2027 (source 7, page 228) reprend M1 dans les mêmes termes et cite M2. Le site du conservatoire (source 8) présente trois missions, former, partager et innover, qui rejoignent M1 à M3, M13 et M16, et une « vocation internationale » qui rejoint M14.
+- **Statut des lignes** : M1 est la seule introduite par « chargés de » dans le décret. M2 à M4 viennent de la liste ouverte par « Pour l'exercice de leur mission, ces établissements ». M9 à M16 viennent de l'article L. 759-1 du code de l'éducation, auquel le décret renvoie ; cet article vaut pour tous les établissements d'enseignement supérieur de la création artistique, et pas seulement pour ce conservatoire. Le découpage en lignes est celui de cette fiche.
+- **Lignes proches** : M3 (décret) et M11 (code) parlent toutes deux de recherche. Elles sont gardées séparées parce que les deux textes n'ont ni les mêmes mots ni la même portée. La formation initiale ou continue, citée aussi par l'article L. 759-1, est comptée dans M1.
+- **Diplômes nationaux (M6 et M7)** : l'article 4 du décret dit que les conservatoires « peuvent être habilités » à délivrer des diplômes nationaux. L'article L. 759-2 du code de l'éducation prévoit aujourd'hui une accréditation par arrêté. Celle de Lyon n'est pas dans le même arrêté que celle de Paris. L'annexe de l'arrêté du 22 juillet 2021 donne aussi le diplôme national supérieur professionnel de musicien jusqu'en 2026-2027 ; l'arrêté du 25 septembre 2025, plus récent, l'accrédite à nouveau pour 2025-2026 et 2026-2027 et sert de source à M7. L'annexe de l'arrêté du 13 juillet 2018 sur les modalités d'accréditation, plus ancienne, est encore donnée en vigueur par l'archive et cite aussi Lyon ; la fiche suit les arrêtés de 2021 et 2025.
+- **À revoir en 2027** : ces accréditations s'arrêtent à la fin de l'année 2026-2027. M6, M7 et M8 seront à mettre à jour quand les arrêtés suivants paraîtront.
+- **Grade de master (M8)** : l'annexe de l'arrêté du 6 août 2026 réunit les cinq diplômes en cours. Pour musicien-interprète, elle va jusqu'en 2027-2028, alors que l'arrêté du 22 juillet 2021 s'arrêtait à 2026-2027 ; la fiche suit le texte le plus récent. L'accréditation de deux de ces diplômes est portée par d'autres arrêtés : musicien-performeur jusqu'en 2026-2027 (arrêté du 20 juin 2025, annexe 1, LEGIARTI000051828483) et métiers de la culture musicale pour 2026-2027 (arrêté du 9 juillet 2026, annexe, LEGIARTI000054487971). La même annexe de 2026 cite aussi des diplômes plus anciens de Lyon, dont le grade n'est plus conféré depuis 2015 ou 2021 : ils ne sont pas repris.
+- **Diplômes d'établissement (M5)** : le règlement des études de juillet 2025 est en ligne sur le site du conservatoire, mais son texte n'a pas pu être extrait. Les diplômes propres qu'il définit ne sont donc pas détaillés.
+- **Troisième cycle** : le site du conservatoire (source 9) présente un « Doctorat de musique Recherche et pratique », et le projet annuel de performances 2027 (source 7, page 219) cite des formations doctorales créées avec l'université par les trois écoles nationales du spectacle vivant. L'article L. 759-3 du code de l'éducation permet que l'accréditation habilite à délivrer des diplômes de troisième cycle avec une université. Aucun arrêté qui le ferait pour Lyon n'a été trouvé : ce n'est pas inscrit au tableau.
+- **Non repris, moyens d'action** : la passation de conventions avec des organismes publics ou privés (décret, art. 2, I, 2°), les conventions de coopération avec d'autres établissements de formation (code de l'éducation, art. L. 759-3) et la participation à des regroupements d'établissements (art. L. 759-1, I). Ce sont des facultés.
+- **Non repris, organisation** : direction, conseil d'administration, conseil pédagogique, discipline, personnels et ressources (décret, art. 3 et 5 à 22 ; arrêté du 22 juillet 2025 sur le personnel pédagogique).
+- **Activités présentées sur le site, sans article trouvé** : la médiathèque et la location des lieux à des tiers. Aucun article qui en ferait une mission distincte n'a été trouvé ; la seconde se rattache aux prestations de service de M4.
