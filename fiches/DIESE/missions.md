@@ -10,11 +10,14 @@ sources:
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044621995
   - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054076111
   - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054076219
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054076225
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000052106420
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053701536
 ---
 
 ## Synthèse
 
-Les missions de la délégation interministérielle à l'encadrement supérieur de l'Etat sont fixées par les articles 2 à 6 du décret n° 2021-1775 du 24 décembre 2021, en vigueur depuis le 1er janvier 2022. La délégation définit, coordonne et anime la politique des ressources humaines en matière d'encadrement supérieur et dirigeant de l'Etat. L'article 2 énumère dix missions, dont la tutelle de l'Institut national du service public. Les articles 3 à 6 précisent son rôle dans l'évaluation, le recrutement et l'animation des délégués ministériels. L'article R. 412-10 du code général de la fonction publique confie aussi au délégué interministériel l'établissement de la liste des agents à évaluer chaque année. L'article R. 413-22 du même code charge la délégation des lignes directrices de gestion interministérielle.
+Les missions de la délégation interministérielle à l'encadrement supérieur de l'Etat sont fixées par les articles 2 à 6 du décret n° 2021-1775 du 24 décembre 2021, en vigueur depuis le 1er janvier 2022. La délégation définit, coordonne et anime la politique des ressources humaines en matière d'encadrement supérieur et dirigeant de l'Etat. L'article 2 énumère dix missions, dont la tutelle de l'Institut national du service public. Les articles 3 à 6 précisent son rôle dans l'évaluation, le recrutement et l'animation des délégués ministériels. L'article R. 412-10 du code général de la fonction publique confie aussi au délégué interministériel l'établissement de la liste des agents à évaluer chaque année. L'article R. 413-22 du même code charge la délégation des lignes directrices de gestion interministérielle. Elle en établit le bilan annuel (article R. 413-25) et assure le secrétariat du collège des corps techniques.
 
 ## Détail
 
@@ -39,6 +42,8 @@ Les missions de la délégation interministérielle à l'encadrement supérieur 
 | DIESE-M17 | Organiser avec chaque département ministériel un dialogue de gestion annuel relatif à la mise en œuvre de la stratégie de ressources humaines de l'encadrement dirigeant et supérieur de l'Etat, et proposer dans ce cadre des indicateurs d'évaluation et de performance de la gestion des ressources humaines de l'encadrement supérieur | Décret n° 2021-1775 du 24 décembre 2021, art. 6, II | source 5 |
 | DIESE-M18 | Le délégué interministériel : établir, en lien avec les départements ministériels, la liste des agents à évaluer chaque année | Code général de la fonction publique, art. R. 412-10 | source 6 |
 | DIESE-M19 | Elaborer les lignes directrices de gestion interministérielle mentionnées à l'article L. 413-4 du code, en lien avec le comité de pilotage stratégique de l'encadrement supérieur de l'Etat, et en assurer la mise en œuvre | Code général de la fonction publique, art. R. 413-22, al. 1 | source 7 |
+| DIESE-M20 | Etablir chaque année un bilan de la mise en œuvre des lignes directrices de gestion interministérielle, remis au Premier ministre et au ministre chargé de la fonction publique | Code général de la fonction publique, art. R. 413-25 | source 8 |
+| DIESE-M21 | Assurer le secrétariat du collège des corps techniques, définir l'ordre du jour de ses réunions et en établir les comptes rendus | Décret n° 2025-822 du 12 août 2025, art. 2 ; arrêté du 17 mars 2026, art. 4 | sources 9 et 10 |
 
 ## Points à vérifier
 
@@ -49,3 +54,4 @@ Les missions de la délégation interministérielle à l'encadrement supérieur 
 - **Champ de la M18** : l'évaluation visée est celle des secrétaires généraux, directeurs généraux et directeurs d'administration centrale, délégués ministériels et interministériels et personnes occupant des emplois assimilés, assurée par un comité placé auprès du Premier ministre (article R. 412-9 du code général de la fonction publique).
 - **Recoupements** : les comités d'audition figurent en M10 et en M14 ; l'accompagnement et l'évaluation des cadres en M5 et M12.
 - **Non repris en ligne séparée** : le comité de pilotage stratégique que préside le délégué interministériel (article 7 du décret), dont les missions sont propres à ce comité, et le rôle du délégué au sein des comités d'évaluation (articles R. 412-11, R. 412-12, R. 412-16 et R. 412-24 du code général de la fonction publique).
+- **Ajout du 29 décembre 2026** : les M20 et M21 complètent la fiche après une recherche du nom de l'organisme dans les articles en vigueur de la même archive. Les textes publiés au Journal officiel du 9 novembre au 28 décembre 2026 ont aussi été parcourus par une recherche automatique des textes ajoutés ici. Les textes qui ne nomment pas l'organisme échappent à cette recherche.

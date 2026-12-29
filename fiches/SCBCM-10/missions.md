@@ -22,11 +22,12 @@ sources:
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000030198256
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006402174
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006246621
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000034267198
 ---
 
 ## Synthèse
 
-Le service de contrôle budgétaire et comptable ministériel placé auprès des ministres chargés du travail et de la santé est dirigé par un contrôleur budgétaire et comptable ministériel, qui a la qualité de comptable public (décret n° 2005-1429 du 18 novembre 2005, article 1er). Ses missions comptables sont fixées par l'article 80 du décret n° 2012-1246 du 7 novembre 2012, et ses missions de contrôle budgétaire par les articles 87 à 102 du même décret. Les articles 6 et 7 du décret de 2005 y ajoutent la coordination des autorités de contrôle budgétaire et des comptables auprès des services déconcentrés, et l'information du ministre chargé du budget. Le même contrôleur est donc compétent pour les deux ministères. Deux arrêtés précisent les ordonnateurs dont il est le comptable et les organismes dont il exerce le contrôle budgétaire.
+Le service de contrôle budgétaire et comptable ministériel placé auprès des ministres chargés du travail et de la santé est dirigé par un contrôleur budgétaire et comptable ministériel, qui a la qualité de comptable public (décret n° 2005-1429 du 18 novembre 2005, article 1er). Ses missions comptables sont fixées par l'article 80 du décret n° 2012-1246 du 7 novembre 2012, et ses missions de contrôle budgétaire par les articles 87 à 102 du même décret. Les articles 6 et 7 du décret de 2005 y ajoutent la coordination des autorités de contrôle budgétaire et des comptables auprès des services déconcentrés, et l'information du ministre chargé du budget. Le même contrôleur est donc compétent pour les deux ministères. Deux arrêtés précisent les ordonnateurs dont il est le comptable et les organismes dont il exerce le contrôle budgétaire. Le décret n° 2017-380 du 22 mars 2017 y ajoute un avis conforme sur les conventions de mandat.
 
 ## Détail
 
@@ -55,6 +56,7 @@ Les textes confient ces missions au contrôleur budgétaire et comptable minist�
 | SCBCM-10-M19 | Exercer le contrôle budgétaire des organismes suivants : Agence nationale de santé publique ; Agence nationale pour l'amélioration des conditions de travail ; Agence régionale de santé d'Ile-de-France ; Autorité des relations sociales des plateformes d'emploi ; Etablissement public d'insertion de la défense ; Institut national des jeunes aveugles de Paris ; Institut national des jeunes sourds de Paris | Arrêté du 23 décembre 2020 (contrôle budgétaire des organismes), art. 1er | source 16 |
 | SCBCM-10-M20 | Coordonner l'action des autorités chargées du contrôle budgétaire auprès des services déconcentrés du ministère auprès duquel il est placé et des comptables publics assignataires des ordres de dépenses et de recettes émis par les ordonnateurs secondaires de ce ministère | Décret n° 2005-1429 du 18 novembre 2005, art. 6 | source 17 |
 | SCBCM-10-M21 | Transmettre au ministre chargé du budget et à l'ordonnateur principal auprès duquel il est placé des informations périodiques ainsi qu'un rapport annuel sur l'exécution budgétaire et une analyse de la situation financière | Décret n° 2005-1429 du 18 novembre 2005, art. 7 | source 18 |
+| SCBCM-10-M22 | Rendre l'avis conforme sur les conventions de mandat par lesquelles l'Etat confie à un tiers des dépenses ou des recettes ; l'absence d'avis dans le délai d'un mois vaut acceptation | Décret n° 2017-380 du 22 mars 2017, art. 6 | source 20 |
 
 ## Points à vérifier
 
@@ -67,3 +69,5 @@ Les textes confient ces missions au contrôleur budgétaire et comptable minist�
 - **Ordres anciens** : l'article 3 de l'arrêté d'assignation vise aussi des ordres de recouvrer émis jusqu'au 31 décembre 2014 sur le programme 147 et d'autres liés à des marchés du programme 303 en cours au 30 décembre 2013 ; ils ne sont pas repris.
 - **Seuils et modalités** : ils sont fixés par un arrêté pris pour chaque ministère (décret n° 2012-1246, art. 105), ici l'arrêté du 16 décembre 2025 relatif au ministère du travail, de la santé, des solidarités et des familles. Ses seuils ne sont pas repris.
 - **Non repris en ligne séparée** : le contrôle interne au sein du service (décret n° 2005-1429, art. 3), les délégations de signature (art. 8), la dérogation aux taux de mise à disposition des crédits (décret n° 2012-1246, art. 91), les délais et effets du visa (art. 103), la présence au comité ministériel d'audit interne (art. 172) et les missions communes à tous les comptables publics.
+- **Conventions de mandat** : l'article 6 du décret n° 2017-380 partage cette compétence entre le contrôleur ministériel et les directeurs régionaux ou départementaux des finances publiques, selon le cas. Le mandant peut passer outre un refus sur autorisation du ministre chargé du budget.
+- **Ajout du 29 décembre 2026** : la M22 complète la fiche après une recherche du nom de l'organisme dans les articles en vigueur de la même archive. Les textes publiés au Journal officiel du 9 novembre au 28 décembre 2026 ont aussi été parcourus par une recherche automatique des textes ajoutés ici. Les textes qui ne nomment pas l'organisme échappent à cette recherche.

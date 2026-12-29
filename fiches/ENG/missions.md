@@ -7,11 +7,14 @@ sources:
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000025742257
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000025742261
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000025742253
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051148490
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006928287
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006928289
 ---
 
 ## Synthèse
 
-Les missions de l'École nationale des greffes sont fixées par l'arrêté du 17 avril 2012, qui l'organise. L'article 2, dans sa version en vigueur depuis le 21 août 2017, la charge de mettre en œuvre la politique nationale de formation professionnelle des agents des services judiciaires et en énumère les actions. L'article 3 porte sur le secteur international et l'article 5 sur la formation continue. L'école est un service à compétence nationale rattaché au directeur des services judiciaires (article 1er).
+Les missions de l'École nationale des greffes sont fixées par l'arrêté du 17 avril 2012, qui l'organise. L'article 2, dans sa version en vigueur depuis le 21 août 2017, la charge de mettre en œuvre la politique nationale de formation professionnelle des agents des services judiciaires et en énumère les actions. L'article 3 porte sur le secteur international et l'article 5 sur la formation continue. L'école est un service à compétence nationale rattaché au directeur des services judiciaires (article 1er). Deux autres arrêtés la chargent de l'adaptation à l'emploi des cadres greffiers et de l'enseignement des spécialités.
 
 ## Détail
 
@@ -31,6 +34,9 @@ Les missions de l'École nationale des greffes sont fixées par l'arrêté du 17
 | ENG-M12 | À la demande du directeur des services judiciaires, donner un avis sur la définition des orientations de la politique de formation continue des fonctionnaires des services judiciaires | Arrêté du 17 avril 2012, art. 5, al. 1 | source 3 |
 | ENG-M13 | Établir, sur la base de ces orientations, un programme annuel de formation professionnelle, décliné en sessions de formation | Arrêté du 17 avril 2012, art. 5, al. 2 | source 3 |
 | ENG-M14 | Assurer un soutien pédagogique auprès des services administratifs régionaux des cours d'appel dans le cadre de la formation continue régionale | Arrêté du 17 avril 2012, art. 5, al. 3 | source 3 |
+| ENG-M15 | Organiser la formation professionnelle d'adaptation à l'emploi des cadres greffiers | Arrêté du 4 février 2025, art. 3 | source 5 |
+| ENG-M16 | Organiser l'enseignement des spécialités des greffiers en chef et des greffiers | Arrêté du 16 mars 1993, art. 5 | source 6 |
+| ENG-M17 | Par son directeur : délivrer le premier degré de la spécialité enseignée | Arrêté du 16 mars 1993, art. 7 | source 7 |
 
 ## Points à vérifier
 
@@ -39,3 +45,6 @@ Les missions de l'École nationale des greffes sont fixées par l'arrêté du 17
 - **Nature du texte** : les missions sont fixées par un arrêté, et non par un article de loi ou de décret.
 - **Recoupements** : les M13 et M14 précisent la formation continue citée en M3 ; les M8 et M14 portent toutes deux sur le soutien pédagogique, la première auprès des juridictions, la seconde auprès des services administratifs régionaux.
 - **Non repris en ligne séparée** : le recours à des intervenants extérieurs (article 4), les responsabilités du directeur (articles 5-1 et 6) et le conseil pédagogique (articles 11 à 13).
+- **M15** : l'arrêté vise les cadres greffiers recrutés au titre des années 2025 et 2026.
+- **M16 et M17** : l'arrêté de 1993 est indiqué en vigueur dans l'archive ; son application actuelle n'a pas été vérifiée.
+- **Ajout du 29 décembre 2026** : les M15 à M17 complètent la fiche après une recherche du nom de l'organisme dans les articles en vigueur de la même archive. Les textes publiés au Journal officiel du 9 novembre au 28 décembre 2026 ont aussi été parcourus par une recherche automatique des textes ajoutés ici. Les textes qui ne nomment pas l'organisme échappent à cette recherche.

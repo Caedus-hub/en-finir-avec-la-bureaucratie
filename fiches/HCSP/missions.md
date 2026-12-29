@@ -6,11 +6,14 @@ sources:
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051658329
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054871395
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051658351
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051661089
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051660770
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051660773
 ---
 
 ## Synthèse
 
-Les missions du Haut-Commissariat à la stratégie et au plan sont fixées par les articles 1er et 4 du décret n° 2025-450 du 23 mai 2025. L'article 1er le charge d'animer et de coordonner les travaux de planification et de réflexion prospective conduits pour le compte de l'Etat, puis détaille six points. L'article 4, dans sa version en vigueur depuis le 20 septembre 2026, lui confie l'animation d'un réseau de six organismes. Selon l'article 12 (source 3), son nom remplace, dans les textes réglementaires, ceux du Commissariat général à la stratégie et à la prospective, de France Stratégie et du Haut-Commissariat au plan.
+Les missions du Haut-Commissariat à la stratégie et au plan sont fixées par les articles 1er et 4 du décret n° 2025-450 du 23 mai 2025. L'article 1er le charge d'animer et de coordonner les travaux de planification et de réflexion prospective conduits pour le compte de l'Etat, puis détaille six points. L'article 4, dans sa version en vigueur depuis le 20 septembre 2026, lui confie l'animation d'un réseau de six organismes. Selon l'article 12 (source 3), son nom remplace, dans les textes réglementaires, ceux du Commissariat général à la stratégie et à la prospective, de France Stratégie et du Haut-Commissariat au plan. D'autres décrets lui confient le secrétariat du Conseil d'orientation pour l'emploi et de la Commission nationale pour l'autonomie des jeunes.
 
 ## Détail
 
@@ -30,6 +33,9 @@ Les missions du Haut-Commissariat à la stratégie et au plan sont fixées par l
 | HCSP-M12 | Mission facultative : pouvoir se voir confier des missions spécifiques en lien avec ses domaines d'expertise | Décret n° 2025-450 du 23 mai 2025, art. 1er, alinéa suivant le 6° | source 1 |
 | HCSP-M13 | Mission facultative : pouvoir prêter son concours à l'élaboration d'études confiées par le Président de la République ou le Premier ministre à une personnalité ou à une commission | Décret n° 2025-450 du 23 mai 2025, art. 1er, alinéa suivant le 6° | source 1 |
 | HCSP-M14 | Animer un réseau constitué du Conseil d'analyse économique, du Conseil d'orientation des retraites, du Haut Conseil de la famille, de l'enfance et de l'âge, du Haut Conseil pour l'avenir de l'assurance maladie, du Haut Conseil du financement de la protection sociale et du Conseil national du numérique | Décret n° 2025-450 du 23 mai 2025, art. 4, I | source 2 |
+| HCSP-M15 | Par le haut-commissaire : présider le Conseil d'orientation pour l'emploi | Décret n° 2005-326 du 7 avril 2005, art. 3 | source 4 |
+| HCSP-M16 | Assurer le secrétariat du Conseil d'orientation pour l'emploi | Décret n° 2005-326 du 7 avril 2005, art. 4 | source 5 |
+| HCSP-M17 | Assurer le secrétariat de la Commission nationale pour l'autonomie des jeunes | Décret n° 2001-900 du 2 octobre 2001, art. 3 | source 6 |
 
 ## Points à vérifier
 
@@ -38,3 +44,5 @@ Les missions du Haut-Commissariat à la stratégie et au plan sont fixées par l
 - **Statut des lignes** : les M1 à M4 viennent de la définition générale (al. 1 et 2) ; les M5 à M11 viennent de la liste ouverte par « à cet effet, le Haut-Commissariat : ». La M7 précise la M1 et la M5 recoupe la M2.
 - **Réseau** : selon l'article 4, II et III, c'est le haut-commissaire qui coordonne les travaux des organismes du réseau, est consulté sur leurs projets de programmes et s'assure de la bonne allocation des moyens. Ces tâches ne sont pas reprises en ligne séparée.
 - **Non repris en ligne séparée** : le Conseil national de productivité et la plateforme nationale d'actions globales pour la responsabilité sociétale des entreprises, qui « siègent » au sein du Haut-Commissariat (art. 4, IV et V), le programme de travail annuel (art. 3) et le rapport annuel du haut-commissaire (art. 6).
+- **M15 à M17** : ces textes sont indiqués en vigueur dans l'archive ; l'activité actuelle des deux instances n'a pas été vérifiée.
+- **Ajout du 29 décembre 2026** : les M15 à M17 complètent la fiche après une recherche du nom de l'organisme dans les articles en vigueur de la même archive. Les textes publiés au Journal officiel du 9 novembre au 28 décembre 2026 ont aussi été parcourus par une recherche automatique des textes ajoutés ici. Les textes qui ne nomment pas l'organisme échappent à cette recherche.

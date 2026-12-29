@@ -23,11 +23,13 @@ sources:
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000030198256
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006402174
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006246621
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000034267198
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054070983
 ---
 
 ## Synthèse
 
-Le service de contrôle budgétaire et comptable ministériel placé auprès des ministres chargés de l'éducation nationale, de l'enseignement supérieur et de la recherche, et des sports est dirigé par un contrôleur budgétaire et comptable ministériel, qui a la qualité de comptable public (décret n° 2005-1429 du 18 novembre 2005, article 1er). Ses missions comptables sont fixées par l'article 80 du décret n° 2012-1246 du 7 novembre 2012, et ses missions de contrôle budgétaire par les articles 87 à 102 du même décret. Les articles 6 et 7 du décret de 2005 y ajoutent la coordination des autorités de contrôle budgétaire et des comptables auprès des services déconcentrés, et l'information du ministre chargé du budget. Deux arrêtés précisent les ordonnateurs dont il est le comptable et les organismes dont il exerce le contrôle budgétaire.
+Le service de contrôle budgétaire et comptable ministériel placé auprès des ministres chargés de l'éducation nationale, de l'enseignement supérieur et de la recherche, et des sports est dirigé par un contrôleur budgétaire et comptable ministériel, qui a la qualité de comptable public (décret n° 2005-1429 du 18 novembre 2005, article 1er). Ses missions comptables sont fixées par l'article 80 du décret n° 2012-1246 du 7 novembre 2012, et ses missions de contrôle budgétaire par les articles 87 à 102 du même décret. Les articles 6 et 7 du décret de 2005 y ajoutent la coordination des autorités de contrôle budgétaire et des comptables auprès des services déconcentrés, et l'information du ministre chargé du budget. Deux arrêtés précisent les ordonnateurs dont il est le comptable et les organismes dont il exerce le contrôle budgétaire. Le décret n° 2017-380 du 22 mars 2017 y ajoute un avis conforme sur les conventions de mandat.
 
 ## Détail
 
@@ -57,6 +59,8 @@ Les textes confient ces missions au contrôleur budgétaire et comptable minist�
 | SCBCM-6-M20 | Exercer le contrôle financier a posteriori prévu à l'article L. 719-9 du code de l'éducation des organismes suivants : Institut national d'histoire de l'art ; Institut national du sport, de l'expertise et de la performance ; Muséum national d'histoire naturelle | Arrêté du 23 décembre 2020 (contrôle budgétaire des organismes), art. 2 | source 17 |
 | SCBCM-6-M21 | Coordonner l'action des autorités chargées du contrôle budgétaire auprès des services déconcentrés du ministère auprès duquel il est placé et des comptables publics assignataires des ordres de dépenses et de recettes émis par les ordonnateurs secondaires de ce ministère | Décret n° 2005-1429 du 18 novembre 2005, art. 6 | source 18 |
 | SCBCM-6-M22 | Transmettre au ministre chargé du budget et à l'ordonnateur principal auprès duquel il est placé des informations périodiques ainsi qu'un rapport annuel sur l'exécution budgétaire et une analyse de la situation financière | Décret n° 2005-1429 du 18 novembre 2005, art. 7 | source 19 |
+| SCBCM-6-M23 | Rendre l'avis conforme sur les conventions de mandat par lesquelles l'Etat confie à un tiers des dépenses ou des recettes ; l'absence d'avis dans le délai d'un mois vaut acceptation | Décret n° 2017-380 du 22 mars 2017, art. 6 | source 21 |
+| SCBCM-6-M24 | Exercer le contrôle économique et financier de l'Etat sur le groupement d'intérêt public « GENOPOLE » | Arrêté du 30 mars 2026, art. 1er | source 22 |
 
 ## Points à vérifier
 
@@ -68,3 +72,5 @@ Les textes confient ces missions au contrôleur budgétaire et comptable minist�
 - **Noms des ministères** : les arrêtés désignent les ministres par leur titre à la date du texte, qui a pu changer depuis.
 - **Seuils et modalités** : ils sont fixés par un arrêté pris pour chaque ministère (décret n° 2012-1246, art. 105), ici l'arrêté du 16 décembre 2025 relatif aux ministères chargés de l'éducation nationale, de l'enseignement supérieur et des sports. Ses seuils ne sont pas repris. Pour certains programmes de ces ministères, un arrêté du 8 avril 2025 maintient jusqu'au 31 décembre 2026 la version antérieure des articles 91 à 94, 103 et 105 ; les lignes suivent la version en vigueur.
 - **Non repris en ligne séparée** : le contrôle interne au sein du service (décret n° 2005-1429, art. 3), les délégations de signature (art. 8), la dérogation aux taux de mise à disposition des crédits (décret n° 2012-1246, art. 91), les délais et effets du visa (art. 103), la présence au comité ministériel d'audit interne (art. 172) et les missions communes à tous les comptables publics.
+- **Conventions de mandat** : l'article 6 du décret n° 2017-380 partage cette compétence entre le contrôleur ministériel et les directeurs régionaux ou départementaux des finances publiques, selon le cas. Le mandant peut passer outre un refus sur autorisation du ministre chargé du budget.
+- **Ajout du 29 décembre 2026** : les M23 et M24 complètent la fiche après une recherche du nom de l'organisme dans les articles en vigueur de la même archive. Les textes publiés au Journal officiel du 9 novembre au 28 décembre 2026 ont aussi été parcourus par une recherche automatique des textes ajoutés ici. Les textes qui ne nomment pas l'organisme échappent à cette recherche.

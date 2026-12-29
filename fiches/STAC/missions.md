@@ -6,11 +6,13 @@ sources:
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000026834456
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000020502543
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000020502541
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000036869530
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000041485046
 ---
 
 ## Synthèse
 
-Les missions du service technique de l'aviation civile sont fixées par l'article 2 de l'arrêté du 25 février 2009, dans sa version en vigueur depuis le 1er janvier 2013. Elles s'exercent « principalement » dans quatre domaines : ouvrages, installations et équipements aéroportuaires ; environnement ; services de navigation aérienne ; sûreté des transports. L'article énumère huit missions, puis ajoute l'animation technique et la coopération internationale. Selon l'article 1er, le service est rattaché au directeur du transport aérien de la direction générale de l'aviation civile.
+Les missions du service technique de l'aviation civile sont fixées par l'article 2 de l'arrêté du 25 février 2009, dans sa version en vigueur depuis le 1er janvier 2013. Elles s'exercent « principalement » dans quatre domaines : ouvrages, installations et équipements aéroportuaires ; environnement ; services de navigation aérienne ; sûreté des transports. L'article énumère huit missions, puis ajoute l'animation technique et la coopération internationale. Selon l'article 1er, le service est rattaché au directeur du transport aérien de la direction générale de l'aviation civile. Deux autres arrêtés le chargent de délivrer des certificats de conformité pour des feux de balisage et des attestations pour des équipes cynotechniques.
 
 ## Détail
 
@@ -28,6 +30,8 @@ Les missions du service technique de l'aviation civile sont fixées par l'articl
 | STAC-M10 | Dans ses domaines de compétences, animer l'activité technique des services de l'Etat et participer à l'animation des milieux professionnels correspondants | Arrêté du 25 février 2009, art. 2, avant-dernier al. | source 1 |
 | STAC-M11 | Participer à la coopération scientifique et technique internationale | Arrêté du 25 février 2009, art. 2, dernier al. | source 1 |
 | STAC-M12 | Mission facultative : pouvoir fournir des prestations relatives à une ou plusieurs activités énoncées à l'article pour des organismes étrangers ou multinationaux | Arrêté du 25 février 2009, art. 2, dernier al. | source 1 |
+| STAC-M13 | Délivrer le certificat de conformité de type des feux utilisés pour le balisage des obstacles à la navigation aérienne | Arrêté du 23 avril 2018, art. 8 | source 4 |
+| STAC-M14 | Evaluer les équipes cynotechniques et délivrer l'attestation de validation des performances des chiens à détecter des matières explosives dans des objets délaissés | Arrêté du 21 janvier 2020, art. 4 | source 5 |
 
 ## Points à vérifier
 
@@ -36,3 +40,6 @@ Les missions du service technique de l'aviation civile sont fixées par l'articl
 - **Domaines** : le mot « principalement » vaut pour les M1 à M8 ; les quatre domaines cités ne sont donc pas limitatifs.
 - **Version** : la version initiale de l'article 2 permettait aussi au service de réaliser certains travaux afférents aux aérodromes. Cette phrase n'est plus dans la version en vigueur et n'est pas reprise.
 - **Non repris en ligne séparée** : l'article 3 (source 2), qui dit pour le compte de qui le service peut intervenir : directions du ministère chargé des transports, autres ministères et, sous réserve de ne pas créer de conflit d'intérêts, collectivités territoriales, exploitants d'aérodromes et organismes publics ou privés.
+- **M13** : le certificat n'est pas exigé si la conformité des feux est démontrée par un organisme accrédité.
+- **M14** : cet arrêté porte des mesures transitoires ; il concerne les équipes auxquelles recourent la SNCF, SNCF Voyageurs, SNCF Réseau, une de ses filiales et la RATP (art. 1er).
+- **Ajout du 29 décembre 2026** : les M13 et M14 complètent la fiche après une recherche du nom de l'organisme dans les articles en vigueur de la même archive. Les textes publiés au Journal officiel du 9 novembre au 28 décembre 2026 ont aussi été parcourus par une recherche automatique des textes ajoutés ici. Les textes qui ne nomment pas l'organisme échappent à cette recherche.

@@ -5,11 +5,18 @@ annee_des_donnees: 2026
 sources:
   - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044056516
   - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048224870
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054337127
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006279287
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045685208
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036990066
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036990075
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025788955
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006860278
 ---
 
 ## Synthèse
 
-Les missions de l'Institut national de la propriété industrielle sont fixées par l'article L. 411-1 du code de la propriété intellectuelle, dans sa version en vigueur depuis le 1er janvier 2023. L'article en énumère quatre : l'information sur la protection des innovations et l'enregistrement des entreprises, l'application du droit de la propriété industrielle, la tenue du registre national des entreprises et l'adaptation du droit. L'article R. 411-1 du même code, en vigueur dans sa version actuelle depuis le 20 octobre 2023, liste les attributions de l'institut.
+Les missions de l'Institut national de la propriété industrielle sont fixées par l'article L. 411-1 du code de la propriété intellectuelle, dans sa version en vigueur depuis le 1er janvier 2023. L'article en énumère quatre : l'information sur la protection des innovations et l'enregistrement des entreprises, l'application du droit de la propriété industrielle, la tenue du registre national des entreprises et l'adaptation du droit. L'article R. 411-1 du même code, en vigueur dans sa version actuelle depuis le 20 octobre 2023, liste les attributions de l'institut. D'autres textes lui confient des tâches particulières, dont l'organisation d'un examen d'aptitude et le secrétariat de plusieurs commissions.
 
 ## Détail
 
@@ -36,6 +43,13 @@ Les missions de l'Institut national de la propriété industrielle sont fixées 
 | INPI-M19 | L'examen des demandes d'homologation et des demandes de modification des cahiers des charges des indications géographiques définies à l'article L. 721-2, l'homologation et le retrait d'homologation de ces cahiers des charges | Code de la propriété intellectuelle, art. R. 411-1, 14° | source 2 |
 | INPI-M20 | La gestion, en sa qualité d'organisme unique prévu par l'article L. 123-33 du code de commerce, du service informatique mentionné à l'article R. 123-2 du même code, ainsi que la gestion du service informatique mentionné à l'article R. 123-30-9 du même code | Code de la propriété intellectuelle, art. R. 411-1, 15° | source 2 |
 | INPI-M21 | L'enregistrement et, le cas échéant, la conservation et la restitution d'enveloppes destinées à faciliter la preuve du contenu et la datation certaine des demandes annexes à la propriété industrielle, dans des conditions fixées par décision de son directeur général | Code de la propriété intellectuelle, art. R. 411-1, 16° | source 2 |
+| INPI-M22 | Organiser l'examen d'aptitude prévu aux articles R. 421-1 et R. 421-8 du code de la propriété intellectuelle, pour chaque mention de spécialisation | Arrêté du 23 septembre 2004, art. 3 | source 3 |
+| INPI-M23 | Par son directeur : établir la liste des conseils en propriété industrielle | Code de la propriété intellectuelle, art. L. 422-1 | source 4 |
+| INPI-M24 | Assurer le secrétariat de la chambre de discipline des conseils en propriété industrielle | Code de la propriété intellectuelle, art. R. 422-57-1 | source 5 |
+| INPI-M25 | Par son directeur général : établir et mettre à jour périodiquement, sur proposition des organisations professionnelles et syndicales représentatives, la liste sur laquelle sont désignés les assesseurs de la commission compétente pour les inventions de salariés | Code de la propriété intellectuelle, art. R. 615-10 | source 6 |
+| INPI-M26 | Assurer le secrétariat de cette commission | Code de la propriété intellectuelle, art. R. 615-11 | source 7 |
+| INPI-M27 | Assurer le secrétariat de la commission qui donne un avis motivé sur les arrêtés prévus aux articles L. 613-16 et L. 613-17 | Code de la propriété intellectuelle, art. R. 613-10 | source 8 |
+| INPI-M28 | Délivrer, comme le greffier, à toute personne qui en fait la demande, des certificats relatifs aux inscriptions portées sur le registre spécial des courtiers d'assurances | Arrêté du 27 février 1997, art. 7 | source 9 |
 
 ## Points à vérifier
 
@@ -45,3 +59,5 @@ Les missions de l'Institut national de la propriété industrielle sont fixées 
 - **Recoupements** : les attributions de l'article R. 411-1 détaillent en partie les missions de l'article L. 411-1, surtout la M2 (brevets, marques, indications géographiques) et la M3 (registre national des entreprises).
 - **Liste non limitative** : l'article R. 411-1 est introduit par « a notamment pour attributions ».
 - **Non repris en ligne séparée** : la faculté de constituer des banques de données, des filiales ou des participations pour exploiter le fonds documentaire (art. R. 411-1), la dernière phrase du 16° du même article sur la forme électronique du dépôt, la consultation publique et gratuite des titres (art. R. 411-1-2) et l'accès public aux données sur les indications géographiques (art. R. 411-1-4).
+- **Statut des M22 à M28** : elles viennent d'autres articles du code et de deux arrêtés, et non des articles L. 411-1 et R. 411-1.
+- **Ajout du 29 décembre 2026** : les M22 à M28 complètent la fiche après une recherche du nom de l'organisme dans les articles en vigueur de la même archive. Les textes publiés au Journal officiel du 9 novembre au 28 décembre 2026 ont aussi été parcourus par une recherche automatique des textes ajoutés ici. Les textes qui ne nomment pas l'organisme échappent à cette recherche.
