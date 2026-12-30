@@ -23,6 +23,7 @@ sources:
   - https://www.itbfr.org/fileadmin/user_upload/PDF/Rapport_d_activite_2025.pdf#page=14
   - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053279672
   - https://www.itbfr.org/themes-de-travail/varietes
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054715613
 ---
 
 ## Synthèse
@@ -52,7 +53,8 @@ L'ITB est une association de recherche appliquée au service de la filière de l
 - **Durée** : la qualification est accordée pour cinq ans et peut être retirée avant ce terme (source 4). Le ministère indique la période 2023-2027 (source 5). La fiche sera donc à revoir fin 2027.
 - **M8** : l'article vise « les instituts et centres techniques », sans nommer l'ITB. Un arrêté du 8 avril 2026 approuve son programme pour 2026 (source 13).
 - **Tâches confiées aux instituts en général** : M9 résulte de la loi du 18 août 2026 ; elle ne joue que si l'interprofession ne publie pas ses indicateurs (source 7). M10 date de juin 2026 (source 8). Pour M11, les textes laissent le choix entre plusieurs contrôleurs, dont un organisme scientifique ou une chambre d'agriculture (source 9 et source 10). Aucun de ces textes ne nomme l'ITB ; leur mise en œuvre par cet institut n'a pas été vérifiée.
-- **Aucun texte propre à l'ITB** : la recherche de son nom dans les textes en vigueur de la base LEGI n'a donné que l'arrêté de 2007 sur les anciennes qualifications. Les trois rôles suivants sont donc signalés sans être comptés ; les ajouter ou non est un choix à faire à la relecture.
+- **Aucun texte propre à l'ITB** : la recherche de son nom dans les textes en vigueur de la base LEGI n'a donné que l'arrêté de 2007 sur les anciennes qualifications. Quatre rôles sont donc signalés ci-dessous sans être comptés ; les ajouter ou non est un choix à faire à la relecture.
+- **Conseil sur les néonicotinoïdes** : ce conseil suit la recherche d'alternatives à ces insecticides. La loi prévoit qu'il comprenne aussi, sur désignation de son président et selon l'ordre du jour, des représentants de « l'Institut technique de la filière concernée » (source 21). L'ITB n'est pas nommé et sa désignation effective n'a pas été vérifiée : la ligne n'est pas comptée.
 - **Plan contre la jaunisse de la betterave** : l'ITB indique assurer la « gestion fonctionnelle » du plan national de recherche et d'innovation consolidé, lancé par le gouvernement pour 2024-2026, et coprésider son comité de coordination technique avec l'INRAE, responsable scientifique (source 14). La convention ou la décision qui lui confie ce rôle n'a pas été trouvée.
 - **Inscription des variétés** : deux représentants de l'ITB sont nommés jusqu'au 1er novembre 2029 dans la section « Betteraves et chicorée industrielle » du comité technique permanent de la sélection des plantes cultivées (source 15). Les missions liées au catalogue officiel appartiennent au comité (source 16). Selon le rapport d'activité 2025, l'ITB réalise plus d'un tiers des essais de ce comité pour la betterave (source 17).
 - **Résistances aux herbicides** : selon le même rapport, l'ITB repère les situations à risque et collecte des échantillons dans le cadre de la surveillance biologique du territoire, pilotée par le ministère (source 18). Le texte ou la convention correspondant n'a pas été trouvé.
