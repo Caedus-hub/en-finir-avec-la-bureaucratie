@@ -15,6 +15,7 @@ sources:
   - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049388517
   - https://www.armeflhor.fr/armeflhor/
   - https://lannuaire.service-public.gouv.fr/gouvernement/0426b01a-4703-4baa-b17f-f6f32aff3d7e
+  - https://info.agriculture.gouv.fr/boagri/document_administratif-426975d7-5904-47d0-9942-c579af478868/telechargement#page=3
 ---
 
 ## Synthèse
@@ -42,7 +43,7 @@ L'Armeflhor est une association réunionnaise de recherche appliquée pour les f
 - **Comment ces missions s'appliquent à l'Armeflhor** : l'article D. 823-1 vise tous les instituts techniques, sans nommer l'Armeflhor (source 1). C'est l'arrêté du 22 décembre 2022, publié au Bulletin officiel du ministère chargé de l'agriculture, qui la qualifie d'institut technique agricole (source 2). Cette qualification suppose d'exercer ces missions (source 3).
 - **Missions communes au réseau** : M1 à M7 valent pour chaque institut qualifié. Elles se retrouveront dans les fiches des autres instituts.
 - **Durée** : la qualification est accordée pour cinq ans et peut être retirée avant ce terme (source 4). Le ministère indique la période 2023-2027 (source 5). La fiche sera donc à revoir fin 2027.
-- **M8** : l'article vise « les instituts et centres techniques », sans nommer l'Armeflhor. Son programme n'a pas été recherché.
+- **M8** : l'article vise « les instituts et centres techniques », sans nommer l'Armeflhor. Un arrêté du 8 avril 2026 approuve son programme pour 2026 (source 13).
 - **Tâches confiées aux instituts en général** : M9 résulte de la loi du 18 août 2026 ; elle ne joue que si l'interprofession ne publie pas ses indicateurs (source 7). M10 date de juin 2026 (source 8). Pour M11, les textes laissent le choix entre plusieurs contrôleurs, dont un organisme scientifique ou une chambre d'agriculture (source 9 et source 10). Aucun de ces textes ne nomme l'Armeflhor ; leur mise en œuvre par cet institut n'a pas été vérifiée.
 - **Statuts et site** : les statuts de l'association n'ont pas été lus. Son site énonce des missions plus concrètes : expérimentations horticoles en zone tropicale, transfert des résultats, expertise, formation, production de plants et de semences, coopérations (source 11). Ces activités ne sont pas comptées, faute de texte officiel qui les fixe.
 - **Annuaire** : il décrit les missions des instituts en général et précise la spécialité de l'Armeflhor (source 12).
