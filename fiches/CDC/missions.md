@@ -63,6 +63,8 @@ sources:
   - https://lannuaire.service-public.gouv.fr/gouvernement/20b442d5-1447-44db-a2f9-e7f7462e804d
   - https://www.caissedesdepots.fr/nous-connaitre/notre-modele/nos-missions-au-service-de-linteret-general
   - https://www.senat.fr/rap/r15-532/r15-53212.html
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006389701
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053153255
 ---
 
 ## Synthèse
@@ -143,6 +145,7 @@ La Caisse des dépôts et consignations est un établissement spécial placé so
 - **Sommes non réclamées** : au bout de trente ans, les sommes déposées et non réclamées reviennent en principe à l'État (source 6). Des règles propres existent pour les comptes inactifs et les assurances vie.
 - **Compensation du supplément familial** : deux fonds existent. L'un est prévu par le code (source 32), l'autre vise les agents à temps non complet (source 33). Ils sont réunis en une ligne.
 - **Compte personnel de formation** : un décret du 26 décembre 2026, publié au Journal officiel du 29 décembre, complète les règles de contrôle des organismes de formation par les agents de la Caisse (source 37). La version de l'article R. 6333-6 lue ici (source 36) peut être antérieure.
+- **Allocation de fin de mandat des élus locaux** : la Caisse gère le fonds qui la verse jusqu'au 31 décembre 2026 (code général des collectivités territoriales, article L. 1621-2, source 61). L'opérateur France Travail prend le relais le 1er janvier 2027 (même article, version à venir, source 62). La mission s'arrête donc à la fin de l'année et n'a pas reçu de ligne.
 - **Obligations non comptées** : la présentation des comptes au Parlement (source 9), le versement annuel à l'État (source 8) et les règles de contrôle interne sont des obligations de l'établissement, pas des missions. La commission de surveillance et l'Autorité de contrôle prudentiel et de résolution ont leurs propres attributions.
 - **Pages lisibles** : le site de la Caisse présente cinq grandes missions (source 59) et l'annuaire de l'administration résume celles du groupe (source 58). Un rapport du Sénat de 2016 décrit son statut (source 60). Les activités des filiales ne sont pas reprises.
 - **Dépôts des professions juridiques** : l'obligation de déposer pèse sur les notaires, les mandataires et les liquidateurs (source 3, source 4, source 5). La ligne de la Caisse en est la contrepartie et précise M2. L'article 15 du décret de 1945, auquel l'arrêté renvoie, n'a pas été relu.
