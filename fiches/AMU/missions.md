@@ -55,6 +55,8 @@ sources:
   - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027866229
   - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037405274
   - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037405270
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027866136
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051876788
 ---
 
 ## Synthèse
@@ -113,6 +115,7 @@ Le décret du 24 août 2011 crée l’université d’Aix-Marseille et lui confi
 | AMU-M46 | Assurer l’accueil des étudiants étrangers, par un service commun aux unités de formation et de recherche | Code de l’éducation, article D714-7 | source 50 |
 | AMU-M47 | Assurer le développement de l’action culturelle et artistique à destination des étudiants et des personnels | Code de l’éducation, article D714-93 | source 51 |
 | AMU-M48 | Assurer le développement de la diffusion de la culture scientifique, technique et industrielle à destination des étudiants et des personnels | Code de l’éducation, article D714-95 | source 52 |
+| AMU-M49 | Assurer, par l’institut régional du travail, une mission de formation et de recherche en sciences sociales du travail et contribuer à la formation des membres des organisations syndicales, des organismes du secteur de l’économie sociale et des associations | Code de l’éducation, article D713-12 ; Arrêté du 25 septembre 2013 relatif aux instituts et écoles internes, article 4 | source 53, source 54 |
 
 ## Points à vérifier
 
@@ -125,6 +128,7 @@ Le décret du 24 août 2011 crée l’université d’Aix-Marseille et lui confi
 - **Instituts et écoles internes** : l’arrêté du 25 septembre 2013 crée à Aix-Marseille un institut universitaire de technologie (source 32), un observatoire des sciences de l’Univers, l’institut Pythéas (source 34), et une école polytechnique universitaire (source 36). M35, M36 et M37 reprennent les missions que le code fixe à ces catégories de composantes.
 - **Agréments à durée limitée ou révisables** : M38 à M41 viennent d’arrêtés qui désignent l’université ou l’une de ses composantes. L’arrêté du 1er décembre 2026 et celui du 18 novembre 2025 citent l’institut régional du travail.
 - **Services communs** : le code confie M44 aux bibliothèques et M46 à un service commun ; pour M47 et M48, la création d’un service est une faculté.
+- **Institut régional du travail** : l’arrêté du 25 septembre 2013 le cite parmi les instituts du travail (source 54) ; M49 reprend la mission que le code leur fixe, M40 et M41 viennent d’agréments particuliers.
 - **Statuts** : les statuts de l’université n’ont pas été lus ; ils peuvent préciser ses missions. Le contrat pluriannuel conclu avec l’État n’a pas été lu non plus.
 - **Pages lisibles** : l’annuaire de l’administration ne décrit pas les missions de l’université (source 29). Son site présente surtout son organisation (source 30).
 - **Lecture des textes** : Légifrance refuse l’accès automatique. Les articles ont été lus dans les données ouvertes de la DILA (bases LEGI et JORF) ; les adresses Légifrance sont formées avec les identifiants lus. Les livraisons du Journal officiel du 8 novembre au 29 décembre 2026 ont été parcourues par une recherche automatique : aucun texte nouveau modifiant ces missions n’a été repéré.
