@@ -17,6 +17,7 @@ sources:
   - https://www.agroparistech.fr/lecole/qui-sommes-nous
   - https://www.agroparistech.fr/lecole/ecole-8-sites/ferme-experimentale-grignon
   - https://lannuaire.service-public.gouv.fr/gouvernement/376e38ab-dfb9-443b-aec4-900dc0529cc4
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051373941
 ---
 
 ## Synthèse
@@ -41,17 +42,21 @@ AgroParisTech forme, fait de la recherche et apporte son expertise dans les doma
 | AGROPARISTECH-M12 | Au titre de l’enseignement supérieur agricole public : contribuer, avec les organismes compétents, à la veille scientifique et technique, à l’innovation technologique et au développement, en se fondant notamment sur des expérimentations conduites dans ses exploitations et installations techniques | Code rural et de la pêche maritime, article L812-1, 5° | source 5 |
 | AGROPARISTECH-M13 | Au titre de l’enseignement supérieur agricole public : contribuer à la construction de l’espace européen de l’enseignement supérieur et de la recherche et à l’attractivité du territoire national | Code rural et de la pêche maritime, article L812-1, 8° | source 5 |
 | AGROPARISTECH-M14 | Au titre de l’enseignement supérieur agricole public : promouvoir la diversité des recrutements et la mixité et contribuer à l’insertion sociale et professionnelle des étudiants | Code rural et de la pêche maritime, article L812-1, 9° | source 5 |
-| AGROPARISTECH-M15 | Mettre en place des dispositifs d’accompagnement pédagogique destinés aux étudiants en difficulté | Code rural et de la pêche maritime, article L812-6 | source 6 |
-| AGROPARISTECH-M16 | Mission facultative : pouvoir organiser des cycles de formation préparant à l’accès à certaines écoles de service public | Décret n° 2021-239 du 3 mars 2021, article 3 | source 9 |
-| AGROPARISTECH-M17 | Définir sa politique de formation, d’aide à l’insertion professionnelle, de recherche et de documentation, dans le cadre de la réglementation nationale et dans le respect de ses engagements contractuels | Code de l’éducation, article L711-1 | source 7 |
-| AGROPARISTECH-M18 | Conclure avec l’État un contrat pluriannuel qui définit, pour l’ensemble de ses activités, ses objectifs et les engagements réciproques des parties, et rendre compte de son exécution au moins une fois tous les deux ans | Code de l’éducation, article L711-1 | source 7 |
-| AGROPARISTECH-M19 | Mission facultative : pouvoir assurer des prestations de services à titre onéreux, exploiter des brevets et licences et commercialiser les produits de ses activités ; pouvoir prendre des participations et créer des filiales | Code de l’éducation, article L711-1 | source 7 |
+| AGROPARISTECH-M15 | Assurer, avec les autres établissements visés par l’article, l’acquisition et la diffusion de connaissances et de compétences permettant de répondre aux enjeux de performance économique, sociale, environnementale et sanitaire des activités liées à l’agriculture, à l’alimentation, aux territoires ou à la sylviculture | Code rural et de la pêche maritime, article L800-1 | source 15 |
+| AGROPARISTECH-M16 | Participer, en lien avec les professionnels des secteurs concernés, aux politiques d’éducation, de recherche, de développement scientifique, technologique et d’innovation, de sécurité alimentaire et sanitaire, de santé publique, de développement agricole, de développement durable et de cohésion des territoires | Code rural et de la pêche maritime, article L800-1 | source 15 |
+| AGROPARISTECH-M17 | Élaborer et mettre en œuvre, avec ces établissements, des projets communs dans ces domaines | Code rural et de la pêche maritime, article L800-1 | source 15 |
+| AGROPARISTECH-M18 | Mettre en place des dispositifs d’accompagnement pédagogique destinés aux étudiants en difficulté | Code rural et de la pêche maritime, article L812-6 | source 6 |
+| AGROPARISTECH-M19 | Mission facultative : pouvoir organiser des cycles de formation préparant à l’accès à certaines écoles de service public | Décret n° 2021-239 du 3 mars 2021, article 3 | source 9 |
+| AGROPARISTECH-M20 | Définir sa politique de formation, d’aide à l’insertion professionnelle, de recherche et de documentation, dans le cadre de la réglementation nationale et dans le respect de ses engagements contractuels | Code de l’éducation, article L711-1 | source 7 |
+| AGROPARISTECH-M21 | Conclure avec l’État un contrat pluriannuel qui définit, pour l’ensemble de ses activités, ses objectifs et les engagements réciproques des parties, et rendre compte de son exécution au moins une fois tous les deux ans | Code de l’éducation, article L711-1 | source 7 |
+| AGROPARISTECH-M22 | Mission facultative : pouvoir assurer des prestations de services à titre onéreux, exploiter des brevets et licences et commercialiser les produits de ses activités ; pouvoir prendre des participations et créer des filiales | Code de l’éducation, article L711-1 | source 7 |
 
 ## Points à vérifier
 
 - **Texte principal** : l’article 3 du décret du 13 décembre 2006 fixe les missions, « dans les conditions prévues à l’article L812-1 » du code rural (source 1). Il est dans sa version en vigueur depuis le 11 mai 2026.
 - **Missions du code rural** : l’article L812-1 vise « l’enseignement supérieur agricole public » dans son ensemble (source 5). L’article 10 du décret charge le directeur général de veiller à leur accomplissement (source 4). M10 à M14 reprennent celles que l’article 3 du décret ne nomme pas. Les autres (formation, recherche, diffusion, coopération internationale, appui à l’enseignement technique) recoupent M3 à M7.
-- **Étudiants en difficulté** : M15 vaut pour tous les établissements d’enseignement supérieur agricole ; l’article porte d’abord sur l’accès de bacheliers professionnels agricoles aux formations d’ingénieur (source 6).
+- **Missions communes aux établissements agricoles** : l’article L800-1 ne cite pas AgroParisTech ; il renvoie notamment à l’article L812-3, qui porte sur les établissements d’enseignement supérieur agricole publics (source 15). M15 à M17 valent donc aussi pour les autres.
+- **Étudiants en difficulté** : M18 vaut pour tous les établissements d’enseignement supérieur agricole ; l’article porte d’abord sur l’accès de bacheliers professionnels agricoles aux formations d’ingénieur (source 6).
 - **Université Paris-Saclay** : AgroParisTech en est un établissement-composante (source 3). Les statuts de l’université disent qu’il transfère ses compétences sur les diplômes nationaux de licence, de master et de doctorat, et garde l’accréditation et la délivrance de ses diplômes spécifiques, dont le titre d’ingénieur (source 10).
 - **Titre d’ingénieur** : l’arrêté du 11 décembre 2025 cite l’école dans la liste des établissements accrédités (source 11).
 - **Ingénieurs des ponts, des eaux et des forêts** : un arrêté du 27 novembre 2009 prévoit aussi, pour les lauréats du concours interne, une formation délivrée par l’École nationale des ponts et chaussées ou par AgroParisTech (source 8). Elle est comprise dans M8.
