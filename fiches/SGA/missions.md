@@ -19,7 +19,7 @@ sources:
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033709419
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000042066202
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000046905258
-  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006560447
+  - https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000002442990
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000034872456
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000043000864
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000048040521
@@ -38,7 +38,7 @@ sources:
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000023517114
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000023517115
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000039801548
-  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006560444
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000041418088
   - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043819247
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000045391176
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000045390870
@@ -187,7 +187,6 @@ Les lignes suivent l'ordre du décret n° 2009-1179. Le début de chaque ligne d
 | SGA-M20 | Secrétaire général : proposer au ministre les orientations de la politique d'action sociale du ministère | Arrêté du 20 décembre 2016 (action sociale), art. 1er | source 14 |
 | SGA-M21 | Secrétaire général : fixer par instruction l'organisation, le nombre et le ressort des centres d'action sociale ; décider, avec le chef d'état-major des armées, de créer ou de supprimer les échelons sociaux à l'étranger | Arrêté du 20 décembre 2016 (action sociale), art. 2 | source 15 |
 | SGA-M22 | Secrétaire général : définir et coordonner, pour son périmètre, les actions de santé et de sécurité au travail ; désigner un coordonnateur central à la prévention ; fixer par instruction l'organisation de la prévention | Arrêté du 9 août 2012 (prévention des risques professionnels), art. 2 | source 16 |
-| SGA-M23 | Secrétaire général : proposer au ministre le programme annuel de l'inspecteur du personnel civil ; recevoir ses rapports ; transmettre au ministre, avec son avis, le rapport de synthèse | Arrêté du 8 mars 1999 (inspecteur du personnel civil), art. 4 | source 17 |
 | SGA-M24 | Secrétaire général : présider le comité directeur de la journée défense et citoyenneté en session ordinaire | Arrêté du 31 août 2011 (journée défense et citoyenneté), art. 3 | source 18 |
 | SGA-M25 | Secrétaire général : donner aux commandants de base de défense les directives spécifiques nécessaires aux missions que leur confie le décret n° 2009-1179 | Arrêté du 29 novembre 2010 (bases de défense), art. 3 | source 19 |
 | SGA-M26 | Secrétaire général : présider le comité de pilotage et de suivi de la protection sociale complémentaire des militaires | Arrêté du 28 août 2023 (protection complémentaire des militaires), art. 1er | source 20 |
@@ -206,7 +205,6 @@ Les lignes suivent l'ordre du décret n° 2009-1179. Le début de chaque ligne d
 | SGA-M39 | Secrétaire général : attester, à son issue, de l'exécution de la tâche confiée à une personne chargée d'une mission rémunérée par le ministère | Décret n° 2011-142, art. 6 | source 33 |
 | SGA-M40 | Secrétaire général : adresser chaque année au Premier ministre un relevé des missions confiées par le ministère | Décret n° 2011-142, art. 7 | source 34 |
 | SGA-M41 | Inspection du secrétariat général : réaliser des missions d'inspection, d'étude, d'enquête, d'évaluation et de conseil ; réaliser des missions d'audit interne et de contrôle interne pour maîtriser les risques du secrétariat général | Décret n° 2009-1179, art. 4 | source 35 |
-| SGA-M42 | Inspecteur du personnel civil : apprécier par des enquêtes, pour l'ensemble du ministère, les conditions d'application des règles propres au personnel civil ; informer l'inspection du travail de ses constatations | Arrêté du 8 mars 1999 (inspecteur du personnel civil), art. 1er | source 36 |
 | SGA-M43 | Inspecteur chargé de l'infrastructure, placé auprès du secrétaire général : contrôler l'accessibilité des bâtiments relevant du ministère | Code de la construction et de l'habitation, art. R. 161-3 | source 37 |
 | SGA-M44 | Future agence ministérielle de gestion : être responsable de l'exécution des dépenses et des recettes et de la passation des marchés et contrats dans les domaines qui lui sont confiés | Décret n° 2009-1179, art. 3-2 | source 38 |
 | SGA-M45 | Future agence ministérielle de gestion : coordonner la programmation pluriannuelle des besoins de ses marchés ; participer aux stratégies d'achat ministérielles et interministérielles ; effectuer une veille économique et juridique ; veiller à la performance économique de l'achat public et à sa contribution aux politiques transversales ; suivre et contrôler les régies d'avances et de recettes de son périmètre ; réaliser la comptabilité auxiliaire des immobilisations des marchés qu'elle exécute | Arrêté du 30 décembre 2019 (organismes rattachés), art. 6-1 | source 39 |
@@ -345,6 +343,7 @@ Les lignes suivent l'ordre du décret n° 2009-1179. Le début de chaque ligne d
 - **M147 à M155, M159, M163, délégation au monde combattant** : ces lignes valent à partir du 1er janvier 2027 (source 147). Jusque-là, la direction de la mémoire, de la culture et des archives reste en place.
 - **M16, M136 à M145, M156, M161, anciens noms** : ces articles, dans la version consolidée citée, nomment encore le service d'infrastructure de la défense, la direction des territoires, de l'immobilier et de l'environnement ou la direction de la mémoire. Les textes de décembre remplacent ces noms dans tous les textes réglementaires (sources 148 et 149). La police des installations classées et de l'eau revient au sous-directeur chargé de l'environnement, et non plus à la direction (JORFARTI000055259878).
 - **M43, incertain** : le code vise l'inspecteur « placé auprès du secrétaire général », chargé de l'infrastructure. L'arrêté du 11 décembre 2026 (JORFARTI000055259922) retire l'inspecteur technique de l'infrastructure de l'inspection du secrétariat général, et un décret du même jour (JORFARTI000055259731) le remplace ailleurs par le chef de l'inspection de l'immobilier et de l'infrastructure de défense. Le code n'a pas été modifié.
+- **M23 et M42, lignes retirées** : elles reposaient sur l'arrêté du 8 mars 1999 fixant les attributions de l'inspecteur du personnel civil. La base LEGI le donne encore en vigueur, mais un arrêté du 2 mai 2002 l'a abrogé (art. 5, source 17). Cet arrêté a lui-même été remplacé par celui du 12 février 2007 (LEGITEXT000019474485), abrogé depuis le 1er janvier 2020. L'inspecteur du personnel civil existe toujours, parmi les inspecteurs civils de l'inspection du secrétariat général (source 36), dont les missions sont en M41. Les autres numéros ne changent pas.
 - **M31 à M40, textes communs** : ils valent pour le secrétaire général de chaque ministère. Seul ce qu'ils ajoutent aux décrets de 2009 est au tableau ; les articles 3-2, 3-3 et 3-8 du décret n° 87-389 sont déjà couverts par le décret n° 2009-870.
 - **M14, M27, M30, M144, facultés** : le texte dit « peut ». Ce ne sont pas des obligations.
 - **Détails venus d'un article voisin** : le seuil de 500 000 euros de M38 (LEGIARTI000037658755, LEGIARTI000037658761) ; les parties au projet médical de M18 (art. L. 6147-16 du même code) ; le rôle des comités de M16 (LEGIARTI000026882405, modifié par JORFARTI000055259750) et de M17 (JORFARTI000055259823) ; les enfants visés par M99 (LEGIARTI000006540267, LEGIARTI000006540269) ; les actions de contrôle de M161 (LEGIARTI000048907679).
