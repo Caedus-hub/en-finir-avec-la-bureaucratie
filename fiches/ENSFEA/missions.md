@@ -15,6 +15,8 @@ sources:
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000050670822
   - https://www.ensfea.fr/ecole/missions/
   - https://www.ensfea.fr/formation/
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035258758
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039740435
 ---
 
 ## Synthèse
@@ -49,20 +51,22 @@ L’École nationale supérieure de formation de l’enseignement agricole prép
 | ENSFEA-M22 | Au titre de l’enseignement supérieur agricole public : participer à la diffusion de l’information scientifique et technique | Code rural et de la pêche maritime, article L812-1, 6° | source 3 |
 | ENSFEA-M23 | Au titre de l’enseignement supérieur agricole public : contribuer à la construction de l’espace européen de l’enseignement supérieur et de la recherche et à l’attractivité du territoire national | Code rural et de la pêche maritime, article L812-1, 8° | source 3 |
 | ENSFEA-M24 | Au titre de l’enseignement supérieur agricole public : promouvoir la diversité des recrutements et la mixité et contribuer à l’insertion sociale et professionnelle des étudiants | Code rural et de la pêche maritime, article L812-1, 9° | source 3 |
-| ENSFEA-M25 | Assurer, avec les autres établissements visés par l’article, l’acquisition et la diffusion de connaissances et de compétences permettant de répondre aux enjeux de performance économique, sociale, environnementale et sanitaire des activités liées à l’agriculture, à l’alimentation, aux territoires ou à la sylviculture | Code rural et de la pêche maritime, article L800-1 | source 5 |
-| ENSFEA-M26 | Participer, en lien avec les professionnels des secteurs concernés, aux politiques d’éducation, de recherche, de développement scientifique, technologique et d’innovation, de sécurité alimentaire et sanitaire, de santé publique, de développement agricole, de développement durable et de cohésion des territoires | Code rural et de la pêche maritime, article L800-1 | source 5 |
-| ENSFEA-M27 | Élaborer et mettre en œuvre, avec ces établissements, des projets communs dans ces domaines | Code rural et de la pêche maritime, article L800-1 | source 5 |
-| ENSFEA-M28 | Mettre en place des dispositifs d’accompagnement pédagogique destinés aux étudiants en difficulté | Code rural et de la pêche maritime, article L812-6 | source 6 |
+| ENSFEA-M25 | Mission facultative : pouvoir éditer et diffuser des études et des publications, déposer des marques, exploiter des brevets et des licences, participer à des groupements, créer des filiales et mettre des moyens à disposition d’entreprises ou de personnes | Code rural et de la pêche maritime, article R812-5 | source 13 |
+| ENSFEA-M26 | Assurer, avec les autres établissements visés par l’article, l’acquisition et la diffusion de connaissances et de compétences permettant de répondre aux enjeux de performance économique, sociale, environnementale et sanitaire des activités liées à l’agriculture, à l’alimentation, aux territoires ou à la sylviculture | Code rural et de la pêche maritime, article L800-1 | source 5 |
+| ENSFEA-M27 | Participer, en lien avec les professionnels des secteurs concernés, aux politiques d’éducation, de recherche, de développement scientifique, technologique et d’innovation, de sécurité alimentaire et sanitaire, de santé publique, de développement agricole, de développement durable et de cohésion des territoires | Code rural et de la pêche maritime, article L800-1 | source 5 |
+| ENSFEA-M28 | Élaborer et mettre en œuvre, avec ces établissements, des projets communs dans ces domaines | Code rural et de la pêche maritime, article L800-1 | source 5 |
+| ENSFEA-M29 | Mettre en place des dispositifs d’accompagnement pédagogique destinés aux étudiants en difficulté | Code rural et de la pêche maritime, article L812-6 | source 6 |
 
 ## Points à vérifier
 
 - **Texte principal** : l’article 2 du décret du 27 juin 2016 fixe les missions, « dans le cadre fixé par l’article L. 812-1 » du code rural (source 1). L’article 1 fixe le statut et le siège (source 2). Le texte n’a pas été modifié depuis 2016.
 - **Missions sans numéro** : M12 à M17 viennent de la fin de l’article 2, après la liste numérotée. Le texte y cite « des établissements mentionnés à l’article L. 721-1 du code de l’éducation », c’est-à-dire les instituts chargés de la formation des enseignants.
 - **Missions du code rural** : l’article L812-1 vise « l’enseignement supérieur agricole public » dans son ensemble (source 3). M20 à M24 reprennent celles que le décret ne nomme pas. Les autres (formation, recherche, coopération internationale, appui à l’enseignement technique) recoupent M1 à M7.
-- **Missions communes aux établissements agricoles** : l’article L800-1 ne cite pas l’école ; il renvoie notamment à l’article L812-3, qui porte sur les établissements d’enseignement supérieur agricole publics (source 5). M25 à M27 valent donc aussi pour les autres. M28 vaut de même pour tous ces établissements ; l’article porte d’abord sur l’accès de bacheliers professionnels agricoles aux formations d’ingénieur (source 6).
+- **Missions communes aux établissements agricoles** : l’article L800-1 ne cite pas l’école ; il renvoie notamment à l’article L812-3, qui porte sur les établissements d’enseignement supérieur agricole publics (source 5). M26 à M28 valent donc aussi pour les autres. M29 vaut de même pour tous ces établissements ; l’article porte d’abord sur l’accès de bacheliers professionnels agricoles aux formations d’ingénieur (source 6).
 - **Diplômes** : l’article L812-11 permet d’accréditer l’école pour le master des métiers de l’enseignement (source 4). L’arrêté du 20 mai 2026 l’accrédite pour deux ans à partir du 1er septembre 2026, seule pour le professorat du second degré (source 8) et conjointement avec l’université Toulouse-II ou ses partenaires pour les conseillers principaux d’éducation (source 9). Les accréditations pour ses autres formations n’ont pas été recherchées.
 - **Communauté d’universités de Toulouse** : les statuts annexés au décret du 8 décembre 2022 citent l’école parmi les membres (source 10). Ils prévoient que les membres participent à la stratégie de la communauté et coordonnent la leur avec elle. Cette règle d’organisation n’a pas été comptée comme une mission.
 - **Pages lisibles** : le site de l’école résume ses missions (source 11) et ses formations (source 12). Ces pages n’ont servi à aucune ligne du tableau.
 - **Non repris** : les règles sur la direction, les conseils et le budget, ainsi que les textes qui citent seulement l’école dans une liste d’établissements.
+- **Activités permises aux établissements** : M25 vient de l’article R812-5 du code rural (source 13). Il vaut pour les établissements d’enseignement supérieur agricole publics à caractère administratif, dont l’école (source 14).
 - **Lecture des textes** : Légifrance refuse l’accès automatique. Les articles ont été lus dans les données ouvertes de la DILA (bases LEGI et JORF) ; les adresses Légifrance sont formées avec les identifiants lus. Les livraisons du Journal officiel du 8 novembre au 30 décembre 2026 ont été parcourues par une recherche automatique : aucun texte nouveau modifiant ces missions n’a été repéré.
 - **Rédaction** : les termes des articles sont repris, parfois abrégés ; le découpage en lignes est celui de cette fiche.
