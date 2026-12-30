@@ -15,6 +15,10 @@ sources:
   - https://info.agriculture.gouv.fr/boagri/document_administratif-c1ad5437-458c-4a19-a9f2-47668c87d486/telechargement#page=2
   - https://agriculture.gouv.fr/les-instituts-techniques-agricoles-acteurs-majeurs-de-linnovation-agricole
   - https://www.senat.fr/rap/l25-736-23/l25-736-23_mono.html
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054716144
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054158382
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049388659
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049388517
 ---
 
 ## Synthèse
@@ -40,12 +44,16 @@ L'Acta est l'association de coordination technique agricole. Un arrêté du 22 d
 | AITA-M13 | Contribuer à la diffusion et à la valorisation des résultats de la recherche | Code rural et de la pêche maritime, art. D. 823-1, 5° | source 6 |
 | AITA-M14 | Effectuer des expertises pour éclairer les décisions des entreprises et des administrations | Code rural et de la pêche maritime, art. D. 823-1, 6° | source 6 |
 | AITA-M15 | Concourir à la définition objective de la qualité des produits de son secteur dans le cadre des procédures de normalisation, de certification ou de qualification | Code rural et de la pêche maritime, art. D. 823-1, 7° | source 6 |
+| AITA-M16 | À défaut de publication par l'organisation interprofessionnelle dans le délai légal, élaborer et publier les indicateurs de référence des contrats de vente de produits agricoles, dans les deux mois suivant la demande d'un membre de cette organisation | Code rural et de la pêche maritime, art. L. 631-24, III | source 13 |
+| AITA-M17 | Mission facultative : pouvoir élaborer et mettre en œuvre, sous sa responsabilité et sur autorisation, des programmes d'essai d'application de produits phytopharmaceutiques par drone, et en rendre compte par un rapport | Code rural et de la pêche maritime, art. D. 253-45-4 | source 14 |
+| AITA-M18 | Mission facultative : pouvoir réaliser les contrôles des installations agrivoltaïques et des installations photovoltaïques au sol compatibles avec l'activité agricole | Code de l'énergie, art. R. 314-120 ; code de l'urbanisme, art. R. 463-1 | source 16 |
 
 ## Points à vérifier
 
 - **Comment ces missions s'appliquent à l'Acta** : les articles D. 823-1 et D. 823-3 visent les instituts techniques et leurs structures de coordination, sans nommer l'Acta (source 6 et source 1). C'est l'arrêté du 22 décembre 2022, publié au Bulletin officiel du ministère, qui lui accorde les deux qualifications (source 9). Le PDF est une image : il a été lu à l'écran.
 - **Durée de la qualification** : elle est accordée pour cinq ans (source 4 et source 10). Le ministère indique la période 2023-2027 (source 11). L'arrêté du 7 mai 2007, qui porte la même qualification et fixe M8, est toujours affiché en vigueur (source 2).
 - **Deux séries de missions** : M1 à M5 tiennent à la coordination du réseau ; M9 à M15 tiennent à la qualité d'institut technique agricole. Ces dernières valent pour chaque institut qualifié : elles se retrouveront dans les fiches des autres instituts. L'annuaire décrit surtout ces missions-là (source 7).
+- **Tâches confiées aux instituts en général** : M16 résulte de la loi du 18 août 2026 ; elle ne joue que si l'interprofession ne publie pas ses indicateurs (source 13). M17 date de juin 2026 (source 14). Pour M18, les textes laissent le choix entre plusieurs contrôleurs, dont un organisme scientifique ou une chambre d'agriculture (source 15 et source 16). Aucun de ces textes ne nomme l'Acta ; leur mise en œuvre par l'Acta n'a pas été vérifiée.
 - **Statuts** : l'Acta est une association. Ses statuts n'ont pas été lus. Son site énonce d'autres missions, par exemple représenter et animer le réseau, mobiliser l'expertise des instituts pour éclairer les pouvoirs publics et faire connaître la valeur de leurs travaux (source 5). Elles ne sont pas comptées, faute de texte officiel qui les fixe.
 - **Lien avec l'État** : l'association est soumise au contrôle économique et financier de l'État (source 8). Un rapport de la commission des finances du Sénat mentionne son financement par le programme 776 (source 12).
 - **M6** : l'arrêté confie l'évaluation au conseil d'orientation scientifique et technique de l'association, et la transmission de l'avis à l'association elle-même (source 3).
