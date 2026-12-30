@@ -44,7 +44,7 @@ sources:
 
 ## Synthèse
 
-Avignon Université a le statut d’université. Ses missions sont celles que le code de l’éducation fixe au service public de l’enseignement supérieur : formation initiale et continue, recherche et valorisation, orientation et insertion professionnelle, diffusion de la culture, construction de l’Espace européen et coopération internationale. Le code y ajoute des tâches envers les étudiants, comme l’accompagnement en premier cycle, l’aide à la recherche de stages et la santé. Un décret de 2016 organise des compétences mises en commun avec l’université d’Aix-Marseille, à laquelle elle est associée. Aucun texte lu ne lui fixe d’autre mission particulière. Par son institut universitaire de technologie, elle assure aussi une formation technologique.
+Avignon Université a le statut d’université. Ses missions sont celles que le code de l’éducation fixe au service public de l’enseignement supérieur : formation initiale et continue, recherche et valorisation, orientation et insertion professionnelle, diffusion de la culture, construction de l’Espace européen et coopération internationale. Le code y ajoute des tâches envers les étudiants, comme l’accompagnement en premier cycle, l’aide à la recherche de stages et la santé. Un décret de 2016 organise des compétences mises en commun avec l’université d’Aix-Marseille, à laquelle elle est associée. Par son institut universitaire de technologie, elle assure aussi une formation technologique, et un arrêté la désigne comme centre d’examen pour l’accès aux écoles d’avocats.
 
 ## Détail
 
