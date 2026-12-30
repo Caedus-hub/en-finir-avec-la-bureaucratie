@@ -28,11 +28,23 @@ sources:
   - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000027918032
   - https://lannuaire.service-public.gouv.fr/gouvernement/c25e984d-5528-4ad8-a996-a10af5c4f5a1
   - https://univ-avignon.fr/universite/presentation/
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047695327
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051876779
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051634359
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051634361
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000052026417
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000052026413
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000052020970
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027866279
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037406798
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027866229
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037405274
+  - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037405270
 ---
 
 ## Synthèse
 
-Avignon Université a le statut d’université. Ses missions sont celles que le code de l’éducation fixe au service public de l’enseignement supérieur : formation initiale et continue, recherche et valorisation, orientation et insertion professionnelle, diffusion de la culture, construction de l’Espace européen et coopération internationale. Le code y ajoute des tâches envers les étudiants, comme l’accompagnement en premier cycle, l’aide à la recherche de stages et la santé. Un décret de 2016 organise des compétences mises en commun avec l’université d’Aix-Marseille, à laquelle elle est associée. Aucun texte lu ne lui fixe d’autre mission particulière.
+Avignon Université a le statut d’université. Ses missions sont celles que le code de l’éducation fixe au service public de l’enseignement supérieur : formation initiale et continue, recherche et valorisation, orientation et insertion professionnelle, diffusion de la culture, construction de l’Espace européen et coopération internationale. Le code y ajoute des tâches envers les étudiants, comme l’accompagnement en premier cycle, l’aide à la recherche de stages et la santé. Un décret de 2016 organise des compétences mises en commun avec l’université d’Aix-Marseille, à laquelle elle est associée. Aucun texte lu ne lui fixe d’autre mission particulière. Par son institut universitaire de technologie, elle assure aussi une formation technologique.
 
 ## Détail
 
@@ -66,6 +78,15 @@ Avignon Université a le statut d’université. Ses missions sont celles que le
 | AU-M26 | Appuyer et accompagner les étudiants dans leur recherche de stages, désigner un enseignant référent qui s’assure du bon déroulement du stage et encourager la mobilité internationale des stagiaires | Code de l’éducation, article L124-2 | source 19 |
 | AU-M27 | Mettre en œuvre des actions de prévention et de promotion de la santé, contribuer à favoriser l’accès des étudiants aux soins de premier recours et organiser une veille sanitaire, par le service universitaire de santé étudiante | Code de l’éducation, article D714-21 | source 20 |
 | AU-M28 | Mettre en commun avec l’université d’Aix-Marseille, à laquelle elle est associée, des compétences portant notamment sur la politique scientifique de site, la formation doctorale, l’information et l’orientation | Décret n° 2016-181 du 23 février 2016, article 2 | source 21 |
+| AU-M29 | Dispenser, par l’institut universitaire de technologie, en formation initiale et en formation professionnelle continue, un enseignement supérieur destiné à préparer aux fonctions d’encadrement technique et professionnel, sanctionné par le bachelor universitaire de technologie | Code de l’éducation, article D642-66 ; Arrêté du 25 septembre 2013 relatif aux instituts et écoles internes, article 1 | source 26, source 27 |
+| AU-M30 | Être centre d’examen pour les épreuves d’accès aux centres régionaux de formation professionnelle d’avocats | Arrêté du 15 mai 2025 portant désignation des centres d’examen, article 1 et annexe | source 28, source 29 |
+| AU-M31 | Promouvoir, par une mission « égalité et diversité », l’égalité entre les femmes et les hommes, lutter contre l’antisémitisme, le racisme, les discriminations, les violences et la haine, et assurer le fonctionnement d’un dispositif de signalement de ces faits | Code de l’éducation, articles L719-10 et L719-11 | source 30, source 31 |
+| AU-M32 | Assurer une formation à la lutte contre l’antisémitisme, le racisme, les discriminations, les violences et la haine | Code de l’éducation, article L761-2 | source 32 |
+| AU-M33 | Contribuer, par les bibliothèques, aux activités de formation et de recherche, mettre en œuvre la politique documentaire, accueillir les usagers et gérer et communiquer les documents et ressources d’informations | Code de l’éducation, article D714-29 | source 33 |
+| AU-M34 | Élaborer et mettre en œuvre une offre de formation et de pratique des activités physiques et sportives pour les étudiants et les personnels | Code de l’éducation, article D714-41 | source 34 |
+| AU-M35 | Assurer l’accueil des étudiants étrangers, par un service commun aux unités de formation et de recherche | Code de l’éducation, article D714-7 | source 35 |
+| AU-M36 | Assurer le développement de l’action culturelle et artistique à destination des étudiants et des personnels | Code de l’éducation, article D714-93 | source 36 |
+| AU-M37 | Assurer le développement de la diffusion de la culture scientifique, technique et industrielle à destination des étudiants et des personnels | Code de l’éducation, article D714-95 | source 37 |
 
 ## Points à vérifier
 
@@ -78,6 +99,8 @@ Avignon Université a le statut d’université. Ses missions sont celles que le
 - **Formation des enseignants** : l’arrêté du 30 août 2013 a créé l’école supérieure du professorat et de l’éducation au sein de l’université d’Aix-Marseille, en partenariat avec l’université d’Avignon (source 23). L’institut qui lui a succédé n’est pas constitué au sein d’Avignon Université ; ses missions ne sont pas comptées ici.
 - **Décret de création** : le décret du 17 juillet 1984 cité par la fiche d’identité n’a pas été trouvé dans les données ouvertes consultées ; il n’a pas été lu.
 - **Pages lisibles** : l’annuaire de l’administration ne décrit pas les missions de l’université (source 24). La page de présentation de son site décrit ses campus et ses composantes (source 25).
+- **Institut interne et centre d’examen** : l’arrêté du 25 septembre 2013 crée à Avignon un institut universitaire de technologie (source 27) ; M29 reprend la mission que le code fixe à cette catégorie de composantes. L’annexe de l’arrêté du 15 mai 2025 cite Avignon parmi les centres d’examen (source 29).
+- **Services communs** : le code confie M33 aux bibliothèques et M35 à un service commun ; pour M36 et M37, la création d’un service est une faculté.
 - **Statuts** : les statuts de l’université n’ont pas été lus ; ils peuvent préciser ses missions. Le contrat pluriannuel conclu avec l’État n’a pas été lu non plus.
 - **Lecture des textes** : Légifrance refuse l’accès automatique. Les articles ont été lus dans les données ouvertes de la DILA (bases LEGI et JORF) ; les adresses Légifrance sont formées avec les identifiants lus. Les livraisons du Journal officiel du 8 novembre au 29 décembre 2026 ont été parcourues par une recherche automatique : aucun texte nouveau modifiant ces missions n’a été repéré.
 - **Rédaction** : les termes des articles sont repris, parfois abrégés ; le découpage en lignes est celui de cette fiche.
