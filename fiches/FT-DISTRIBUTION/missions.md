@@ -9,6 +9,7 @@ sources:
   - https://www.francetelevisions.fr/groupe/qui-sommes-nous/nos-filiales-41224
   - https://www.senat.fr/rap/r21-650/r21-6501.pdf
   - https://www.ccomptes.fr/sites/default/files/2025-09/20250923-S2025-1126-1-France-Televisions.pdf
+  - https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006544077
 ---
 
 ## Synthèse
@@ -34,6 +35,7 @@ France Télévisions Distribution est la filiale commerciale de France Télévis
 - **Filiale désignée sans être nommée** : M1 vient d’une annexe du cahier des charges qui parle de « la filiale de distribution de France Télévisions » (source 1). Le rapprochement avec la société est une déduction, tirée de la description que font d’elle le groupe et la Cour des comptes (source 4 ; source 6, p. 23).
 - **Portée de cette offre** : le seuil est de 50 % du préfinancement en fiction et en animation, et de 60 % en documentaire et en spectacle vivant. La filiale a quinze jours ouvrés pour se positionner, délai doublé en été (source 1).
 - **Activité hors service public** : la loi permet aux sociétés nationales de programme de créer des filiales pour « des missions différentes » de celles du service public, conformes à leur objet social (source 2). Elle ne cite aucune filiale et ne fixe aucune mission. Le site présente la société comme la « filiale commerciale du groupe » (source 3).
+- **Contrôle de l’État** : un décret du 17 août 1998 nomme la société, sous le nom « France Télévision Distribution », pour la soumettre au contrôle de l’État (source 7). Il ne lui confie aucune mission.
 - **Missions sans texte** : de M2 à M9, aucun article n’a été trouvé. Les statuts de la société n’ont pas été trouvés non plus.
 - **Date des activités** : M8 et M9 viennent d’un rapport du Sénat de juin 2022 (source 5, p. 44). Leur maintien en 2026 n’a pas été vérifié.
 - **Site officiel** : la fiche d’identité le dit introuvable. L’adresse francetvdistribution.com, liée depuis la page des filiales du groupe, s’ouvre normalement (source 3 ; source 4).
