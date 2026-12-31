@@ -10,11 +10,13 @@ sources:
   - https://www.francetelevisions.fr/groupe/qui-sommes-nous/nos-filiales-41224
   - https://www.senat.fr/rap/r22-610/r22-6101.pdf
   - https://www.ccomptes.fr/sites/default/files/2025-09/20250923-S2025-1126-1-France-Televisions.pdf
+  - https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000699150
+  - https://www.legifrance.gouv.fr/loda/id/LEGITEXT000047479837
 ---
 
 ## Synthèse
 
-France 3 Cinéma est une filiale de France Télévisions qui coproduit des films. La loi oblige les sociétés nationales de programme à passer par des filiales de ce type pour investir en parts de coproducteur dans le cinéma. Aucun texte lu ne nomme la société.
+France 3 Cinéma est une filiale de France Télévisions qui coproduit des films. La loi oblige les sociétés nationales de programme à passer par des filiales de ce type pour investir en parts de coproducteur dans le cinéma. Aucun texte lu ne lui confie une mission en la nommant.
 
 ## Détail
 
@@ -29,7 +31,8 @@ France 3 Cinéma est une filiale de France Télévisions qui coproduit des films
 
 ## Points à vérifier
 
-- **Société jamais nommée par les textes** : la loi parle de « filiales ayant cet objet social exclusif » (source 1) et le décret d’« une filiale […] dont l’objet social est exclusivement consacré à la production cinématographique » (source 2). M1 et M2 s’appliquent à France 3 Cinéma par déduction. Ses statuts n’ont pas été trouvés.
+- **Mission fixée sans nommer la société** : la loi parle de « filiales ayant cet objet social exclusif » (source 1) et le décret d’« une filiale […] dont l’objet social est exclusivement consacré à la production cinématographique » (source 2). M1 et M2 s’appliquent à France 3 Cinéma par déduction. Ses statuts n’ont pas été trouvés.
+- **Contrôle de l’État** : un décret du 18 octobre 1983 soumet « la société FR3 Films-Production » au contrôle économique et financier de l’État (source 8), et un arrêté du 12 avril 2023 le vise encore (source 9). Il s’agit sans doute de l’ancien nom de la société ; ce lien n’a pas été vérifié. Ce décret porte sur le contrôle, non sur une mission.
 - **Mission partagée** : France 2 Cinéma, autre filiale du même groupe, exerce la même activité (source 5 ; source 7, p. 23). Les textes lus ne répartissent pas le travail entre les deux ; le Sénat écrit que leur distinction « peut apparaître artificielle » (source 6, p. 44).
 - **Obligation de la maison mère** : l’article 9 du cahier des charges s’adresse à France Télévisions (source 4). M3 la reprend, car un rapport du Sénat écrit que les deux filiales répondent à ce cahier des charges (source 6, p. 43).
 - **Limite de rôle** : la filiale ne peut pas prendre la responsabilité de la réalisation des films ni en garantir la bonne fin (source 2). Elle est donc coproductrice, et non productrice déléguée.
